@@ -1325,9 +1325,13 @@ let AC=null;
 // iPhones mute Web Audio when the silent switch is on, but not the device voice, so effects went quiet while
 // words still spoke. Asking for "playback" audio (Safari 16.4+) makes the effects play like the voice does.
 try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
-// Start the effects' audio on the first tap, so it's never stuck paused by the browser.
-addEventListener('pointerdown',function unlock(){try{const a=ac();if(a&&a.state!=='running')a.resume()}catch(e){}if(AC&&AC.state==='running')removeEventListener('pointerdown',unlock,true)},true);
-function ac(){if(S.muted)return null;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();return AC}catch(e){return null}}
+// Games speak each word, and on iPhones/iPads the voice pauses the effects' audio when it finishes
+// (state "interrupted", not "suspended"), so in-game effects went silent while menu effects, played before
+// any speech, still worked. Resume from any paused state, on every tap and key, and make a fresh one if it was closed.
+function wakeAC(){try{if(AC&&AC.state!=='running'&&AC.state!=='closed')AC.resume().catch(()=>{})}catch(e){}}
+['pointerdown','touchend','keydown'].forEach(ev=>addEventListener(ev,()=>{if(S&&!S.muted)ac()},{capture:true,passive:true}));
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)wakeAC()});
+function ac(){if(S.muted)return null;try{if(!AC||AC.state==='closed')AC=new (window.AudioContext||window.webkitAudioContext)();wakeAC();return AC}catch(e){return null}}
 function tone(f,t=0,d=.12,v=.08,type='sine'){const a=ac();if(!a)return;const o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.setValueAtTime(f,a.currentTime+t);
   g.gain.setValueAtTime(0,a.currentTime+t);g.gain.linearRampToValueAtTime(v,a.currentTime+t+.008);g.gain.exponentialRampToValueAtTime(.0001,a.currentTime+t+d);
   o.connect(g).connect(a.destination);o.start(a.currentTime+t);o.stop(a.currentTime+t+d+.05)}
@@ -1347,7 +1351,7 @@ const sfx={
 const Speech=(()=>{
   let worker=null,booting=null,failed=false,lastErr='',nativeBroken=false,route='',seq=0,actx=null,cur=null;const pend=new Map(),cache=new Map();
   function ctx(){try{if(!actx){actx=new (window.AudioContext||window.webkitAudioContext)();const b=actx.createBuffer(1,1,22050),s=actx.createBufferSource();s.buffer=b;s.connect(actx.destination);s.start(0)}
-    if(actx.state==='suspended')actx.resume();return actx}catch(e){return null}}
+    if(actx.state!=='running'&&actx.state!=='closed')actx.resume().catch(()=>{});return actx}catch(e){return null}}
   function nativeOK(){if(nativeBroken)return false;try{return 'speechSynthesis' in window&&speechSynthesis.getVoices().length>0}catch(e){return false}}
   function attach(w){
     w.onmessage=e=>{const d=e.data||{};if(d.ready)return;const p=pend.get(d.id);if(p){pend.delete(d.id);d.wav?p.res(d.wav):p.rej(new Error('engine made no audio'))}};
@@ -1379,7 +1383,7 @@ const Speech=(()=>{
   function speakNative(text){return new Promise(res=>{let started=false;
     try{const u=new SpeechSynthesisUtterance(text);u.lang='en-GB';u.rate=.8;
       const v=speechSynthesis.getVoices().find(v=>v.lang==='en-GB');if(v)u.voice=v;
-      u.onstart=()=>{started=true;route='device voice'};u.onend=()=>res(true);u.onerror=()=>res(started);
+      u.onstart=()=>{started=true;route='device voice'};u.onend=()=>{wakeAC();res(true)};u.onerror=()=>{wakeAC();res(started)};
       speechSynthesis.speak(u);setTimeout(()=>{if(!started){try{speechSynthesis.cancel()}catch(e){}res(false)}},1500)}
     catch(e){res(false)}})}
   async function speak(text){
