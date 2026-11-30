@@ -26,3 +26,7 @@ On this site those parts are hidden, and everything else works as normal.
 
 - `index.html` is the whole app
 - `speech-worker.js` reads words aloud, so it works offline and sounds the same on every device
+
+## iOS app
+
+`ios/` has an Xcode project that wraps the app for iPhone and iPad. See [ios/README.md](ios/README.md).
