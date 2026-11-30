@@ -13,6 +13,11 @@ is picked up the next time you build. No copying needed.
 
 ## How it works
 
+- The app shows the web app's own header rather than an iOS navigation bar, with a few native touches:
+  - The status bar text turns light or dark to match whatever is under it.
+  - Swiping in from the left edge presses the screen's own Back, Close or Cancel button, with a round arrow and a haptic tap.
+  - Taps, right answers and misses give haptic feedback alongside the sound effects.
+
 - The files are served from a private `spellthings://app/` address rather than `file://`,
   so progress saved in localStorage persists and the speech engine can load.
 - It works offline. The Google Fonts load when online, with system fonts as a fallback.

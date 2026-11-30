@@ -1339,6 +1339,8 @@ const sfx={
   soft:()=>tone(880,0,.05,.04),
   done:()=>[523,659,784,1047].forEach((f,i)=>tone(f,i*.1,.4,.07))
 };
+// The iOS app sets window.nativeHaptic, so taps and answers can be felt as well as heard.
+Object.keys(sfx).forEach(k=>{const f=sfx[k];sfx[k]=(...a)=>{try{window.nativeHaptic&&window.nativeHaptic(k)}catch(e){}return f(...a)}});
 
 /* ---------- speech ---------- */
 /* Uses the device voice when there is one. Otherwise a built-in speech engine

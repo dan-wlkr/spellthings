@@ -7,20 +7,24 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		A10000000000000000000001 /* SpellthingsApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000001 /* SpellthingsApp.swift */; };
-		A10000000000000000000002 /* WebAppView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000002 /* WebAppView.swift */; };
+		A10000000000000000000001 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000001 /* AppDelegate.swift */; };
+		A10000000000000000000002 /* WebViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000002 /* WebViewController.swift */; };
 		A10000000000000000000003 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000003 /* Assets.xcassets */; };
 		A10000000000000000000004 /* index.html in Resources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000004 /* index.html */; };
+		A10000000000000000000007 /* BundleSchemeHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000007 /* BundleSchemeHandler.swift */; };
+		A10000000000000000000008 /* NativeBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000008 /* NativeBridge.swift */; };
 		A10000000000000000000005 /* speech-worker.js in Resources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000005 /* speech-worker.js */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
 		A20000000000000000000000 /* Spellthings.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Spellthings.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		A20000000000000000000001 /* SpellthingsApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpellthingsApp.swift; sourceTree = "<group>"; };
-		A20000000000000000000002 /* WebAppView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WebAppView.swift; sourceTree = "<group>"; };
+		A20000000000000000000001 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		A20000000000000000000002 /* WebViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WebViewController.swift; sourceTree = "<group>"; };
 		A20000000000000000000003 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		A20000000000000000000004 /* index.html */ = {isa = PBXFileReference; lastKnownFileType = text.html; name = index.html; path = ../index.html; sourceTree = SOURCE_ROOT; };
 		A20000000000000000000005 /* speech-worker.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; name = "speech-worker.js"; path = "../speech-worker.js"; sourceTree = SOURCE_ROOT; };
+		A20000000000000000000007 /* BundleSchemeHandler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BundleSchemeHandler.swift; sourceTree = "<group>"; };
+		A20000000000000000000008 /* NativeBridge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NativeBridge.swift; sourceTree = "<group>"; };
 		A20000000000000000000006 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -47,8 +51,10 @@
 		A40000000000000000000001 /* Spellthings */ = {
 			isa = PBXGroup;
 			children = (
-				A20000000000000000000001 /* SpellthingsApp.swift */,
-				A20000000000000000000002 /* WebAppView.swift */,
+				A20000000000000000000001 /* AppDelegate.swift */,
+				A20000000000000000000002 /* WebViewController.swift */,
+				A20000000000000000000008 /* NativeBridge.swift */,
+				A20000000000000000000007 /* BundleSchemeHandler.swift */,
 				A20000000000000000000003 /* Assets.xcassets */,
 				A20000000000000000000006 /* Info.plist */,
 			);
@@ -143,8 +149,10 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				A10000000000000000000001 /* SpellthingsApp.swift in Sources */,
-				A10000000000000000000002 /* WebAppView.swift in Sources */,
+				A10000000000000000000001 /* AppDelegate.swift in Sources */,
+				A10000000000000000000002 /* WebViewController.swift in Sources */,
+				A10000000000000000000008 /* NativeBridge.swift in Sources */,
+				A10000000000000000000007 /* BundleSchemeHandler.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
