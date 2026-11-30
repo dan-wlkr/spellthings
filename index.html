@@ -1322,6 +1322,11 @@ const GAMES={
 
 /* ---------- sound ---------- */
 let AC=null;
+// iPhones mute Web Audio when the silent switch is on, but not the device voice, so effects went quiet while
+// words still spoke. Asking for "playback" audio (Safari 16.4+) makes the effects play like the voice does.
+try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
+// Start the effects' audio on the first tap, so it's never stuck paused by the browser.
+addEventListener('pointerdown',function unlock(){try{const a=ac();if(a&&a.state!=='running')a.resume()}catch(e){}if(AC&&AC.state==='running')removeEventListener('pointerdown',unlock,true)},true);
 function ac(){if(S.muted)return null;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();return AC}catch(e){return null}}
 function tone(f,t=0,d=.12,v=.08,type='sine'){const a=ac();if(!a)return;const o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.setValueAtTime(f,a.currentTime+t);
   g.gain.setValueAtTime(0,a.currentTime+t);g.gain.linearRampToValueAtTime(v,a.currentTime+t+.008);g.gain.exponentialRampToValueAtTime(.0001,a.currentTime+t+d);
