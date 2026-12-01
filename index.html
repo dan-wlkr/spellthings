@@ -7,10 +7,10 @@
 :root{
   --bg:#e4e4df; --surface:#f2f2ee; --ink:#121212; --muted:#55554f; --line:#cfcfc8; --line-2:#8f8f88;
   --tray:#dadad4; --edge:#c4c4bd; --key:#f2f2ee; --key-ink:#121212;
-  --brand:#121212; --brand-ink:#ffffff; --accent:#ff5a1f;
-  --good:#1fa463; --good-ink:#121212; --good-text:#0b7340; --miss:#6b6b64; --tricky:#ff5a1f; --tricky-ink:#121212; --tricky-text:#b53a00; --on-tile:#121212;
+  --brand:#121212; --brand-ink:#ffffff; --accent:#b49cff;
+  --good:#1fa463; --good-ink:#121212; --good-text:#0b7340; --miss:#6b6b64; --tricky:#b49cff; --tricky-ink:#121212; --tricky-text:#6736ff; --on-tile:#121212;
   --toast:#121212; --toast-ink:#f2f2ee;
-  --c-mix:#121212; --c-daily:#ffd21f; --c-weekly:#ff5a1f; --c-look:#2b5cff; --c-jumble:#f2f2ee; --c-gaps:#a9a9a2; --c-hear:#121212; --c-paper:#1fa463; --c-paper-text:#0b7340; --on-c:#ffffff;
+  --c-mix:#b49cff; --c-daily:#ffd21f; --c-weekly:#ff8fc7; --c-look:#2b5cff; --c-jumble:#f2f2ee; --c-gaps:#a9a9a2; --c-hear:#121212; --c-paper:#1fa463; --c-paper-text:#0b7340; --on-c:#ffffff;
   --f-word:"Andika","Comic Sans MS",system-ui,sans-serif;
   --f-ui:"Bricolage Grotesque",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
   --spring:cubic-bezier(.3,1.5,.6,1);
@@ -19,15 +19,15 @@
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --bg:#0d0d0d; --surface:#1a1a19; --ink:#f2f2ee; --muted:#a3a39c; --line:#2e2e2c; --line-2:#5c5c57;
   --tray:#151514; --edge:#000000; --key:#262624; --key-ink:#f2f2ee;
-  --brand:#ff5a1f; --brand-ink:#121212; --accent:#ff5a1f;
-  --good:#1fa463; --good-ink:#121212; --good-text:#3fc184; --miss:#3a3a37; --tricky:#ff5a1f; --tricky-ink:#121212; --tricky-text:#ff7a45; --on-tile:#121212; --toast:#f2f2ee; --toast-ink:#121212;
-  --c-mix:#1a1a19; --c-daily:#ffd21f; --c-weekly:#ff5a1f; --c-look:#2b5cff; --c-jumble:#f2f2ee; --c-gaps:#a9a9a2; --c-hear:#121212; --c-paper:#1fa463; --c-paper-text:#3fc184; color-scheme:dark}}
+  --brand:#b49cff; --brand-ink:#121212; --accent:#b49cff;
+  --good:#1fa463; --good-ink:#121212; --good-text:#3fc184; --miss:#3a3a37; --tricky:#b49cff; --tricky-ink:#121212; --tricky-text:#b49cff; --on-tile:#121212; --toast:#f2f2ee; --toast-ink:#121212;
+  --c-mix:#b49cff; --c-daily:#ffd21f; --c-weekly:#ff8fc7; --c-look:#2b5cff; --c-jumble:#f2f2ee; --c-gaps:#a9a9a2; --c-hear:#121212; --c-paper:#1fa463; --c-paper-text:#3fc184; color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#0d0d0d; --surface:#1a1a19; --ink:#f2f2ee; --muted:#a3a39c; --line:#2e2e2c; --line-2:#5c5c57;
   --tray:#151514; --edge:#000000; --key:#262624; --key-ink:#f2f2ee;
-  --brand:#ff5a1f; --brand-ink:#121212; --accent:#ff5a1f;
-  --good:#1fa463; --good-ink:#121212; --good-text:#3fc184; --miss:#3a3a37; --tricky:#ff5a1f; --tricky-ink:#121212; --tricky-text:#ff7a45; --on-tile:#121212; --toast:#f2f2ee; --toast-ink:#121212;
-  --c-mix:#1a1a19; --c-daily:#ffd21f; --c-weekly:#ff5a1f; --c-look:#2b5cff; --c-jumble:#f2f2ee; --c-gaps:#a9a9a2; --c-hear:#121212; --c-paper:#1fa463; --c-paper-text:#3fc184; color-scheme:dark}
+  --brand:#b49cff; --brand-ink:#121212; --accent:#b49cff;
+  --good:#1fa463; --good-ink:#121212; --good-text:#3fc184; --miss:#3a3a37; --tricky:#b49cff; --tricky-ink:#121212; --tricky-text:#b49cff; --on-tile:#121212; --toast:#f2f2ee; --toast-ink:#121212;
+  --c-mix:#b49cff; --c-daily:#ffd21f; --c-weekly:#ff8fc7; --c-look:#2b5cff; --c-jumble:#f2f2ee; --c-gaps:#a9a9a2; --c-hear:#121212; --c-paper:#1fa463; --c-paper-text:#3fc184; color-scheme:dark}
 
 html,body{height:100%}
 body{background:var(--bg);color:var(--ink);font-family:var(--f-ui);font-size:16px;padding:0 16px;-webkit-tap-highlight-color:transparent;-webkit-font-smoothing:antialiased;overflow-x:hidden}
@@ -1187,6 +1187,18 @@ li.wk.xed{list-style:none;border-radius:0;box-shadow:none;padding:16px}
 .sec-title{border-color:var(--ink)}
 .eyebrow,.sec-title h3,.field>label,.nowcard small,.dl-date,.dl-st,.gbar .count,.cc .cst,.splash .meta,.chip-lv,.chip-st,.kbnote,.lvlnums{font-family:var(--f-mono);letter-spacing:.02em}
 .eyebrow,.sec-title h3,.field>label,.nowcard small{text-transform:uppercase;font-size:.76rem;letter-spacing:.12em}
+
+/* Daily Mix is the headline game: a lilac hero card that leads the page. */
+.feature{color:#121212}
+.feature p{opacity:1}
+.feature .fkick{font-family:var(--f-mono);text-transform:uppercase;font-size:.76rem;letter-spacing:.12em;font-weight:700;margin:0 0 -6px}
+.feature h2{font-size:2.6rem}
+.feature .pill.on-c{background:#121212;color:#ffffff;min-width:150px}
+.feature .setchip{background:rgba(18,18,18,.1);color:#121212}.feature .setchip:hover{background:rgba(18,18,18,.16)}
+.feature .minigrid i{background:rgba(18,18,18,.14)}.feature .minigrid i.l1{background:#ffffff}
+.top>.feature{margin-bottom:14px}
+@media (min-width:900px){.top>.feature{margin-bottom:0}}
+@media (min-width:900px){.glist button{border-radius:14px;box-shadow:inset 0 0 0 1.5px var(--line)!important}.glist button:hover{box-shadow:inset 0 0 0 1.5px var(--ink)!important}}
 </style>
 
 <div class="wrap" id="app"></div>
@@ -1252,7 +1264,7 @@ const THEMES={
 const SCHOOLS=false;
 /* ---------- children ---------- */
 // One saved record holds every child; S always points at whoever is playing.
-const KID_COLOURS=['#ff5a1f','#2b5cff','#ffd21f','#1fa463','#ff8fc7','#b9a3ff'];
+const KID_COLOURS=['#b49cff','#2b5cff','#ffd21f','#1fa463','#ff8fc7','#a9a9a2'];
 const KID_INK=['#121212','#fff','#121212','#121212','#121212','#121212'];
 const kidInk=k=>KID_INK[(k.colour||0)%KID_COLOURS.length];
 function prepKid(k){
@@ -1374,15 +1386,15 @@ function gicon(mode){
     hear:`<g transform="translate(12 12) scale(1.5)" fill="none" stroke="${w}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${sp(24,w).replace(/<\/?svg[^>]*>/g,'')}</g>`,
     daily:`<rect x="9" y="14" width="42" height="38" rx="8" fill="#1b1e3c"/><rect x="17" y="8" width="5" height="12" rx="2.5" fill="#1b1e3c"/><rect x="38" y="8" width="5" height="12" rx="2.5" fill="#1b1e3c"/><rect x="16" y="26" width="28" height="19" rx="4" fill="#ffc21a"/>`,
     weekly:`<path d="M18 15H12.5V19C12.5 24.5 15.5 28 20 28.5M42 15H47.5V19C47.5 24.5 44.5 28 40 28.5" fill="none" stroke="#1b1e3c" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path fill-rule="evenodd" d="M17 10H43V24C43 31.5 37.2 37 30 37S17 31.5 17 24ZM30.0 17.4 L31.4 21.1 L35.3 21.3 L32.3 23.7 L33.3 27.5 L30.0 25.4 L26.7 27.5 L27.7 23.7 L24.7 21.3 L28.6 21.1Z" fill="#1b1e3c"/><rect x="26.5" y="36" width="7" height="8" fill="#1b1e3c"/><rect x="18" y="43" width="24" height="8" rx="3" fill="#1b1e3c"/>`,
-    paper:`<g transform="rotate(-6 30 30)"><rect x="12" y="7" width="32" height="44" rx="5" fill="#fff"/><rect x="18" y="16" width="20" height="3" rx="1.5" fill="#121212" opacity=".28"/><rect x="18" y="24" width="20" height="3" rx="1.5" fill="#121212" opacity=".28"/><rect x="18" y="32" width="13" height="3" rx="1.5" fill="#121212" opacity=".28"/></g><g transform="rotate(38 42 38)"><rect x="38" y="16" width="8" height="34" rx="2" fill="#121212"/><path d="M38 50H46L42 58Z" fill="#ffd21f"/><rect x="38" y="16" width="8" height="6" rx="2" fill="#ff5a1f"/></g>`,
-    mix:sq(12,12,'#2b5cff')+sq(31,12,'#ff5a1f')+sq(12,31,'#ffd21f')+sq(31,31,'#1fa463')
+    paper:`<g transform="rotate(-6 30 30)"><rect x="12" y="7" width="32" height="44" rx="5" fill="#fff"/><rect x="18" y="16" width="20" height="3" rx="1.5" fill="#121212" opacity=".28"/><rect x="18" y="24" width="20" height="3" rx="1.5" fill="#121212" opacity=".28"/><rect x="18" y="32" width="13" height="3" rx="1.5" fill="#121212" opacity=".28"/></g><g transform="rotate(38 42 38)"><rect x="38" y="16" width="8" height="34" rx="2" fill="#121212"/><path d="M38 50H46L42 58Z" fill="#ffd21f"/><rect x="38" y="16" width="8" height="6" rx="2" fill="#b49cff"/></g>`,
+    mix:sq(12,12,'#2b5cff')+sq(31,12,'#ff8fc7')+sq(12,31,'#ffd21f')+sq(31,31,'#1fa463')
   }[mode];
   return `<svg class="gicon" viewBox="0 0 60 60" aria-hidden="true">${body}</svg>`;
 }
 const GAMES={
   daily:{name:'Daily Challenge',d:'Five words, new every day. One is from the year above.',c:'var(--c-daily)',l:'5',ink:true},
   weekly:{name:'Weekly Challenge',d:'Ten words that share a spelling pattern.',c:'var(--c-weekly)',l:'7',ink:true},
-  mix:{name:'Daily Mix',d:'All four games, starting with the words that need most practice.',c:'var(--c-mix)',l:'Aa'},
+  mix:{name:'Daily Mix',d:'All four games, starting with the words that need most practice.',c:'var(--c-mix)',l:'Aa',ink:true},
   look:{name:'Look, Cover, Write',d:'Study the word, cover it up, write it from memory.',c:'var(--c-look)',l:'L'},
   jumble:{name:'Jumble',d:'Put the mixed up letters back in order.',c:'var(--c-jumble)',l:'j',ink:true},
   gaps:{name:'Gaps',d:'Find the letters that have gone missing.',c:'var(--c-gaps)',l:'g',ink:true},
@@ -1607,7 +1619,16 @@ function home(){
   <div class="dateline fade"><button class="kidchip pchip" id="kid" style="--pc:${kidColour(S)};--pink:${kidInk(S)}" aria-label="${esc(S.name)} is playing. Change player"><span class="kn">${esc(S.name)}</span><svg class="kchev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><span class="dl-r"><span class="dl-date">${date}</span>${st?`<span class="dl-st"><b>${st} day</b> streak</span>`:''}<button class="score-chip" id="stars" aria-label="Level ${levelOf(S.stars)+1}, ${S.stars} stars. See stars and levels"><span class="chip-lv" aria-hidden="true"><span class="lv-full">Level </span><span class="lv-short">Lv </span>${levelOf(S.stars)+1}</span><span class="chip-st" aria-hidden="true">${starI}${S.stars}</span></button></span></div>
   ${S.year?(S.sets.length?'':`<button class="listnudge fade" id="lnudge"><span class="nl-plus" aria-hidden="true">+</span><span><b>Add ${esc(S.name)}’s spellings from school</b><small>Type in this week’s list and it’s ready to play.</small></span>${chevI}</button>`):`<button class="yrnudge fade" id="yrn"><span><b>Add ${esc(S.name)}’s school year</b><small>So the words start at the right level.</small></span>${chevI}</button>`}
   <div class="hub"><div class="hub-main"><div class="top">
-  <div class="chal fade">
+  <section class="feature fade" aria-label="Daily Mix, today’s game">
+    ${gicon('mix')}
+    <p class="fkick">Today’s game</p>
+    <h2>Daily Mix</h2>
+    <button class="setchip" id="setchip" aria-label="Change list, current list ${esc(set.name)}">${esc(set.name)}<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+    <p>All four games in one round, trickiest words first.</p>
+    <div class="minigrid ${n>30?'dense':''}" aria-hidden="true">${set.words.map(w=>`<i class="l${m(w)}"></i>`).join('')}</div>
+    <button class="pill on-c" id="go">Play</button>
+  </section>
+  <div class="chal fade" style="animation-delay:.05s">
     <button class="cc daily ${today?'done':''}" id="daily">
       ${gicon('daily')}
       <span><strong>Daily Challenge</strong><small>5 words, new every day</small></span>
@@ -1620,15 +1641,7 @@ function home(){
       <span class="dots5 ten" aria-hidden="true">${t.words.map(w=>`<i class="${got.has(w.toLowerCase())?'on':''}"></i>`).join('')}</span>
       <span class="cst">${wDone>=t.words.length?'Complete':`${wDone} of ${t.words.length} spelt`}${chevI}</span>
     </button>
-  </div>
-  <section class="feature fade" style="animation-delay:.05s">
-    ${gicon('mix')}
-    <h2>Daily Mix</h2>
-    <button class="setchip" id="setchip" aria-label="Change list, current list ${esc(set.name)}">${esc(set.name)}<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
-    <p>All four games in one round, trickiest words first.</p>
-    <div class="minigrid ${n>30?'dense':''}" aria-hidden="true">${set.words.map(w=>`<i class="l${m(w)}"></i>`).join('')}</div>
-    <button class="pill on-c" id="go">Play</button>
-  </section></div>
+  </div></div>
   <div class="sec-title fade" style="animation-delay:.1s"><h3>Games</h3></div>
   <ul class="glist fade" style="animation-delay:.12s">${['look','jumble','gaps','hear','paper'].map(k=>`<li${k==='paper'?' class="gwide"':''}><button data-g="${k}"><span class="sq" style="background:${GAMES[k].c};color:${gInk(k)}">${gicon(k)}</span><span class="gt"><strong>${GAMES[k].name}</strong><small>${GAMES[k].d}</small></span><span class="chev">${chevI}</span></button></li>`).join('')}</ul>
   </div><aside class="hub-side">
