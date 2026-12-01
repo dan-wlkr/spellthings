@@ -8,9 +8,9 @@
   --bg:#fafbfe; --surface:#ffffff; --ink:#1b1e3c; --muted:#676b88; --line:#e2e5f0; --line-2:#b4b9d2;
   --tray:#eef0f8; --edge:#d3d8ea; --key:#ffffff; --key-ink:#1b1e3c;
   --brand:#3a5bff; --brand-ink:#ffffff;
-  --good:#178357; --good-ink:#ffffff; --miss:#5d6180; --tricky:#e00060; --tricky-ink:#ffffff; --on-tile:#ffffff;
+  --good:#1ea870; --good-ink:#1b1e3c; --good-text:#178357; --miss:#5d6180; --tricky:#ff4f9a; --tricky-ink:#1b1e3c; --tricky-text:#e00060; --on-tile:#ffffff;
   --toast:#1b1e3c; --toast-ink:#ffffff;
-  --c-mix:#1b1e3c; --c-daily:#ffc21a; --c-weekly:#e01c36; --c-look:#dc1969; --c-jumble:#c84800; --c-gaps:#0b8171; --c-hear:#8150f4; --c-paper:#1779ae; --on-c:#ffffff;
+  --c-mix:#1b1e3c; --c-daily:#ffc21a; --c-weekly:#e01c36; --c-look:#ff4f9a; --c-jumble:#ff7a2f; --c-gaps:#0fae98; --c-hear:#8150f4; --c-paper:#1d9be0; --c-paper-text:#1779ae; --on-c:#ffffff;
   --f-word:"Andika","Comic Sans MS",system-ui,sans-serif;
   --f-ui:"Bricolage Grotesque",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
   --spring:cubic-bezier(.3,1.5,.6,1);
@@ -20,14 +20,14 @@
   --bg:#0f1024; --surface:#181a33; --ink:#eef0ff; --muted:#9ea3c4; --line:#292c4a; --line-2:#4a4f74;
   --tray:#14162c; --edge:#0a0b19; --key:#2a2d4c; --key-ink:#eef0ff;
   --brand:#6680ff; --brand-ink:#0f1024;
-  --good:#2fc488; --good-ink:#0f1024; --miss:#3a3e5e; --tricky:#ff5fa6; --tricky-ink:#0f1024; --toast:#eef0ff; --toast-ink:#1b1e3c;
-  --c-mix:#2a2e64; --c-daily:#f5b70f; --c-weekly:#e01c36; --c-look:#dc1969; --c-jumble:#c84800; --c-gaps:#0b8171; --c-hear:#8150f4; --c-paper:#1779ae; color-scheme:dark}}
+  --good:#2fc488; --good-ink:#0f1024; --good-text:#2fc488; --miss:#3a3e5e; --tricky:#ff5fa6; --tricky-ink:#0f1024; --tricky-text:#ff5fa6; --toast:#eef0ff; --toast-ink:#1b1e3c;
+  --c-mix:#2a2e64; --c-daily:#f5b70f; --c-weekly:#e01c36; --c-look:#ff4f9a; --c-jumble:#ff7a2f; --c-gaps:#0fae98; --c-hear:#8150f4; --c-paper:#1d9be0; --c-paper-text:#1d9be0; color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#0f1024; --surface:#181a33; --ink:#eef0ff; --muted:#9ea3c4; --line:#292c4a; --line-2:#4a4f74;
   --tray:#14162c; --edge:#0a0b19; --key:#2a2d4c; --key-ink:#eef0ff;
   --brand:#6680ff; --brand-ink:#0f1024;
-  --good:#2fc488; --good-ink:#0f1024; --miss:#3a3e5e; --tricky:#ff5fa6; --tricky-ink:#0f1024; --toast:#eef0ff; --toast-ink:#1b1e3c;
-  --c-mix:#2a2e64; --c-daily:#f5b70f; --c-weekly:#e01c36; --c-look:#dc1969; --c-jumble:#c84800; --c-gaps:#0b8171; --c-hear:#8150f4; --c-paper:#1779ae; color-scheme:dark}
+  --good:#2fc488; --good-ink:#0f1024; --good-text:#2fc488; --miss:#3a3e5e; --tricky:#ff5fa6; --tricky-ink:#0f1024; --tricky-text:#ff5fa6; --toast:#eef0ff; --toast-ink:#1b1e3c;
+  --c-mix:#2a2e64; --c-daily:#f5b70f; --c-weekly:#e01c36; --c-look:#ff4f9a; --c-jumble:#ff7a2f; --c-gaps:#0fae98; --c-hear:#8150f4; --c-paper:#1d9be0; --c-paper-text:#1d9be0; color-scheme:dark}
 
 html,body{height:100%}
 body{background:var(--bg);color:var(--ink);font-family:var(--f-ui);font-size:16px;padding:0 16px;-webkit-tap-highlight-color:transparent;-webkit-font-smoothing:antialiased;overflow-x:hidden}
@@ -82,7 +82,7 @@ textarea.scanned{animation:scanFlash 1.2s ease}
 .pp-m.ok .mk{background:var(--good)}
 .pp-m.ok .mk::after{content:'';width:12px;height:7px;border:solid #fff;border-width:0 0 3px 3px;transform:translate(0,-2px) rotate(-45deg)}
 .pp-m.no{box-shadow:inset 0 0 0 2px var(--tricky),inset 0 -4px 0 color-mix(in srgb,var(--tricky) 40%,var(--line))}
-.pp-m.no .w{color:var(--tricky)}
+.pp-m.no .w{color:var(--tricky-text)}
 .pp-m.no .mk{background:var(--tricky)}
 .pp-m.no .mk::before,.pp-m.no .mk::after{content:'';position:absolute;width:16px;height:3px;border-radius:2px;background:#fff;transform:rotate(45deg)}
 .pp-m.no .mk::before{transform:rotate(-45deg)}
@@ -104,14 +104,14 @@ textarea.scanned{animation:scanFlash 1.2s ease}
 @keyframes blink{50%{opacity:0}}
 .pp-dock{width:100%;max-width:560px;margin:0 auto;padding:0 6px 14px;box-sizing:border-box}
 .pp-review .pp-m .w.blank,.pp-marked .blank{color:var(--muted);font-family:var(--f-ui);font-size:1rem;font-weight:600}
-.pp-marked .pp-m small{display:block;font-size:.95rem;color:var(--good);font-weight:700}
+.pp-marked .pp-m small{display:block;font-size:.95rem;color:var(--good-text);font-weight:700}
 .pp-marked .pp-m.no .w{color:var(--ink)}.pp-marked .pp-m.no s{text-decoration-color:var(--tricky);text-decoration-thickness:2px}
 .pp-score{display:grid;justify-items:center;font-weight:700;color:var(--muted)}.pp-score b{font-family:var(--f-word);font-size:4rem;line-height:1;color:var(--ink)}
 .pp-mode button.on,.pp-reader button.on{background:var(--surface);color:var(--ink);box-shadow:0 1px 0 var(--line),0 2px 6px rgba(20,30,90,.08)}
 .pp-steps{list-style:none;margin:0;padding:0;display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
 .pp-steps li{padding:5px 11px;border-radius:999px;background:var(--tray);color:var(--muted);font-weight:800;font-size:.8rem;letter-spacing:.02em;transition:background .25s,color .25s}
-.pp-steps li.on{background:var(--c-paper);color:#fff}
-.pp-steps li.done{color:var(--c-paper)}
+.pp-steps li.on{background:var(--c-paper);color:#1b1e3c}
+.pp-steps li.done{color:var(--c-paper-text)}
 .pp-word{min-height:84px;display:flex;align-items:center;justify-content:center;gap:4px;padding:10px 26px;border-radius:24px;background:var(--surface);box-shadow:inset 0 0 0 1.5px var(--line),inset 0 -5px 0 var(--line);font-family:var(--f-word);font-weight:700;font-size:clamp(2.2rem,9vw,3.4rem);letter-spacing:.02em;max-width:100%;overflow-wrap:anywhere}
 .pp-word.covered{background:var(--c-paper);box-shadow:inset 0 -6px 0 rgba(0,0,0,.18);min-width:min(100%,260px);box-sizing:border-box;animation:coverIn .35s var(--spring) both}
 .pp-word.covered span{display:flex;align-items:center;gap:10px;font-family:var(--f-ui);font-size:1.1rem;font-weight:800;color:#fff;letter-spacing:0}.pp-word.covered .gicon{width:40px;height:40px}
@@ -155,7 +155,7 @@ textarea.scanned{animation:scanFlash 1.2s ease}
 .ob-box{display:flex;gap:6px}
 .ob-box i{width:26px;height:26px;border-radius:8px;box-shadow:inset 0 0 0 2px #dfe3ee;animation:boxFill .4s var(--spring) both;animation-delay:calc(var(--i)*.55s + .5s)}
 @keyframes boxFill{from{background:transparent;transform:scale(1)}50%{transform:scale(1.25)}to{background:#1ea870;box-shadow:none;transform:none}}
-.ob-tag{font-weight:800;color:#fff;font-size:1.05rem;display:flex;align-items:center;gap:8px;animation:fade .4s ease both;animation-delay:2.2s}
+.ob-tag{font-weight:800;color:#1b1e3c;font-size:1.05rem;display:flex;align-items:center;gap:8px;animation:fade .4s ease both;animation-delay:2.2s}
 .ob-tag svg{width:22px;height:22px}
 /* slide 3: stars and levels */
 .os{display:grid;justify-items:center;gap:14px}
@@ -170,7 +170,7 @@ textarea.scanned{animation:scanFlash 1.2s ease}
 .oc-code{font-weight:800;letter-spacing:.14em;font-size:1.3rem;padding:10px 18px;border-radius:14px;background:#fff;color:#1b1e3c;box-shadow:inset 0 -5px 0 rgba(0,0,0,.1);font-variant-numeric:slashed-zero;animation:tileIn .5s var(--spring) both;--r:-3deg;transform:rotate(-3deg)}
 .oc-list{width:230px;padding:14px 16px;border-radius:18px;background:rgba(255,255,255,.96);box-shadow:0 10px 24px rgba(30,10,80,.25);display:grid;gap:8px;animation:onbDrop .55s var(--spring) both;animation-delay:.35s}
 .oc-list>div{display:flex;justify-content:space-between;align-items:center;font-weight:800;color:#1b1e3c}
-.oc-list em{font-style:normal;font-size:.75rem;font-weight:800;color:#fff;background:#178357;padding:3px 8px;border-radius:999px;animation:ltIn .4s var(--spring) both;animation-delay:.9s}
+.oc-list em{font-style:normal;font-size:.75rem;font-weight:800;color:#1b1e3c;background:#1ea870;padding:3px 8px;border-radius:999px;animation:ltIn .4s var(--spring) both;animation-delay:.9s}
 .oc-list p{margin:0;display:flex;flex-wrap:wrap;gap:6px}
 .oc-list p span{font-family:var(--f-word);font-weight:700;padding:3px 9px;border-radius:9px;background:#eef0f7;color:#1b1e3c}
 @keyframes onbDrop{from{opacity:0;transform:translateY(-24px) scale(.94)}}
@@ -371,7 +371,7 @@ textarea.scanned{animation:scanFlash 1.2s ease}
 .sec-acts button{font-size:.9rem;font-weight:700;color:var(--brand)}
 .morebtn{width:100%;padding:14px 0;font-weight:700;color:var(--brand);border-bottom:1px solid var(--line)}
 .linkbtn{font-weight:700;color:var(--brand);text-decoration:underline;text-underline-offset:3px;font-size:inherit}
-.linkbtn.danger{color:var(--tricky);justify-self:start;margin-top:8px}
+.linkbtn.danger{color:var(--tricky-text);justify-self:start;margin-top:8px}
 /* set sheet */
 .sheet-wrap{position:fixed;inset:0;z-index:35}
 .scrim{position:absolute;inset:0;background:rgba(12,14,34,.45);animation:scrimIn .25s ease both}
@@ -410,7 +410,7 @@ textarea.scanned{animation:scanFlash 1.2s ease}
 /* dark ink splash */
 .splash.ink{color:#1b1e3c}
 .splash.ink .bigl{-webkit-text-stroke-color:rgba(27,30,60,.14)}
-.splash.ink .pill.on-c{background:#1b1e3c;color:#ffc21a}
+.splash.ink .pill.on-c{background:#1b1e3c;color:var(--sc)}
 .splash.ink .pill.on-c.outline{background:transparent;color:#1b1e3c;box-shadow:inset 0 0 0 2px rgba(27,30,60,.5)}
 
 /* set card, stats, words page */
@@ -769,7 +769,7 @@ button.score-chip{padding:4px 10px 4px 4px;gap:8px}
 .yr small{font-size:.75rem;color:var(--muted);font-weight:600}
 .yr.on{box-shadow:inset 0 0 0 2px var(--brand);background:color-mix(in srgb,var(--brand) 9%,var(--surface))}
 .yr.on b{color:var(--brand)}
-.needyr{color:var(--tricky);font-weight:700}
+.needyr{color:var(--tricky-text);font-weight:700}
 .askwrap{position:fixed;inset:0;z-index:60;box-sizing:border-box;display:grid;place-items:center;padding:20px}
 .askscrim{position:absolute;inset:0;background:rgba(12,14,34,.5);animation:scrimIn .2s ease both}
 .ask{position:relative;box-sizing:border-box;width:min(100%,380px);background:var(--bg);border-radius:26px;padding:28px 22px 20px;display:grid;justify-items:center;gap:8px;text-align:center;box-shadow:0 24px 60px rgba(12,14,34,.3),inset 0 -6px 0 var(--line);animation:askIn .38s var(--spring) both}
@@ -828,7 +828,7 @@ button.score-chip{padding:4px 10px 4px 4px;gap:8px}
 .addrow span{font-size:1.3rem;line-height:1}
 
 .codein{text-transform:uppercase;letter-spacing:.12em;font-family:var(--f-ui) !important;font-variant-numeric:slashed-zero}.codein::placeholder{text-transform:none;letter-spacing:0}
-.jmsg{margin:0;color:var(--tricky);font-weight:700;font-size:.92rem;min-height:1.2em}
+.jmsg{margin:0;color:var(--tricky-text);font-weight:700;font-size:.92rem;min-height:1.2em}
 .codechip{display:inline-block;font-family:var(--f-ui);font-variant-numeric:slashed-zero;font-weight:700;letter-spacing:.08em;padding:2px 8px;border-radius:8px;background:var(--tray);color:var(--ink)}
 .codechip.big{font-size:1.15rem;padding:8px 14px;border-radius:12px;background:color-mix(in srgb,var(--brand) 12%,var(--surface));color:var(--brand);box-shadow:inset 0 -3px 0 color-mix(in srgb,var(--brand) 25%,transparent)}
 .newtag{font-style:normal;font-size:.68rem;font-weight:800;color:var(--brand-ink);background:var(--brand);padding:2px 7px;border-radius:6px;vertical-align:2px;margin-left:4px}
@@ -898,7 +898,7 @@ button.score-chip{padding:4px 10px 4px 4px;gap:8px}
 .sgrp>h4{margin:0;font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
 .mrow{display:flex;align-items:center;gap:4px;padding:12px 6px 12px 16px;width:100%}
 .mrow .sname small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.mrow .sedit{padding:10px}.sedit.del:hover{color:var(--tricky)}
+.mrow .sedit{padding:10px}.sedit.del:hover{color:var(--tricky-text)}
 .mdetails{display:grid;gap:14px;padding:16px;border-radius:16px;background:var(--surface);box-shadow:inset 0 0 0 1.5px var(--line)}
 .mdetails .pill{justify-self:start}
 .mpage .linkbtn.mclose{justify-self:center;margin-top:0}
@@ -924,7 +924,7 @@ button.score-chip{padding:4px 10px 4px 4px;gap:8px}
 .wk-chips{cursor:text}
 .wchips{list-style:none;margin:0;padding:10px;display:flex;flex-wrap:wrap;gap:8px;border-radius:14px;background:var(--bg);box-shadow:inset 0 0 0 1.5px var(--line);min-height:52px;box-sizing:border-box}
 .wchips li{display:inline-flex;align-items:center;gap:2px;font-family:var(--f-word);font-weight:700;font-size:1.02rem;padding:5px 4px 5px 12px;border-radius:10px;background:var(--surface);box-shadow:inset 0 0 0 1.5px var(--line),inset 0 -3px 0 var(--line)}
-.wchips li button{display:grid;place-items:center;width:24px;height:24px;border-radius:7px;color:var(--muted)}.wchips li button:hover{color:var(--tricky);background:var(--tray)}
+.wchips li button{display:grid;place-items:center;width:24px;height:24px;border-radius:7px;color:var(--muted)}.wchips li button:hover{color:var(--tricky-text);background:var(--tray)}
 .wchips li button svg{width:14px;height:14px}
 .wchips li.wadd{flex:1;min-width:140px;padding:0;background:none;box-shadow:none}
 .wchips li.wadd input{width:100%;border:0;background:none;font:inherit;color:var(--ink);padding:6px 4px;outline:none}
@@ -953,7 +953,7 @@ button.score-chip{padding:4px 10px 4px 4px;gap:8px}
 .edbar .pill{height:44px;padding:0 20px}
 .edbar .linkbtn{margin:0}
 .mpage.isediting .mmain>section:not(:has(.editing)):not(.editing),.mpage.isediting .mside>*:not(:has(.editing)):not(.editing),.mpage.isediting>.mhead{opacity:.45;transition:opacity .2s}
-.savedtag{display:inline-flex;align-items:center;font-size:.75rem;font-weight:800;padding:4px 10px;border-radius:999px;color:var(--good);background:color-mix(in srgb,var(--good) 14%,transparent);margin-left:6px;animation:popIn .35s var(--spring);transition:opacity .4s}
+.savedtag{display:inline-flex;align-items:center;font-size:.75rem;font-weight:800;padding:4px 10px;border-radius:999px;color:var(--good-text);background:color-mix(in srgb,var(--good) 14%,transparent);margin-left:6px;animation:popIn .35s var(--spring);transition:opacity .4s}
 .savedtag.go{opacity:0}
 li.wk.xed{list-style:none;border-radius:0;box-shadow:none;padding:16px}
 .tlsec{gap:10px}
@@ -983,7 +983,7 @@ li.wk.xed{list-style:none;border-radius:0;box-shadow:none;padding:16px}
 .actsum>div:first-child{display:flex;align-items:baseline;gap:8px}.actsum b{font-size:1.8rem;font-weight:800;letter-spacing:-.03em}.actsum span{color:var(--muted);font-weight:600}
 .actmeter{height:8px;border-radius:4px;background:var(--tray);overflow:hidden}.actmeter i{display:block;height:100%;background:var(--good);border-radius:4px}
 .actlist .mrow{gap:12px;padding:10px 14px}
-.actlist .sname small.fresh{color:var(--good)}
+.actlist .sname small.fresh{color:var(--good-text)}
 .actprog{display:grid;justify-items:end;gap:5px;flex:none;width:72px}.actprog b{font-size:.88rem;font-variant-numeric:tabular-nums}.actprog .sbar{width:100%;height:5px;background:var(--tray)}.actprog small{color:var(--muted);font-weight:600;font-size:.8rem}
 .joinok{display:grid;justify-items:center;gap:4px;text-align:center;padding:4px 0 6px}.joinok .asktile{background:var(--good);box-shadow:inset 0 -6px 0 color-mix(in srgb,var(--good) 70%,#000);margin-bottom:6px}.joinok b{font-size:1.25rem}.joinok small{color:var(--muted);font-weight:600}
 .sharebox{display:grid;gap:6px;padding:14px 16px;border-radius:16px;background:var(--surface);box-shadow:inset 0 0 0 1.5px var(--line)}
@@ -1220,7 +1220,9 @@ const THEMES={
 const SCHOOLS=false;
 /* ---------- children ---------- */
 // One saved record holds every child; S always points at whoever is playing.
-const KID_COLOURS=['#3a5bff','#c84800','#0b8171','#8150f4','#e01c36','#ffc21a'];
+const KID_COLOURS=['#3a5bff','#ff7a2f','#0fae98','#8150f4','#e01c36','#ffc21a'];
+const KID_INK=['#fff','#1b1e3c','#1b1e3c','#fff','#fff','#1b1e3c'];
+const kidInk=k=>KID_INK[(k.colour||0)%KID_COLOURS.length];
 function prepKid(k){
   k.mastery=k.mastery||{};k.stars=k.stars||0;if(k.muted===undefined)k.muted=false;
   if(!k.sets){k.sets=[];
@@ -1241,7 +1243,7 @@ if(R.theme)document.documentElement.dataset.theme=R.theme;
 if(!SCHOOLS&&R.mode==='teacher'){delete R.mode;save()}
 function switchKid(id){S=R.kids.find(k=>k.id===id)||R.kids[0];R.current=S.id;showAll=false;save();if(typeof watchClass==='function')watchClass()}
 const kidColour=k=>KID_COLOURS[(k.colour||0)%KID_COLOURS.length];
-const avatar=(k,cls='')=>`<span class="av ${cls}" style="--av:${kidColour(k)};--avink:${(k.colour%KID_COLOURS.length)===5?'#1b1e3c':'#fff'}" aria-hidden="true">${esc((k.name||'?').trim().charAt(0).toUpperCase()||'?')}</span>`;
+const avatar=(k,cls='')=>`<span class="av ${cls}" style="--av:${kidColour(k)};--avink:${kidInk(k)}" aria-hidden="true">${esc((k.name||'?').trim().charAt(0).toUpperCase()||'?')}</span>`;
 const allSets=()=>[...classSets(),...S.sets,...LIB];
 (()=>{const seen=new Set(LIB.filter(l=>l.id!=='y7').flatMap(l=>l.words.map(w=>w.toLowerCase())));const y=LIB.find(l=>l.id==='y7');y.words=y.words.filter(w=>!seen.has(w.toLowerCase()))})();
 const libById=id=>LIB.find(l=>l.id===id);
@@ -1347,11 +1349,11 @@ const GAMES={
   daily:{name:'Daily Challenge',d:'Five words, new every day. One is from the year above.',c:'var(--c-daily)',l:'5',ink:true},
   weekly:{name:'Weekly Challenge',d:'Ten words that share a spelling pattern.',c:'var(--c-weekly)',l:'7'},
   mix:{name:'Daily Mix',d:'All four games, starting with the words that need most practice.',c:'var(--c-mix)',l:'Aa'},
-  look:{name:'Look, Cover, Write',d:'Study the word, cover it up, write it from memory.',c:'var(--c-look)',l:'L'},
-  jumble:{name:'Jumble',d:'Put the mixed up letters back in order.',c:'var(--c-jumble)',l:'j'},
-  gaps:{name:'Gaps',d:'Find the letters that have gone missing.',c:'var(--c-gaps)',l:'g'},
+  look:{name:'Look, Cover, Write',d:'Study the word, cover it up, write it from memory.',c:'var(--c-look)',l:'L',ink:true},
+  jumble:{name:'Jumble',d:'Put the mixed up letters back in order.',c:'var(--c-jumble)',l:'j',ink:true},
+  gaps:{name:'Gaps',d:'Find the letters that have gone missing.',c:'var(--c-gaps)',l:'g',ink:true},
   hear:{name:'Spelling Test',d:'Listen to the word, then spell it.',c:'var(--c-hear)',l:'s'},
-  paper:{name:'Test',d:'A real spelling test. Type your answers in the app, or write them on paper for a grown-up to mark.',c:'var(--c-paper)',l:'p'}
+  paper:{name:'Test',d:'A real spelling test. Type your answers in the app, or write them on paper for a grown-up to mark.',c:'var(--c-paper)',l:'p',ink:true}
 };
 
 /* ---------- sound ---------- */
@@ -1568,7 +1570,7 @@ function home(){
   app.innerHTML=`
   <header class="masthead fade"><div class="wordmark"><span class="wm" aria-label="spellthings"><span class="lt lt-s" aria-hidden="true">s</span><span aria-hidden="true">pell</span><span class="lt lt-t" aria-hidden="true">t</span><b aria-hidden="true">hings</b></span></div>
     <div class="mh-r"><button class="listsbtn" id="lists">${listsI}<span>Lists</span></button><button class="icon-btn" id="settings" aria-label="Settings">${gearI}</button></div></header>
-  <div class="dateline fade"><button class="kidchip pchip" id="kid" style="--pc:${kidColour(S)};--pink:${(S.colour%KID_COLOURS.length)===5?'#1b1e3c':'#fff'}" aria-label="${esc(S.name)} is playing. Change player"><span class="kn">${esc(S.name)}</span><svg class="kchev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><span class="dl-r"><span class="dl-date">${date}</span>${st?`<span class="dl-st"><b>${st} day</b> streak</span>`:''}<button class="score-chip" id="stars" aria-label="Level ${levelOf(S.stars)+1}, ${S.stars} stars. See stars and levels"><span class="chip-lv" aria-hidden="true"><span class="lv-full">Level </span><span class="lv-short">Lv </span>${levelOf(S.stars)+1}</span><span class="chip-st" aria-hidden="true">${starI}${S.stars}</span></button></span></div>
+  <div class="dateline fade"><button class="kidchip pchip" id="kid" style="--pc:${kidColour(S)};--pink:${kidInk(S)}" aria-label="${esc(S.name)} is playing. Change player"><span class="kn">${esc(S.name)}</span><svg class="kchev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><span class="dl-r"><span class="dl-date">${date}</span>${st?`<span class="dl-st"><b>${st} day</b> streak</span>`:''}<button class="score-chip" id="stars" aria-label="Level ${levelOf(S.stars)+1}, ${S.stars} stars. See stars and levels"><span class="chip-lv" aria-hidden="true"><span class="lv-full">Level </span><span class="lv-short">Lv </span>${levelOf(S.stars)+1}</span><span class="chip-st" aria-hidden="true">${starI}${S.stars}</span></button></span></div>
   ${S.year?(S.sets.length?'':`<button class="listnudge fade" id="lnudge"><span class="nl-plus" aria-hidden="true">+</span><span><b>Add ${esc(S.name)}’s spellings from school</b><small>Type in this week’s list and it’s ready to play.</small></span>${chevI}</button>`):`<button class="yrnudge fade" id="yrn"><span><b>Add ${esc(S.name)}’s school year</b><small>So the words start at the right level.</small></span>${chevI}</button>`}
   <div class="hub"><div class="hub-main"><div class="top">
   <div class="chal fade">
@@ -2575,7 +2577,7 @@ function turn(){
   Speech.stop();Speech.prefetch(w);if(G.q[G.i+1])Speech.prefetch(G.q[G.i+1]);
   G.cur=mode;G.hint=0;
   app.innerHTML=`<div class="gscreen">
-    <div class="gbar" style="--gc:${GAMES[mode].c}"><button class="icon-btn" id="back" aria-label="Stop and go back">${backI}</button><h1><i></i>${GAMES[mode].name}</h1><span class="count">${G.i+1} of ${G.q.length}</span></div>
+    <div class="gbar${GAMES[mode].ink?' ink':''}" style="--gc:${GAMES[mode].c}"><button class="icon-btn" id="back" aria-label="Stop and go back">${backI}</button><h1><i></i>${GAMES[mode].name}</h1><span class="count">${G.i+1} of ${G.q.length}</span></div>
     <div class="glayout">
       <div class="gmain" style="--gc:${GAMES[mode].c}">
         <div class="track" id="trk">${trackHTML()}</div>
@@ -2901,7 +2903,7 @@ function paperTurn(){
       <div class="pp-sum" id="psum"></div>
       <button class="pill" id="pdone">Done marking</button>`;
   app.innerHTML=`<div class="gscreen pp pp-${st}${st==='write'&&byGrown?' pp-read':''}">
-    <div class="gbar" style="--gc:${GAMES.paper.c}"><button class="icon-btn" id="back" aria-label="Stop and go back">${backI}</button><h1><i></i>${head}</h1><span class="count">${count}</span></div>
+    <div class="gbar ink" style="--gc:${GAMES.paper.c}"><button class="icon-btn" id="back" aria-label="Stop and go back">${backI}</button><h1><i></i>${head}</h1><span class="count">${count}</span></div>
     <section class="pp-page fade">${body}</section></div>`;
   app.querySelector('#back').onclick=quitRound;
   const go=next=>{G.pstage=next;paperTurn()};
@@ -2953,7 +2955,7 @@ function typeTest(){
   const n=G.q.length,w=G.q[G.i],clue=clueFor(w),last=G.i+1>=n;
   const dots=G.q.map((_,i)=>`<i class="${i===G.i?'now':G.ans[i]?'done':''}"></i>`).join('');
   app.innerHTML=`<div class="gscreen pp pp-write pp-type">
-    <div class="gbar" style="--gc:${GAMES.paper.c}"><button class="icon-btn" id="back" aria-label="Stop and go back">${backI}</button><h1><i></i>${GAMES.paper.name}</h1><span class="count">${G.i+1} of ${n}</span></div>
+    <div class="gbar ink" style="--gc:${GAMES.paper.c}"><button class="icon-btn" id="back" aria-label="Stop and go back">${backI}</button><h1><i></i>${GAMES.paper.name}</h1><span class="count">${G.i+1} of ${n}</span></div>
     <section class="pp-page ${app.dataset.quiet?'':'fade'}">
       <div class="pp-track" aria-hidden="true">${dots}</div>
       <div class="pp-thead"><span class="pp-num"><small>Word</small>${G.i+1}</span><button class="speaker" id="ps" aria-label="Play the word">${sp(34,'#ffffff')}</button></div>
@@ -2980,7 +2982,7 @@ function typeTest(){
 function typeReview(){
   const n=G.q.length,blanks=G.ans.filter(a=>!a).length;
   app.innerHTML=`<div class="gscreen pp pp-review">
-    <div class="gbar" style="--gc:${GAMES.paper.c}"><button class="icon-btn" id="back" aria-label="Stop and go back">${backI}</button><h1><i></i>${GAMES.paper.name}</h1><span class="count"></span></div>
+    <div class="gbar ink" style="--gc:${GAMES.paper.c}"><button class="icon-btn" id="back" aria-label="Stop and go back">${backI}</button><h1><i></i>${GAMES.paper.name}</h1><span class="count"></span></div>
     <section class="pp-page fade"><div class="pp-mhead"><h2>Check your answers</h2><p class="prompt">Tap any word to hear it again and change it. When you’re happy, hand it in.</p></div>
       <ol class="pp-marks">${G.q.map((_,i)=>`<li><button class="pp-m" data-i="${i}"><span class="n">${i+1}</span><span class="w${G.ans[i]?'':' blank'}">${G.ans[i]?esc(G.ans[i]):'No answer'}</span></button></li>`).join('')}</ol>
       ${blanks?`<p class="pp-sum">${blanks} left blank</p>`:''}
@@ -3002,7 +3004,7 @@ function typeMarked(){
   save();G.i=n;
   const right=G.res.filter(r=>r.ok).length;
   app.innerHTML=`<div class="gscreen pp pp-marked">
-    <div class="gbar" style="--gc:${GAMES.paper.c}"><button class="icon-btn" id="back" aria-label="See results">${backI}</button><h1><i></i>Marked</h1><span class="count"></span></div>
+    <div class="gbar ink" style="--gc:${GAMES.paper.c}"><button class="icon-btn" id="back" aria-label="See results">${backI}</button><h1><i></i>Marked</h1><span class="count"></span></div>
     <section class="pp-page fade"><div class="pp-score"><b>${right}</b><span>out of ${n}</span></div>
       <ol class="pp-marks">${G.res.map((r,i)=>`<li><div class="pp-m ${r.ok?'ok':'no'}" style="--d:${i}"><span class="n">${i+1}</span><span class="w">${G.ans[i]?(r.ok?esc(G.ans[i]):`<s>${esc(G.ans[i])}</s>`):'<span class="blank">No answer</span>'}${r.ok?'':`<small>${esc(r.w)}</small>`}</span><span class="mk" aria-hidden="true"></span><span class="sr">${r.ok?'Right':'Wrong, it’s spelt '+esc(r.w)}</span></div></li>`).join('')}</ol>
       <button class="pill" id="pres">See my stars</button></section></div>`;
@@ -3031,7 +3033,7 @@ function paperPractise(){
     <p class="prompt">Check it letter by letter. If it’s not quite right, write it again underneath.</p>
     <div class="pp-acts"><button class="pill" id="pnext">${G.i+1>=n?'Finish':'Next word'}</button></div>`;
   app.innerHTML=`<div class="gscreen pp pp-write pp-prac">
-    <div class="gbar" style="--gc:${GAMES.paper.c}"><button class="icon-btn" id="back" aria-label="Stop and go back">${backI}</button><h1><i></i>Paper Practice</h1><span class="count">${G.i+1} of ${n}</span></div>
+    <div class="gbar ink" style="--gc:${GAMES.paper.c}"><button class="icon-btn" id="back" aria-label="Stop and go back">${backI}</button><h1><i></i>Paper Practice</h1><span class="count">${G.i+1} of ${n}</span></div>
     <section class="pp-page ${app.dataset.quiet?'':'fade'}">${body}</section></div>`;
   app.querySelector('#back').onclick=quitRound;
   const step=next=>{G.pph=next;sfx.soft();paperPractise()};
@@ -3044,7 +3046,7 @@ function paperPractise(){
 function paperPractiseDone(){
   onKey=null;const n=G.q.length;S.lastPlayed=Date.now();save();if(S.cls&&S.cls.share)shareProgress();
   app.innerHTML=`<div class="gscreen pp pp-done">
-    <div class="gbar" style="--gc:${GAMES.paper.c}"><button class="icon-btn" id="back" aria-label="Back to games">${backI}</button><h1><i></i>Paper Practice</h1><span class="count"></span></div>
+    <div class="gbar ink" style="--gc:${GAMES.paper.c}"><button class="icon-btn" id="back" aria-label="Back to games">${backI}</button><h1><i></i>Paper Practice</h1><span class="count"></span></div>
     <section class="pp-page fade"><div class="pp-art" aria-hidden="true">${gicon('paper')}</div>
       <h2>${n} words practised</h2>
       <p class="prompt">When they feel easy, take the test and a grown-up can mark it for stars.</p>
