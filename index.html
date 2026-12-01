@@ -10,7 +10,7 @@
   --brand:#121212; --brand-ink:#ffffff; --accent:#b49cff;
   --good:#1fa463; --good-ink:#121212; --good-text:#0b7340; --miss:#6b6b64; --tricky:#b49cff; --tricky-ink:#121212; --tricky-text:#6736ff; --on-tile:#121212;
   --toast:#121212; --toast-ink:#f2f2ee;
-  --c-mix:#b49cff; --c-daily:#ffd21f; --c-weekly:#ff8fc7; --c-look:#2b5cff; --c-jumble:#f2f2ee; --c-gaps:#a9a9a2; --c-hear:#121212; --c-paper:#1fa463; --c-paper-text:#0b7340; --on-c:#ffffff;
+  --c-mix:#121212; --c-daily:#ffd21f; --c-weekly:#ff8fc7; --c-look:#2b5cff; --c-jumble:#f2f2ee; --c-gaps:#a9a9a2; --c-hear:#121212; --c-paper:#1fa463; --c-paper-text:#0b7340; --on-c:#ffffff;
   --f-word:"Andika","Comic Sans MS",system-ui,sans-serif;
   --f-ui:"Bricolage Grotesque",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
   --spring:cubic-bezier(.3,1.5,.6,1);
@@ -21,13 +21,13 @@
   --tray:#151514; --edge:#000000; --key:#262624; --key-ink:#f2f2ee;
   --brand:#b49cff; --brand-ink:#121212; --accent:#b49cff;
   --good:#1fa463; --good-ink:#121212; --good-text:#3fc184; --miss:#3a3a37; --tricky:#b49cff; --tricky-ink:#121212; --tricky-text:#b49cff; --on-tile:#121212; --toast:#f2f2ee; --toast-ink:#121212;
-  --c-mix:#b49cff; --c-daily:#ffd21f; --c-weekly:#ff8fc7; --c-look:#2b5cff; --c-jumble:#f2f2ee; --c-gaps:#a9a9a2; --c-hear:#121212; --c-paper:#1fa463; --c-paper-text:#3fc184; color-scheme:dark}}
+  --c-mix:#1a1a19; --c-daily:#ffd21f; --c-weekly:#ff8fc7; --c-look:#2b5cff; --c-jumble:#f2f2ee; --c-gaps:#a9a9a2; --c-hear:#121212; --c-paper:#1fa463; --c-paper-text:#3fc184; color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#0d0d0d; --surface:#1a1a19; --ink:#f2f2ee; --muted:#a3a39c; --line:#2e2e2c; --line-2:#5c5c57;
   --tray:#151514; --edge:#000000; --key:#262624; --key-ink:#f2f2ee;
   --brand:#b49cff; --brand-ink:#121212; --accent:#b49cff;
   --good:#1fa463; --good-ink:#121212; --good-text:#3fc184; --miss:#3a3a37; --tricky:#b49cff; --tricky-ink:#121212; --tricky-text:#b49cff; --on-tile:#121212; --toast:#f2f2ee; --toast-ink:#121212;
-  --c-mix:#b49cff; --c-daily:#ffd21f; --c-weekly:#ff8fc7; --c-look:#2b5cff; --c-jumble:#f2f2ee; --c-gaps:#a9a9a2; --c-hear:#121212; --c-paper:#1fa463; --c-paper-text:#3fc184; color-scheme:dark}
+  --c-mix:#1a1a19; --c-daily:#ffd21f; --c-weekly:#ff8fc7; --c-look:#2b5cff; --c-jumble:#f2f2ee; --c-gaps:#a9a9a2; --c-hear:#121212; --c-paper:#1fa463; --c-paper-text:#3fc184; color-scheme:dark}
 
 html,body{height:100%}
 body{background:var(--bg);color:var(--ink);font-family:var(--f-ui);font-size:16px;padding:0 16px;-webkit-tap-highlight-color:transparent;-webkit-font-smoothing:antialiased;overflow-x:hidden}
@@ -1188,14 +1188,15 @@ li.wk.xed{list-style:none;border-radius:0;box-shadow:none;padding:16px}
 .eyebrow,.sec-title h3,.field>label,.nowcard small,.dl-date,.dl-st,.gbar .count,.cc .cst,.splash .meta,.chip-lv,.chip-st,.kbnote,.lvlnums{font-family:var(--f-mono);letter-spacing:.02em}
 .eyebrow,.sec-title h3,.field>label,.nowcard small{text-transform:uppercase;font-size:.76rem;letter-spacing:.12em}
 
-/* Daily Mix is the headline game: a lilac hero card that leads the page. */
-.feature{color:#121212}
+/* Daily Mix is the headline game: a dark hero card that leads the page, with a lilac Play button. */
+.feature{color:#ffffff}
 .feature p{opacity:1}
 .feature .fkick{font-family:var(--f-mono);text-transform:uppercase;font-size:.76rem;letter-spacing:.12em;font-weight:700;margin:0 0 -6px}
 .feature h2{font-size:2.6rem}
-.feature .pill.on-c{background:#121212;color:#ffffff;min-width:150px}
-.feature .setchip{background:rgba(18,18,18,.1);color:#121212}.feature .setchip:hover{background:rgba(18,18,18,.16)}
-.feature .minigrid i{background:rgba(18,18,18,.14)}.feature .minigrid i.l1{background:#ffffff}
+.feature .pill.on-c{background:var(--accent);color:#121212;min-width:150px}
+.feature .setchip{background:rgba(255,255,255,.14);color:#ffffff}.feature .setchip:hover{background:rgba(255,255,255,.22)}
+.feature .minigrid i{background:rgba(255,255,255,.18)}
+.splash[style*="c-mix"] .pill.on-c:not(.outline){background:var(--accent);color:#121212}
 .top>.feature{margin-bottom:14px}
 @media (min-width:900px){.top>.feature{margin-bottom:0}}
 @media (min-width:900px){.glist button{border-radius:14px;box-shadow:inset 0 0 0 1.5px var(--line)!important}.glist button:hover{box-shadow:inset 0 0 0 1.5px var(--ink)!important}}
@@ -1394,7 +1395,7 @@ function gicon(mode){
 const GAMES={
   daily:{name:'Daily Challenge',d:'Five words, new every day. One is from the year above.',c:'var(--c-daily)',l:'5',ink:true},
   weekly:{name:'Weekly Challenge',d:'Ten words that share a spelling pattern.',c:'var(--c-weekly)',l:'7',ink:true},
-  mix:{name:'Daily Mix',d:'All four games, starting with the words that need most practice.',c:'var(--c-mix)',l:'Aa',ink:true},
+  mix:{name:'Daily Mix',d:'All four games, starting with the words that need most practice.',c:'var(--c-mix)',l:'Aa'},
   look:{name:'Look, Cover, Write',d:'Study the word, cover it up, write it from memory.',c:'var(--c-look)',l:'L'},
   jumble:{name:'Jumble',d:'Put the mixed up letters back in order.',c:'var(--c-jumble)',l:'j',ink:true},
   gaps:{name:'Gaps',d:'Find the letters that have gone missing.',c:'var(--c-gaps)',l:'g',ink:true},
