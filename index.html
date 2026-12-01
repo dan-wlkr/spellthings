@@ -10,7 +10,7 @@
   --brand:#3a5bff; --brand-ink:#ffffff;
   --good:#1ea870; --miss:#5d6180; --tricky:#ff4f9a; --on-tile:#ffffff;
   --toast:#1b1e3c; --toast-ink:#ffffff;
-  --c-mix:#1b1e3c; --c-daily:#ffc21a; --c-weekly:#e8445a; --c-look:#3a5bff; --c-jumble:#ff7a2f; --c-gaps:#0fae98; --c-hear:#8a5cf5; --c-paper:#1d9be0; --on-c:#ffffff;
+  --c-mix:#1b1e3c; --c-daily:#ffc21a; --c-weekly:#e8445a; --c-look:#e8367f; --c-jumble:#ff7a2f; --c-gaps:#0fae98; --c-hear:#8a5cf5; --c-paper:#1d9be0; --on-c:#ffffff;
   --f-word:"Andika","Comic Sans MS",system-ui,sans-serif;
   --f-ui:"Bricolage Grotesque",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
   --spring:cubic-bezier(.3,1.5,.6,1);
@@ -21,13 +21,13 @@
   --tray:#14162c; --edge:#0a0b19; --key:#2a2d4c; --key-ink:#eef0ff;
   --brand:#6680ff; --brand-ink:#ffffff;
   --good:#2fc488; --miss:#3a3e5e; --tricky:#ff5fa6; --toast:#eef0ff; --toast-ink:#1b1e3c;
-  --c-mix:#2a2e64; --c-daily:#f5b70f; --c-weekly:#d93d52; --c-look:#4d6bff; --c-jumble:#f2732a; --c-gaps:#11a690; --c-hear:#8456f0; --c-paper:#1a8fd0; color-scheme:dark}}
+  --c-mix:#2a2e64; --c-daily:#f5b70f; --c-weekly:#d93d52; --c-look:#ec4a8c; --c-jumble:#f2732a; --c-gaps:#11a690; --c-hear:#8456f0; --c-paper:#1a8fd0; color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#0f1024; --surface:#181a33; --ink:#eef0ff; --muted:#9ea3c4; --line:#292c4a; --line-2:#4a4f74;
   --tray:#14162c; --edge:#0a0b19; --key:#2a2d4c; --key-ink:#eef0ff;
   --brand:#6680ff; --brand-ink:#ffffff;
   --good:#2fc488; --miss:#3a3e5e; --tricky:#ff5fa6; --toast:#eef0ff; --toast-ink:#1b1e3c;
-  --c-mix:#2a2e64; --c-daily:#f5b70f; --c-weekly:#d93d52; --c-look:#4d6bff; --c-jumble:#f2732a; --c-gaps:#11a690; --c-hear:#8456f0; --c-paper:#1a8fd0; color-scheme:dark}
+  --c-mix:#2a2e64; --c-daily:#f5b70f; --c-weekly:#d93d52; --c-look:#ec4a8c; --c-jumble:#f2732a; --c-gaps:#11a690; --c-hear:#8456f0; --c-paper:#1a8fd0; color-scheme:dark}
 
 html,body{height:100%}
 body{background:var(--bg);color:var(--ink);font-family:var(--f-ui);font-size:16px;padding:0 16px;-webkit-tap-highlight-color:transparent;-webkit-font-smoothing:antialiased;overflow-x:hidden}
@@ -256,6 +256,7 @@ textarea.scanned{animation:scanFlash 1.2s ease}
 .gbar::after{--wm:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 26' preserveAspectRatio='none'%3E%3Cpath d='M0 0H400V7C340 19 270 17 200 10S70 1 0 12Z'/%3E%3C/svg%3E");background:var(--gc)}
 .gbar h1 i{display:none}.gbar .icon-btn{color:#fff}.gbar .icon-btn:hover{background:rgba(255,255,255,.16)}.gbar .count{color:rgba(255,255,255,.85)}
 .gbar.plain{--gc:#3a5bff}
+.gbar.ink{color:#1b1e3c}.gbar.ink .icon-btn{color:#1b1e3c}.gbar.ink .icon-btn:hover{background:rgba(0,0,0,.08)}.gbar.ink .count{color:rgba(27,30,60,.75)}
 .kidform .jmsg:empty{display:none}
 /* Delete account sits at the very bottom of the drawer, apart from everything else. */
 .sheet-scroll:has(#kdel){display:flex;flex-direction:column}
@@ -3076,9 +3077,11 @@ function results(){
   const earned=G.res.filter(r=>r.star).length;S.stars+=earned+bonus;S.lastPlayed=Date.now();save();if(S.cls&&S.cls.share)shareProgress();
   const lvB=levelOf(before),lvA=levelOf(S.stars);
   const pct=total?Math.round(right/total*100):0;
+  // Results keep the colour of what was just played: the challenge, or the game.
+  const rg=GAMES[G.challenge]||GAMES[G.mode]||GAMES.mix;
   const head=bonus===10?'Week complete':bonus===5?'Challenge done':pct===100?'Perfect round':pct>=70?'Splendid work':'Good practice';
   app.innerHTML=`
-  <div class="gbar plain"><button class="icon-btn" id="x" aria-label="Back to games">${backI}</button><h1>Results</h1><span class="count"></span></div>
+  <div class="gbar${rg.ink?' ink':''}" style="--gc:${rg.c}"><button class="icon-btn" id="x" aria-label="Back to games">${backI}</button><h1>Results</h1><span class="count"></span></div>
   <div class="glayout reslayout"><section class="gmain res">
     <h1 class="fade ${pct===100?'party':''}" aria-label="${head}">${pct===100?[...head].map((c,i)=>c===' '?'<span class="sp"> </span>':`<span style="--i:${i}">${c}</span>`).join(''):head}</h1>
     ${extra?`<p class="prompt fade">${esc(extra)}</p>`:''}
