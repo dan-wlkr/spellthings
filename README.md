@@ -10,7 +10,7 @@ Live at [spellthings.danwalker.site](https://spellthings.danwalker.site)
 - Words that stick: each right answer fills a box, three full boxes and a word is learnt, tricky words come back sooner
 - Daily Challenge, Weekly Challenge and Daily Mix
 - Built in word lists for each school year, plus your own lists
-- Paper Test with a printable A4 answer sheet, marked by a grown-up
+- Paper Test: the app or a grown-up reads each word aloud, the child writes it on paper, and a grown-up marks it (with a printable A4 answer sheet)
 - Several children on one device, each with their own progress
 
 ## Classes and scanning

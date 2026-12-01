@@ -91,8 +91,11 @@ textarea.scanned{animation:scanFlash 1.2s ease}
 .pp-sum{font-weight:700;color:var(--muted)}.pp-sum b{color:var(--ink);font-size:1.2rem}
 @media (min-width:700px){.pp-marks{grid-template-columns:1fr 1fr}}
 
-.pp-mode{width:min(100%,300px)}
-.pp-mode button.on{background:var(--surface);color:var(--ink);box-shadow:0 1px 0 var(--line),0 2px 6px rgba(20,30,90,.08)}
+.pp-mode,.pp-reader{width:min(100%,300px)}
+.pp-reader{margin-top:-8px}
+.pp-label{margin:0 0 -10px;font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.pp-read .soundclue b{font-family:var(--f-word)}
+.pp-mode button.on,.pp-reader button.on{background:var(--surface);color:var(--ink);box-shadow:0 1px 0 var(--line),0 2px 6px rgba(20,30,90,.08)}
 .pp-steps{list-style:none;margin:0;padding:0;display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
 .pp-steps li{padding:5px 11px;border-radius:999px;background:var(--tray);color:var(--muted);font-weight:800;font-size:.8rem;letter-spacing:.02em;transition:background .25s,color .25s}
 .pp-steps li.on{background:var(--c-paper);color:#fff}
@@ -1317,7 +1320,7 @@ const GAMES={
   jumble:{name:'Jumble',d:'Put the mixed up letters back in order.',c:'var(--c-jumble)',l:'j'},
   gaps:{name:'Gaps',d:'Find the letters that have gone missing.',c:'var(--c-gaps)',l:'g'},
   hear:{name:'Spelling Test',d:'Listen to the word, then spell it.',c:'var(--c-hear)',l:'s'},
-  paper:{name:'Paper Test',d:'Listen and write each word on paper, then a grown-up marks it.',c:'var(--c-paper)',l:'p'}
+  paper:{name:'Paper Test',d:'The app or a grown-up reads each word, you write it on paper, then a grown-up marks it.',c:'var(--c-paper)',l:'p'}
 };
 
 /* ---------- sound ---------- */
@@ -2798,20 +2801,30 @@ async function printSheet(n){
 }
 
 /* ---------- Paper Test ---------- */
-// Away from the screen: the app reads each word, he writes it on paper, then a grown-up marks it here.
+// Away from the screen: the app or a grown-up reads each word, the child writes it on paper, then a grown-up marks it here.
 function paperTurn(){
   G.pstage=G.pstage||'ready';G.cur='paper';G.pmode=G.pmode||'test';
-  const n=G.q.length,st=G.pstage,prac=G.pmode==='practise';
+  const n=G.q.length,st=G.pstage,prac=G.pmode==='practise',byGrown=!prac&&S.preader==='grown';
   if(st==='write'&&prac)return paperPractise();
-  const head=st==='mark'?'Marking':prac?'Paper Practice':GAMES.paper.name,count=st==='write'?`${G.i+1} of ${n}`:'';
+  const head=st==='mark'?'Marking':prac?'Paper Practice':st==='write'&&byGrown?'Read aloud':GAMES.paper.name,count=st==='write'?`${G.i+1} of ${n}`:'';
   const dots=()=>G.q.map((_,i)=>`<i class="${i<G.i?'done':i===G.i&&st==='write'?'now':''}"></i>`).join('');
   let body='';
   if(st==='ready')body=`<div class="pp-art" aria-hidden="true">${gicon('paper')}</div>
       <h2>Get a pencil and paper</h2>
       <div class="seg pp-mode" role="radiogroup" aria-label="Mode">${[['test','Test'],['practise','Practise']].map(([v,l])=>`<button type="button" role="radio" data-v="${v}" aria-checked="${G.pmode===v}" class="${G.pmode===v?'on':''}">${l}</button>`).join('')}</div>
-      <p class="prompt">${prac?`See each word, cover it, write it from memory, then check it yourself. No marking needed.`:`Hear each word and write it next to its number. A grown-up marks it at the end.`} Write 1 to ${n} down the side, or print an answer sheet.</p>
+      ${prac?'':`<p class="pp-label" id="prl">Who reads the words?</p>
+      <div class="seg pp-reader" role="radiogroup" aria-labelledby="prl">${[['app','The app'],['grown','A grown-up']].map(([v,l])=>{const on=(S.preader||'app')===v;return `<button type="button" role="radio" data-v="${v}" aria-checked="${on}" class="${on?'on':''}">${l}</button>`}).join('')}</div>`}
+      <p class="prompt">${prac?`See each word, cover it, write it from memory, then check it yourself. No marking needed.`:byGrown?`A grown-up reads each word from the phone, you write it next to its number, then they mark it at the end.`:`Hear each word and write it next to its number. A grown-up marks it at the end.`} Write 1 to ${n} down the side, or print an answer sheet.</p>
       <div class="pp-lines" aria-hidden="true">${G.q.slice(0,Math.min(n,4)).map((_,i)=>`<span><b>${i+1}</b><i></i></span>`).join('')}${n>4?'<span class="more">…</span>':''}</div>
       <div class="pp-acts"><button class="pill" id="pgo">I’m ready</button><button class="pill outline" id="pprint">${printI}Print an answer sheet</button></div>`;
+  else if(st==='write'&&byGrown){const w=G.q[G.i],clue=clueFor(w);
+    const said=clue?esc(clue).replace('___',`<b>${esc(clue.startsWith('___')?w.charAt(0).toUpperCase()+w.slice(1):w)}</b>`):'';
+    body=`<div class="pp-track" aria-hidden="true">${dots()}</div>
+      <span class="pp-num"><small>Word</small>${G.i+1}</span>
+      <div class="pp-word">${esc(w)}</div>
+      ${said?`<p class="soundclue">${said}</p>`:''}
+      <p class="prompt">${said?'Say the word, read the sentence, then say the word again.':'Say the word clearly, then say it once more.'} Give time to write it next to number ${G.i+1}.</p>
+      <div class="pp-acts"><button class="pill" id="pnext">${G.i+1>=n?'All read out':'Next word'}</button><button class="pill outline" id="phear">${sp(18)} How to say it</button></div>`}
   else if(st==='write'){const w=G.q[G.i],clue=clueFor(w);
     body=`<div class="pp-track" aria-hidden="true">${dots()}</div>
       <span class="pp-num"><small>Word</small>${G.i+1}</span>
@@ -2828,14 +2841,25 @@ function paperTurn(){
       <ol class="pp-marks">${G.q.map((w,i)=>`<li><button class="pp-m ok" data-i="${i}" aria-pressed="false"><span class="n">${i+1}</span><span class="w">${esc(w)}</span><span class="mk" aria-hidden="true"></span><span class="sr">Right</span></button></li>`).join('')}</ol>
       <div class="pp-sum" id="psum"></div>
       <button class="pill" id="pdone">Done marking</button>`;
-  app.innerHTML=`<div class="gscreen pp pp-${st}">
+  app.innerHTML=`<div class="gscreen pp pp-${st}${st==='write'&&byGrown?' pp-read':''}">
     <div class="gbar" style="--gc:${GAMES.paper.c}"><button class="icon-btn" id="back" aria-label="Stop and go back">${backI}</button><h1><i></i>${head}</h1><span class="count">${count}</span></div>
     <section class="pp-page fade">${body}</section></div>`;
   app.querySelector('#back').onclick=quitRound;
   const go=next=>{G.pstage=next;paperTurn()};
-  if(st==='ready'){const b=app.querySelector('#pgo');b.focus({preventScroll:true});onKey=k=>{if(k==='enter')b.click()};b.onclick=()=>{sfx.soft();Speech.warm();G.i=0;G.pph='look';go('write')};
+  if(st==='ready'){const b=app.querySelector('#pgo');b.focus({preventScroll:true});onKey=k=>{if(k==='enter')b.click()};b.onclick=async()=>{sfx.soft();
+      // The words show on screen when a grown-up reads them, so check it's a grown-up holding the phone.
+      if(byGrown&&!await grownUp({always:true,why:'The words will show on screen for you to read out. Answer this to start.'}))return;
+      Speech.warm();G.i=0;G.pph='look';go('write')};
+    app.querySelectorAll('.pp-reader button').forEach(m=>m.onclick=()=>{if((S.preader||'app')===m.dataset.v)return;S.preader=m.dataset.v;save();sfx.soft();app.dataset.quiet='1';paperTurn();requestAnimationFrame(()=>requestAnimationFrame(()=>delete app.dataset.quiet))});
     app.querySelectorAll('.pp-mode button').forEach(m=>m.onclick=()=>{if(G.pmode===m.dataset.v)return;G.pmode=m.dataset.v;sfx.soft();app.dataset.quiet='1';paperTurn();requestAnimationFrame(()=>requestAnimationFrame(()=>delete app.dataset.quiet))});app.querySelector('#pprint').onclick=e=>{sfx.soft();const t=e.currentTarget;t.disabled=true;printSheet(n).finally(()=>t.disabled=false)}}
-  if(st==='write'){
+  if(st==='write'&&byGrown){
+    const w=G.q[G.i];Speech.prefetch(w);if(G.q[G.i+1])Speech.prefetch(G.q[G.i+1]);
+    const hb=app.querySelector('#phear');hb.onclick=()=>say(w,null,hb);
+    const nx=app.querySelector('#pnext');onKey=k=>{if(k==='enter')nx.click()};
+    // The grown-up already has the phone, so go straight to marking.
+    nx.onclick=()=>{sfx.soft();Speech.stop();if(G.i+1>=n){go('mark')}else{G.i++;paperTurn()}};
+  }
+  else if(st==='write'){
     const w=G.q[G.i],b=app.querySelector('#ps');Speech.prefetch(w);if(G.q[G.i+1])Speech.prefetch(G.q[G.i+1]);
     const play=()=>say(w,null,b);b.onclick=play;setTimeout(()=>{if(b.isConnected)play()},400);
     const nx=app.querySelector('#pnext');onKey=k=>{if(k==='enter')nx.click()};
