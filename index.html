@@ -1970,8 +1970,7 @@ function splash(mode,list,opts={}){
   if(q[0])Speech.prefetch(q[0]);
   const el=document.createElement('div');el.className='splash'+(g.ink?' ink':'');el.style.setProperty('--sc',g.c);
   el.innerHTML=`${gicon(mode)}<h1>${g.name}</h1><p>${esc(g.d)}</p>
-    <div class="acts"><button class="pill on-c" id="play">Play</button><button class="pill on-c outline" id="sback">Back</button></div>
-    <div class="meta"><b>${new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})}</b>${q.length} words from ${esc(g.from||active().name)}</div>`;
+    <div class="acts"><button class="pill on-c" id="play">Play</button><button class="pill on-c outline" id="sback">Back</button></div>`;
   document.body.appendChild(el);
   // Closing shrinks the colour into the button that was pressed, revealing the screen behind it in place.
   const close=btn=>{
