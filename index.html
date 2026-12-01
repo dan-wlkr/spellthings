@@ -1170,6 +1170,7 @@ li.wk.xed{list-style:none;border-radius:0;box-shadow:none;padding:16px}
 .masthead+.dateline,.masthead+.subbar{margin-top:18px}
 @media (min-width:900px){.masthead+.dateline,.masthead+.subbar{margin-top:26px}}
 .gbar{filter:none;border-bottom:1.5px solid var(--ink);padding-bottom:10px;margin-bottom:24px;position:sticky;top:0;z-index:20}
+html.splashing,html.splashing body{background:var(--top)}html.splashing .masthead{visibility:hidden}
 /* Safari on iOS 26 ignores theme-color and tints the status bar from a sticky or fixed bar at the top,
    so the game bar sticks to the top edge like the main bar does. */
 .gbar::before,.gbar::after{display:none}
@@ -1974,6 +1975,7 @@ function splash(mode,list,opts={}){
   document.body.appendChild(el);
   // Closing shrinks the colour into the button that was pressed, revealing the screen behind it in place.
   const close=btn=>{
+    el.classList.add('closing');syncTop();
     if(RM||!el.animate){el.remove();return}
     const r=btn.getBoundingClientRect(),x=Math.round(r.left+r.width/2),y=Math.round(r.top+r.height/2);
     const R=Math.ceil(Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y)));
@@ -1983,7 +1985,7 @@ function splash(mode,list,opts={}){
   el.querySelector('#play').onclick=e=>{const b=e.currentTarget;start(g.play||mode,q,g.challenge);close(b)};
   // Back plays the opening in reverse: the content sinks away last-in first-out, then the colour lifts.
   const back=()=>{
-    onKey=null;if(RM||!el.animate){el.remove();return}
+    onKey=null;el.classList.add('closing');syncTop();if(RM||!el.animate){el.remove();return}
     const kids=[...el.children].reverse();
     kids.forEach((c,i)=>{c.getAnimations().forEach(a=>a.cancel());c.animate([{opacity:1,transform:'none'},{opacity:0,transform:'translateY(8px)'}],{duration:220,delay:i*45,easing:'ease-in',fill:'forwards'})});
     el.animate([{opacity:1},{opacity:0}],{duration:240,delay:kids.length*45+120,easing:'ease-out',fill:'forwards'}).onfinish=()=>el.remove();
@@ -3291,7 +3293,10 @@ function welcomeKid(){
 // iPhone Safari tints the status bar from theme-color, so it follows whatever sits at the top:
 // a game's start screen, a game's header bar, or the page itself.
 const topMeta=document.querySelector('meta[name="theme-color"]');let topQ=0;
-function syncTop(){topQ=0;const el=document.querySelector('.splash')||document.querySelector('.gbar')||document.querySelector('.masthead');
+function syncTop(){topQ=0;const sp=document.querySelector('.splash:not(.closing)');const el=sp||document.querySelector('.gbar')||document.querySelector('.masthead');
+  // Under a start screen, the grey top bar would still be the bar Safari samples, so it steps aside
+  // and the page behind takes the start screen's colour until it starts to close.
+  document.documentElement.classList.toggle('splashing',!!sp);if(sp)document.documentElement.style.setProperty('--top',getComputedStyle(sp).backgroundColor);
   let c=el?getComputedStyle(el).backgroundColor:'';if(!c||c==='rgba(0, 0, 0, 0)'||c==='transparent')c=getComputedStyle(document.body).backgroundColor;
   if(topMeta&&topMeta.content!==c)topMeta.content=c}
 const queueTop=()=>{if(!topQ)topQ=requestAnimationFrame(syncTop)};
