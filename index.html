@@ -1169,7 +1169,9 @@ li.wk.xed{list-style:none;border-radius:0;box-shadow:none;padding:16px}
 .listsbtn{background:var(--ink);color:var(--bg);box-shadow:none;border-radius:8px}
 .masthead+.dateline,.masthead+.subbar{margin-top:18px}
 @media (min-width:900px){.masthead+.dateline,.masthead+.subbar{margin-top:26px}}
-.gbar{filter:none;border-bottom:1.5px solid var(--ink);padding-bottom:10px;margin-bottom:24px}
+.gbar{filter:none;border-bottom:1.5px solid var(--ink);padding-bottom:10px;margin-bottom:24px;position:sticky;top:0;z-index:20}
+/* Safari on iOS 26 ignores theme-color and tints the status bar from a sticky or fixed bar at the top,
+   so the game bar sticks to the top edge like the main bar does. */
 .gbar::before,.gbar::after{display:none}
 .cc,.feature,.glist .sq,.og span,.pill,.k,.lc,.t,.icon-btn,.nowcard,.chip-lv,.lbadge,.asktile,.nl-plus,.score-chip,.pchip,.kidchip,.av,.listnudge,.newlist,.yrnudge{box-shadow:none!important;filter:none}
 .cc,.feature{border-radius:14px;margin-bottom:0;outline:1.5px solid var(--ink);outline-offset:-1.5px}
@@ -2682,7 +2684,7 @@ async function reveal(w,attempt,row,board,dock,skipped){
     await wait(150);
     await Promise.all(t2.map((t,i)=>flip(t,i*110,()=>setT(t,w[i],pos[i]?'ok':'tricky'))));
     toast(skipped?'Skipped':'Not quite',1500,'var(--tricky)');
-    const h=document.createElement('p');h.className='hint fade';h.innerHTML='<b></b>Orange letters are the tricky part. Say them out loud as you look.';below.appendChild(h);
+    const h=document.createElement('p');h.className='hint fade';h.innerHTML='<b></b>The highlighted letters are the tricky part. Say them out loud as you look.';below.appendChild(h);
     row._r2=r2;
   }
   dock.innerHTML=`<div class="acts-row">${canSpeak?`<button class="pill outline" id="s2">${sp(18)} Hear it</button>`:''}<button class="pill" id="next">${G.i+1>=G.q.length?'See results':'Next word'}</button></div>`;
