@@ -1174,7 +1174,7 @@ html.splashing,html.splashing body{background:var(--top)}#topband{position:fixed
 /* Safari on iOS 26 ignores theme-color and tints the status bar from a sticky or fixed bar at the top,
    so the game bar sticks to the top edge like the main bar does. */
 .gbar::before,.gbar::after{display:none}
-.cc,.feature,.glist .sq,.og span,.pill,.k,.lc,.t,.icon-btn,.nowcard,.chip-lv,.lbadge,.asktile,.nl-plus,.score-chip,.pchip,.kidchip,.av,.listnudge,.newlist,.yrnudge{box-shadow:none!important;filter:none}
+.cc,.feature,.glist .sq,.og span,.pill,.icon-btn,.nowcard,.chip-lv,.lbadge,.asktile,.nl-plus,.score-chip,.pchip,.kidchip,.av,.listnudge,.newlist,.yrnudge{box-shadow:none!important;filter:none}
 .cc,.feature{border-radius:14px;margin-bottom:0;outline:1.5px solid var(--ink);outline-offset:-1.5px}
 .cc{color:#121212}.cc.weekly .dots5 i,.cc.daily .dots5 i{background:rgba(18,18,18,.18)}.cc .dots5 i.on{background:#121212}
 .glist .sq,.og span{border-radius:12px;outline:1.5px solid var(--ink);outline-offset:-1.5px}
@@ -1203,6 +1203,48 @@ html.splashing,html.splashing body{background:var(--top)}#topband{position:fixed
 .top>.feature{margin-bottom:14px}
 @media (min-width:900px){.top>.feature{margin-bottom:0}}
 @media (min-width:900px){.glist button{border-radius:14px;box-shadow:inset 0 0 0 1.5px var(--line)!important}.glist button:hover{box-shadow:inset 0 0 0 1.5px var(--ink)!important}}
+
+/* Field in the games: one thin outline weight, 8-12px corners, no 3D edges.
+   Ink outlines on what you tap or fill; lilac for highlights and key presses. */
+.t{border:1.5px solid var(--line-2);border-radius:calc(var(--ts)*.16);background:var(--surface);box-shadow:none}
+.t.filled{border-color:var(--ink);box-shadow:none}
+.t.given{background:var(--tray);border-color:var(--tray);color:var(--muted)}
+.t.blank{border:1.5px dashed var(--ink);background:var(--tray)}
+.t.ok,.t.no,.t.tricky{box-shadow:none}
+.t.ok{border-color:var(--ink)}.t.tricky{border-color:var(--ink)}
+.t.no{background:var(--tray);border:1.5px dashed var(--line-2);color:var(--ink)}
+.track i{border-radius:1px;height:4px}
+.kb{background:var(--tray);border-radius:12px;border:1.5px solid var(--line)}
+.k{border-radius:8px;box-shadow:inset 0 0 0 1.5px var(--line-2)}
+.k:active{box-shadow:inset 0 0 0 1.5px var(--ink)}
+.k.wide{border-radius:8px;box-shadow:none}
+.k.wide.del{box-shadow:inset 0 0 0 1.5px var(--line-2)}
+.k.hit{background:var(--accent);color:#121212;box-shadow:inset 0 0 0 1.5px var(--ink)}
+.k.wide.hit{background:var(--accent);color:#121212;box-shadow:inset 0 0 0 1.5px var(--ink)}
+.kb.desk{border-radius:14px}.kb.desk .k{border-radius:10px}
+.lc{border-radius:10px;box-shadow:inset 0 0 0 1.5px var(--ink)}
+.lc:active{background:var(--accent);color:#121212}
+.speaker{border-radius:20px;box-shadow:inset 0 0 0 1.5px var(--ink)}
+.speaker::after{border-radius:20px}
+@media (min-width:900px){.speaker{border-radius:24px}.speaker::after{border-radius:24px}}
+.pp-art{border-radius:20px}
+.pp-ans{border-radius:12px;box-shadow:inset 0 0 0 1.5px var(--ink)}
+.pp-ans .caret{background:var(--ink)}
+.pp-mode,.pp-reader{border-radius:10px}
+.pp-mode button,.pp-reader button{border-radius:8px}
+.pp-mode button.on,.pp-reader button.on{box-shadow:inset 0 0 0 1.5px var(--ink)}
+.pp-word{border-radius:12px;box-shadow:inset 0 0 0 1.5px var(--ink)}
+.pp-word.covered{box-shadow:inset 0 0 0 1.5px var(--ink)}
+.pp-m{border-radius:12px;box-shadow:inset 0 0 0 1.5px var(--line-2)}
+.pp-m.no{box-shadow:inset 0 0 0 1.5px var(--ink)}
+.pp-lines{border-radius:12px;box-shadow:inset 0 0 0 1.5px var(--line-2)}
+.stat{border-radius:12px;background:var(--surface);box-shadow:inset 0 0 0 1.5px var(--line)}
+.stat span{font-family:var(--f-mono);letter-spacing:.02em}
+.sgrid i{border-radius:4px;box-shadow:none}
+.rlist em,.rlist2 em{border-radius:4px}
+.lvlup{border-radius:14px;box-shadow:inset 0 0 0 1.5px var(--ink);background:var(--surface)}
+.lvlup .eyebrow{color:var(--ink)}
+.statrow div{border-radius:14px;box-shadow:inset 0 0 0 1.5px var(--line)}
 </style>
 
 <div class="wrap" id="app"></div>
@@ -3295,7 +3337,7 @@ const topMeta=document.querySelector('meta[name="theme-color"]');let topQ=0;
 function syncTop(){topQ=0;const sp=document.querySelector('.splash:not(.closing)');const el=sp||document.querySelector('.gbar')||document.querySelector('.masthead');
   // Under a start screen, the grey top bar would still be the bar Safari samples, so it steps aside
   // and the page behind takes the start screen's colour until it starts to close.
-  document.documentElement.classList.toggle('splashing',!!sp);if(sp)document.documentElement.style.setProperty('--top',getComputedStyle(sp).backgroundColor);
+  document.documentElement.classList.toggle('splashing',!!sp);app.inert=!!sp;if(sp)document.documentElement.style.setProperty('--top',getComputedStyle(sp).backgroundColor);
   // Safari tints from a header-sized bar pinned to the top, not a full-screen layer, so a start screen
   // gets an invisible band in its own colour along the top edge while it's open.
   let band=document.getElementById('topband');
