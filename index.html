@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#e4e4df"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Spellthings</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,500..800&display=swap">
@@ -3286,6 +3286,16 @@ function welcomeKid(){
   };
 }
 
+// iPhone Safari tints the status bar from theme-color, so it follows whatever sits at the top:
+// a game's start screen, a game's header bar, or the page itself.
+const topMeta=document.querySelector('meta[name="theme-color"]');let topQ=0;
+function syncTop(){topQ=0;const el=document.querySelector('.splash')||document.querySelector('.gbar')||document.querySelector('.masthead');
+  let c=el?getComputedStyle(el).backgroundColor:'';if(!c||c==='rgba(0, 0, 0, 0)'||c==='transparent')c=getComputedStyle(document.body).backgroundColor;
+  if(topMeta&&topMeta.content!==c)topMeta.content=c}
+const queueTop=()=>{if(!topQ)topQ=requestAnimationFrame(syncTop)};
+new MutationObserver(queueTop).observe(document.body,{childList:true,subtree:true});
+new MutationObserver(()=>{queueTop();setTimeout(syncTop,500)}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>setTimeout(syncTop,50));
 // Returning families go straight to the games; first visits get the tour.
 if(R.toured)welcome();else onboard();
 })();
