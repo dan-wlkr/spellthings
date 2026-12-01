@@ -1,6 +1,6 @@
 # spellthings
 
-A spelling practice app for kids. You add your own weekly spellings and practise them through quick games, with stars, levels and streaks to keep it fun.
+A spelling practice app for kids and their parents. A grown-up types in the spellings that came home from school, and the child practises them through quick games, with stars, levels and streaks to keep it fun.
 
 Live at [spellthings.danwalker.site](https://spellthings.danwalker.site)
 
@@ -9,18 +9,18 @@ Live at [spellthings.danwalker.site](https://spellthings.danwalker.site)
 - Games: Look, Cover, Write, Jumble, Gaps, Spelling Test and Test
 - Words that stick: each right answer fills a box, three full boxes and a word is learnt, tricky words come back sooner
 - Daily Challenge, Weekly Challenge and Daily Mix
-- Built in word lists for each school year, plus your own lists
+- Your own lists: type or paste the week's spellings (or add them while setting up a child) and they're ready to play. One list can go to several children at once
+- Built in word lists for each school year
 - Test: a real spelling test. Type the answers in the app and it marks them when handed in, or write them on paper (read out by the app or a grown-up, with a printable A4 answer sheet) for a grown-up to mark
 - Several children on one device, each with their own progress
 
-## Classes and scanning
+## Phase 1: families
 
-Two features only work when spellthings is opened inside Claude:
+This first phase is for parents and children. Teacher mode, classes and class codes are switched off for now (`SCHOOLS` in `index.html`) and will come back when schools are added.
 
-- **Classes:** teachers set weekly spellings for their class, and families join with a class code
-- **Scan a list:** photograph a spelling sheet and Claude turns it into a word list
+## Scanning
 
-On this site those parts are hidden, and everything else works as normal.
+**Scan a list** (photograph a spelling sheet and Claude turns it into a word list) only works when spellthings is opened inside Claude. On this site the button is hidden, and everything else works as normal.
 
 ## Files
 

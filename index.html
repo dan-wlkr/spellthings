@@ -1033,6 +1033,19 @@ li.wk.xed{list-style:none;border-radius:0;box-shadow:none;padding:16px}
 .welcome .swatches{gap:12px}
 .welcome .kidform .pill{margin-top:8px;height:54px}
 .welcome .roles{gap:14px}
+.newlist,.listnudge{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:14px 16px;border-radius:18px;background:color-mix(in srgb,var(--brand) 9%,var(--surface));box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--brand) 35%,transparent);color:var(--ink)}
+.newlist>span:nth-child(2),.listnudge>span:nth-child(2){flex:1;min-width:0}
+.newlist b,.listnudge b{display:block;font-weight:800}.newlist small,.listnudge small{display:block;color:var(--muted);font-weight:600;font-size:.85rem}
+.nl-plus{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--brand);color:#fff;font-size:1.6rem;font-weight:700;line-height:1;box-shadow:inset 0 -3px 0 rgba(0,0,0,.18)}
+.listnudge{margin:0 0 14px}
+.setsheet .newlist{margin-bottom:12px}
+.field textarea.wlist{min-height:120px}
+.wcount{font-weight:800;color:var(--brand)}
+.forkids{display:flex;gap:8px;flex-wrap:wrap}
+.forkids .chip{gap:8px;padding:7px 14px 7px 7px}
+.forkids .chip .av{width:26px;height:26px;font-size:.85rem}
+.forkids .chip{color:var(--ink)}.forkids .chip.on{color:var(--bg)}
+.oc-code.oc-new{letter-spacing:.02em}
 .opt{text-transform:none;letter-spacing:0;font-weight:600;color:var(--muted);margin-left:4px}
 .welcome .jmsg:empty{display:none}
 @media (min-width:900px){.welcome .wcard{gap:36px}.welcome .kidform{gap:30px}}
@@ -1200,6 +1213,10 @@ const THEMES={
     {name:'Year 5 and 6 tricky words',d:'From the statutory list.',words:['accommodate', 'rhythm', 'necessary', 'embarrass', 'queue', 'yacht', 'conscience', 'leisure', 'mischievous', 'neighbour']}
   ]
 };
+/* ---------- phase ---------- */
+// Phase 1 is for families: a grown-up makes lists, a child plays them. Classes, teacher mode and
+// class codes are switched off until schools come later; their code stays, gated by this flag.
+const SCHOOLS=false;
 /* ---------- children ---------- */
 // One saved record holds every child; S always points at whoever is playing.
 const KID_COLOURS=['#3a5bff','#ff7a2f','#0fae98','#8a5cf5','#e8445a','#ffc21a'];
@@ -1220,6 +1237,7 @@ let S=R.kids.find(k=>k.id===R.current)||R.kids[0];R.current=S.id;save();
 // Light or dark: follows the device until someone picks one, then remembers it on this device.
 function effTheme(){const t=document.documentElement.dataset.theme;if(t==='dark'||t==='light')return t;return matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}
 if(R.theme)document.documentElement.dataset.theme=R.theme;
+if(!SCHOOLS&&R.mode==='teacher'){delete R.mode;save()}
 function switchKid(id){S=R.kids.find(k=>k.id===id)||R.kids[0];R.current=S.id;showAll=false;save();if(typeof watchClass==='function')watchClass()}
 const kidColour=k=>KID_COLOURS[(k.colour||0)%KID_COLOURS.length];
 const avatar=(k,cls='')=>`<span class="av ${cls}" style="--av:${kidColour(k)};--avink:${(k.colour%KID_COLOURS.length)===5?'#1b1e3c':'#fff'}" aria-hidden="true">${esc((k.name||'?').trim().charAt(0).toUpperCase()||'?')}</span>`;
@@ -1539,7 +1557,7 @@ let showAll=false;
 let backTo=null;
 function goBack(){const f=backTo;home();if(f)f()}
 function home(){
-  if(R.mode==='teacher')return teacher();
+  if(SCHOOLS&&R.mode==='teacher')return teacher();
   onKey=null;Speech.stop();closeSheet(true);app.dataset.view='hub';backTo=null;
   const set=active(),n=set.words.length,learnt=set.words.filter(w=>m(w)>=3).length;
   const date=new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
@@ -1550,7 +1568,7 @@ function home(){
   <header class="masthead fade"><div class="wordmark"><span class="wm" aria-label="spellthings"><span class="lt lt-s" aria-hidden="true">s</span><span aria-hidden="true">pell</span><span class="lt lt-t" aria-hidden="true">t</span><b aria-hidden="true">hings</b></span></div>
     <div class="mh-r"><button class="listsbtn" id="lists">${listsI}<span>Lists</span></button><button class="icon-btn" id="settings" aria-label="Settings">${gearI}</button></div></header>
   <div class="dateline fade"><button class="kidchip pchip" id="kid" style="--pc:${kidColour(S)};--pink:${(S.colour%KID_COLOURS.length)===5?'#1b1e3c':'#fff'}" aria-label="${esc(S.name)} is playing. Change player"><span class="kn">${esc(S.name)}</span><svg class="kchev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><span class="dl-r"><span class="dl-date">${date}</span>${st?`<span class="dl-st"><b>${st} day</b> streak</span>`:''}<button class="score-chip" id="stars" aria-label="Level ${levelOf(S.stars)+1}, ${S.stars} stars. See stars and levels"><span class="chip-lv" aria-hidden="true"><span class="lv-full">Level </span><span class="lv-short">Lv </span>${levelOf(S.stars)+1}</span><span class="chip-st" aria-hidden="true">${starI}${S.stars}</span></button></span></div>
-  ${S.year?'':`<button class="yrnudge fade" id="yrn"><span><b>Add ${esc(S.name)}’s school year</b><small>So the words start at the right level.</small></span>${chevI}</button>`}
+  ${S.year?(S.sets.length?'':`<button class="listnudge fade" id="lnudge"><span class="nl-plus" aria-hidden="true">+</span><span><b>Add ${esc(S.name)}’s spellings from school</b><small>Type in this week’s list and it’s ready to play.</small></span>${chevI}</button>`):`<button class="yrnudge fade" id="yrn"><span><b>Add ${esc(S.name)}’s school year</b><small>So the words start at the right level.</small></span>${chevI}</button>`}
   <div class="hub"><div class="hub-main"><div class="top">
   <div class="chal fade">
     <button class="cc daily ${today?'done':''}" id="daily">
@@ -1583,7 +1601,7 @@ function home(){
     <div class="meter2" aria-hidden="true"><i style="width:${n?learnt/n*100:0}%"></i><i class="p" style="width:${n?practising/n*100:0}%"></i></div>
     <p class="note" style="margin:0">${n} words. ${learnt} learnt, ${practising} being practised.</p>
     ${upnext.length?`<div class="upnext"><p class="eyebrow">Up next</p><ul>${upnext.map(w=>{const lv=m(w);return `<li><span class="w">${esc(w)}</span><span class="lv" aria-label="${lv} of 3">${[0,1,2].map(j=>`<i class="${j<lv?'on':''}"></i>`).join('')}</span></li>`}).join('')}</ul></div>`:`<p class="note" style="margin:0">Every word in this set is learnt.</p>`}
-    <div class="acts-row setacts" style="justify-content:flex-start"><button class="pill" id="seewords">See words</button><button class="pill outline" id="switch">Switch set</button></div>
+    <div class="acts-row setacts" style="justify-content:flex-start"><button class="pill" id="seewords">See words</button><button class="pill outline" id="switch">Switch set</button><button class="pill outline" id="newl">+ New list</button></div>
   </div>
   <div class="statrow fade" style="animation-delay:.2s">
     <div><b>${S.stars}</b><span>Stars</span></div><div><b>${st}</b><span>Day streak</span></div><div><b>${totalLearnt}</b><span>Words learnt</span></div>
@@ -1602,6 +1620,8 @@ function home(){
   app.querySelector('#stars').onclick=openStars;
   app.querySelector('#kid').onclick=()=>openKids();
   const yn=app.querySelector('#yrn');if(yn)yn.onclick=gated(()=>openKids('form',S.id));
+  const ln=app.querySelector('#lnudge');if(ln)ln.onclick=gated(()=>{sfx.soft();edit(null)});
+  app.querySelector('#newl').onclick=gated(()=>{sfx.soft();edit(null)});
   app.querySelector('#go').onclick=()=>splash('mix');
   app.querySelector('#daily').onclick=()=>{const dp=dailyPick();splash('daily',dp.w,{play:'mix',challenge:'daily',from:'today’s challenge',d:dp.desc})};
   app.querySelector('#weekly').onclick=()=>splash('weekly',weeklyQueue(),{play:'mix',challenge:'weekly',d:`${t.name}. ${t.d}`,from:'this week’s challenge'});
@@ -1662,7 +1682,7 @@ function openKids(view,editId){
           <div class="yrs" role="radiogroup" aria-label="School year">${YEARS.map(y=>`<button type="button" class="yr ${y===y0?'on':''}" data-y="${y}" role="radio" aria-checked="${y===y0}"><b>Year ${y}</b><small>${yearAge(y)}</small></button>`).join('')}</div>
           <small>Sets the built-in word list and the Daily Challenge to the right level.</small></div>
         <div class="field"><label>Colour</label><div class="swatches" role="radiogroup" aria-label="Colour">${KID_COLOURS.map((c,i)=>`<button type="button" class="sw ${i===c0?'on':''}" data-c="${i}" style="--sw:${c}" role="radio" aria-checked="${i===c0}" aria-label="Colour ${i+1}"></button>`).join('')}</div></div>
-        ${kc?`<div class="field"><label>Class</label><div class="kclass">
+        ${!SCHOOLS?'':kc?`<div class="field"><label>Class</label><div class="kclass">
           <div class="clshead"><div><b>${esc(kc.name)}</b><small>${kc.teacher?`${esc(kc.teacher)}, `:''}code <span class="codechip">${esc(kc.code)}</span></small></div></div>
           <div class="sharerow"><span><b>Share practice with ${esc(kc.teacher||'the teacher')}</b><small>First name, last practised and this week’s progress. Nothing else.</small></span><button type="button" class="switch ${kc.share?'on':''}" id="kshare" role="switch" aria-checked="${!!kc.share}" aria-label="Share practice"><i></i></button></div>
           <button class="linkbtn danger" type="button" id="kleave">Leave this class</button></div></div>`
@@ -1683,7 +1703,7 @@ function openKids(view,editId){
     // Class: join with a code (checked on Save), or change sharing and leave if already in one.
     let share=kc?!!kc.share:false;
     const ksw=el.querySelector('#kshare'),kcode=el.querySelector('#kcode'),kmsg=el.querySelector('#kmsg');
-    ksw.onclick=()=>{share=!share;ksw.classList.toggle('on',share);ksw.setAttribute('aria-checked',share);sfx.soft();
+    if(ksw)ksw.onclick=()=>{share=!share;ksw.classList.toggle('on',share);ksw.setAttribute('aria-checked',share);sfx.soft();
       if(kc){kc.share=share;save();shareProgress();toast(share?'Sharing practice':'Stopped sharing',1300,'var(--brand)')}};
     if(kcode)kcode.oninput=()=>{const v=cleanCode(kcode.value);if(kcode.value!==v)kcode.value=v;kmsg.textContent='';el.querySelector('#kshrow').hidden=v.length<4};
     const kl=el.querySelector('#kleave');
@@ -1776,9 +1796,9 @@ function openSettings(){
       <div class="sheet-head"><h2 id="sh-t">Settings</h2><button class="icon-btn" data-close aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
       <div class="field"><label>Sound</label><div id="sSound">${seg('Sound',[['on','On',sp(18)],['off','Off',muteI]],S.muted?'off':'on')}</div></div>
       <div class="field"><label>Appearance</label><div id="sTheme">${seg('Appearance',[['light','Light',sunI],['dark','Dark',moonI],['auto','Auto']],thm)}</div></div>
-      ${R.mode==='teacher'?`<div class="field"><label>Student mode</label><button class="setrow" id="sFam"><span><b>Switch to student mode</b><small>Games, stars and lists</small></span>${chevI}</button></div>`:`<div class="field"><label>Player</label>
+      ${SCHOOLS&&R.mode==='teacher'?`<div class="field"><label>Student mode</label><button class="setrow" id="sFam"><span><b>Switch to student mode</b><small>Games, stars and lists</small></span>${chevI}</button></div>`:`<div class="field"><label>Player</label>
         <button class="setrow" id="sKid">${avatar(S)}<span><b>${esc(S.name)}</b><small>${S.year?`Year ${S.year}`:'<span class="needyr">Add school year</span>'}</small></span>${chevI}</button></div>
-      <div class="field"><label>Teachers</label><button class="setrow" id="sTeach"><span><b>Switch to teacher mode</b><small>Set weekly spellings for a class</small></span>${chevI}</button></div>`}
+      ${SCHOOLS?`<div class="field"><label>Teachers</label><button class="setrow" id="sTeach"><span><b>Switch to teacher mode</b><small>Set weekly spellings for a class</small></span>${chevI}</button></div>`:''}`}
     </div>`;
   mountSheet(el);
   const pick=(box,v)=>box.querySelectorAll('button').forEach(x=>{const on=x.dataset.v===v;x.classList.toggle('on',on);x.setAttribute('aria-checked',on)});
@@ -1839,7 +1859,7 @@ function openSheet(startTab){
   closeSheet(true);sfx.soft();
   const el=document.createElement('div');el.className='sheet-wrap';el.id='sheet';
   const cur=active(),n=cur.words.length,l=cur.words.filter(w=>m(w)>=3).length;
-  const tabs=[...(S.cls||DB?[['cls','Class']]:[]),['mine','Mine'],['lib','Built in']];
+  const tabs=[...(SCHOOLS&&(S.cls||DB)?[['cls','Class']]:[]),['mine','My lists'],['lib','Built in']];
   const tabOf=id=>String(id).startsWith('cls-')?'cls':S.sets.some(x=>x.id===id)?'mine':'lib';
   let tab=typeof startTab==='string'&&tabs.some(t=>t[0]===startTab)?startTab:tabOf(S.active);
   el.innerHTML=`<div class="scrim" data-close></div>
@@ -1859,7 +1879,8 @@ function openSheet(startTab){
         ${classSets().length?`${classSets().some(x=>!x.extra)?setList(classSets().filter(x=>!x.extra)):''}${classSets().some(x=>x.extra)?`<p class="slabel">Other lists from the class</p>${setList(classSets().filter(x=>x.extra))}`:''}`:'<p class="note">No spellings yet. They’ll appear here when the teacher publishes some.</p>'}
         <div class="sharerow"><span><b>Share practice with ${esc(S.cls.teacher||'the teacher')}</b><small>First name, last practised and this week’s progress</small></span><button class="switch ${S.cls.share?'on':''}" id="pshare" role="switch" aria-checked="${!!S.cls.share}" aria-label="Share practice"><i></i></button></div>
         <button class="linkbtn danger" id="pleave">Leave this class</button>`;
-    else if(tab==='mine')pane.innerHTML=`${S.sets.length?setList(S.sets,true):''}<button class="addrow" id="newset"><span>+</span>New word set</button>`;
+    else if(tab==='mine')pane.innerHTML=`<button class="newlist" id="newset"><span class="nl-plus" aria-hidden="true">+</span><span><b>Make a new list</b><small>Type or paste ${esc(S.name)}’s spellings from school</small></span>${chevI}</button>
+      ${S.sets.length?setList(S.sets,true):`<p class="note" style="margin:0">Lists you make for ${esc(S.name)} show up here.</p>`}`;
     else pane.innerHTML=setList(libOrdered());
     pane.querySelectorAll('.srow').forEach(b=>b.onclick=()=>{const t=tab;stepTo(()=>openPreview(b.dataset.id),()=>openSheet(t))});
     pane.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>{closeSheet(true);edit(b.dataset.edit);backTo=()=>openSheet('mine')});
@@ -1919,41 +1940,61 @@ function splash(mode,list,opts={}){
 }
 
 /* ---------- Edit ---------- */
+// Words can be typed one per line or pasted with commas, semicolons or tabs between them.
+// One letter words (a, I) make no sense as a game, so they're left out; repeats are dropped.
+function parseWords(text){
+  const raw=String(text||'').split(/[\n,;\t]+/).map(x=>x.trim().replace(/^[0-9]+[.)]\s*/,'').replace(/^[-•*]\s+/,'')).filter(Boolean);
+  const seen=new Set(),words=[];let single=0;
+  raw.forEach(w=>{if(w.replace(/[^a-z]/gi,'').length<2){single++;return}const k=w.toLowerCase();if(!seen.has(k)){seen.add(k);words.push(w)}});
+  return {words,single};
+}
+// A new list is named after the week it came home, so last week's and this week's never get mixed up.
+function weekName(d=new Date()){const x=new Date(d);x.setDate(x.getDate()-((x.getDay()+6)%7));return 'Week of '+x.toLocaleDateString('en-GB',{day:'numeric',month:'short'})}
+// Two lists with the same name for one child get a number, so they can be told apart.
+function uniqName(k,name){const has=n=>k.sets.some(x=>x.name.toLowerCase()===n.toLowerCase());if(!has(name))return name;let i=2;while(has(`${name} (${i})`))i++;return `${name} (${i})`}
 function edit(id){
   onKey=null;app.dataset.view='form';
   const s=id?S.sets.find(x=>x.id===id):null;
+  // A new list can go to more than one child at once; each gets their own copy and progress.
+  const many=!s&&R.kids.length>1;let forIds=new Set([S.id]);
   app.innerHTML=`
-  ${appBar()}${subBar(s?'Edit word set':'New word set')}
+  ${appBar()}${subBar(s?'Edit list':'New list')}
   <form class="edit fade" id="f">
-    <div class="field"><label for="nm">Name</label><input id="nm" value="${esc(s?s.name:'')}" placeholder="Week 6 spellings" autocomplete="off"></div>
-    <div class="field"><label for="ws">Words</label><textarea id="ws" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="One word per line">${esc(s?s.words.join('\n'):'')}</textarea><small>One word per line, or separate them with commas.</small>${scanBtn('scan')}</div>
-    <div class="acts-row" style="justify-content:flex-start"><button class="pill" type="submit">${s?'Save set':'Create set'}</button><button class="pill outline" type="button" id="cancel">Cancel</button></div>
-    ${s?`<button class="linkbtn danger" type="button" id="del">Delete this set</button>`:''}
+    <p class="note" style="margin:0">${s?`Change the words in ${esc(S.name)}’s list. Progress on each word is kept.`:`Type or paste the spellings that came home from school. They turn into games straight away.`}</p>
+    ${many?`<div class="field"><label>Who is it for?</label><div class="forkids" role="group" aria-label="Who is it for">${R.kids.map(k=>`<button type="button" class="chip ${k.id===S.id?'on':''}" data-kid="${k.id}" aria-pressed="${k.id===S.id}">${avatar(k)}${esc(k.name)}</button>`).join('')}</div></div>`:''}
+    <div class="field"><label for="ws">Words</label><textarea id="ws" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="One word per line">${esc(s?s.words.join('\n'):'')}</textarea><small>One word per line, or separate them with commas. <span class="wcount" id="wc" aria-live="polite"></span></small>${scanBtn('scan')}</div>
+    <div class="field"><label for="nm">List name <span class="opt">optional</span></label><input id="nm" value="${esc(s?s.name:'')}" placeholder="${esc(weekName())}" autocomplete="off"></div>
+    <div class="acts-row" style="justify-content:flex-start"><button class="pill" type="submit" id="fgo">${s?'Save list':'Make list'}</button><button class="pill outline" type="button" id="cancel">Cancel</button></div>
+    ${s?`<button class="linkbtn danger" type="button" id="del">Delete this list</button>`:''}
   </form>`;
   app.querySelector('#back').onclick=goBack;app.querySelector('#cancel').onclick=goBack;wireBar();
+  const ta=app.querySelector('#ws'),wc=app.querySelector('#wc');
+  const count=()=>{const n=parseWords(ta.value).words.length;wc.textContent=n?`${n} word${n===1?'':'s'}`:''};
+  ta.oninput=count;count();
+  app.querySelectorAll('[data-kid]').forEach(b=>b.onclick=()=>{const k=b.dataset.kid;if(forIds.has(k)){if(forIds.size===1)return;forIds.delete(k)}else forIds.add(k);
+    const on=forIds.has(k);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);sfx.soft()});
   wireScan(app.querySelector('#scan'),(words,pattern,title)=>{
-    const ta=app.querySelector('#ws'),have=ta.value.split(/[\n,]+/).map(x=>x.trim()).filter(Boolean);
+    const have=ta.value.split(/[\n,]+/).map(x=>x.trim()).filter(Boolean);
     const seen=new Set(have.map(w=>w.toLowerCase()));words.forEach(w=>{if(!seen.has(w.toLowerCase())){seen.add(w.toLowerCase());have.push(w)}});
-    ta.value=have.join('\n');const nm=app.querySelector('#nm');if(!nm.value.trim()&&(title||pattern))nm.value=title||pattern;
+    ta.value=have.join('\n');count();const nm=app.querySelector('#nm');if(!nm.value.trim()&&(title||pattern))nm.value=title||pattern;
     ta.classList.remove('scanned');void ta.offsetWidth;ta.classList.add('scanned');
   });
   const del=app.querySelector('#del');
   if(del)del.onclick=async()=>{
     if(!await ask({title:`Delete “${s.name}”?`,body:`The list will be removed. Progress on its words stays, so they’re still learnt in other lists.`,ok:'Delete list',cancel:'Keep'}))return;
-    S.sets=S.sets.filter(x=>x.id!==s.id);if(S.active===s.id)S.active=yearList(S.year);save();home();toast('Set deleted',1300,'var(--tricky)');
+    S.sets=S.sets.filter(x=>x.id!==s.id);if(S.active===s.id)S.active=yearList(S.year);save();home();toast('List deleted',1300,'var(--tricky)');
   };
-  if(!s)setTimeout(()=>app.querySelector('#nm').focus(),300);
+  if(!s)setTimeout(()=>ta.focus(),300);
   app.querySelector('#f').onsubmit=e=>{
     e.preventDefault();
-    const raw=app.querySelector('#ws').value.split(/[\n,]+/)
-      .map(x=>x.trim()).filter(Boolean);
-    // One letter words (a, I) make no sense as a game, so they're left out.
-    const single=raw.filter(w=>w.replace(/[^a-z]/gi,'').length<2).length;
-    const seen=new Set(),words=[];raw.forEach(w=>{const k=w.toLowerCase();if(w.replace(/[^a-z]/gi,'').length<2)return;if(!seen.has(k)){seen.add(k);words.push(w)}});
-    if(!words.length){app.querySelector('#ws').focus();toast('Add at least one word',1300,'var(--tricky)');return}
-    const name=app.querySelector('#nm').value.trim()||'My spellings';
-    if(s){s.name=name;s.words=words}else{const nid='c'+Date.now();S.sets.unshift({id:nid,name,words});S.active=nid}
-    showAll=false;save();sfx.win();home();toast(single?`${s?'Set saved':'Set created'}. Single letters left out`:s?'Set saved':'Set created',single?2200:1500,'var(--good)');
+    const {words,single}=parseWords(ta.value);
+    if(!words.length){ta.focus();toast('Add at least one word',1300,'var(--tricky)');return}
+    const name=app.querySelector('#nm').value.trim()||(s?s.name:weekName());
+    if(s){s.name=name;s.words=words}
+    else R.kids.filter(k=>forIds.has(k.id)).forEach((k,i)=>{const nid='c'+Date.now()+(i?'-'+i:'');k.sets.unshift({id:nid,name:uniqName(k,name),words:[...words]});k.active=nid});
+    const who=!s&&forIds.size>1?R.kids.filter(k=>forIds.has(k.id)).map(k=>k.name).join(' and '):'';
+    showAll=false;save();sfx.win();home();
+    toast((s?'List saved':who?`List made for ${who}`:'List made. Ready to play')+(single?'. Single letters left out':''),single||who?2200:1600,'var(--good)');
   };
 }
 
@@ -2077,7 +2118,7 @@ function clsComing(lists,now=Date.now()){return (lists||[]).filter(l=>!l.extra&&
 // Extra lists sit outside the weekly rhythm: topic words, a catch-up group, the statutory list.
 const clsExtra=lists=>(lists||[]).filter(l=>l.extra).sort((a,b)=>(b.at||0)-(a.at||0));
 function classSets(){
-  const c=S.cls;if(!c||!c.lists)return [];
+  const c=S.cls;if(!SCHOOLS||!c||!c.lists)return [];
   return [...clsLive(c.lists).slice(0,6).map((l,i)=>({id:'cls-'+l.id,name:listName(l),words:l.words,builtin:true,cls:true,latest:i===0})),
     ...clsExtra(c.lists).map(l=>({id:'cls-'+l.id,name:l.title||'Class list',words:l.words,builtin:true,cls:true,extra:true}))];
 }
@@ -2111,8 +2152,8 @@ async function shareNow(){
   });
   try{await DB.doc('act/'+ME).set({codes:[...codes],kids})}catch(e){}
 }
-setInterval(()=>{if(S&&S.cls)applyClass(S,false)},60e3);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&S&&S.cls)applyClass(S,false)});
+setInterval(()=>{if(SCHOOLS&&S&&S.cls)applyClass(S,false)},60e3);
+document.addEventListener('visibilitychange',()=>{if(SCHOOLS&&!document.hidden&&S&&S.cls)applyClass(S,false)});
 const calmView=()=>app.dataset.view==='hub'&&!document.getElementById('sheet');
 function watchClass(){
   if(clsUnsub){clsUnsub();clsUnsub=null}
@@ -2131,7 +2172,7 @@ function watchClass(){
 let DB_DONE=false;
 (async()=>{
   try{
-    const c=window.claude;if(!c||!c.use)return;
+    const c=window.claude;if(!SCHOOLS||!c||!c.use)return;
     const [db,user]=await Promise.all([c.use('db'),c.use('user')]);
     if(!db)return;DB=db;
     if(user){try{ME=await user.id()}catch(e){}let w=null;try{w=await user.can('data.write')}catch(e){}CAN_TEACH=!!ME&&w!==false}
@@ -3073,7 +3114,7 @@ function results(){
 }
 
 /* ---------- First visit tour ---------- */
-// Four quick slides the first time someone opens spellthings, then on to choosing family or teacher.
+// Four quick slides the first time someone opens spellthings, then on to setting up the first child.
 function onboard(){
   onKey=null;app.dataset.view='welcome';let i=0,dir=1;
   const W='#1b1e3c';
@@ -3087,8 +3128,10 @@ function onboard(){
     {c:'var(--c-daily)',t:'Stars, levels and streaks',b:'Earn stars for every new word, a Daily Challenge to keep the streak going and a Weekly Challenge to finish.',
      art:()=>`<div class="os"><div style="position:relative"><div class="os-star">${starI}</div><span class="os-plus">+1</span></div>
        <div class="os-chips"><span>Level 3</span><span>${starI}48</span><span>5 day streak</span></div></div>`},
-    {c:'var(--c-hear)',t:'School spellings, sorted',b:'Teachers set the week’s list once. Families join with a class code and it turns up by itself.',
+    SCHOOLS?{c:'var(--c-hear)',t:'School spellings, sorted',b:'Teachers set the week’s list once. Families join with a class code and it turns up by itself.',
      art:()=>`<div class="oc"><span class="oc-code">OTTER42</span><div class="oc-list"><div>This week<em>New</em></div><p>${['because','heart','caught','famous'].map(w=>`<span>${w}</span>`).join('')}</p></div></div>`}
+    :{c:'var(--c-hear)',t:'Their spellings, in a minute',b:'Type in the list that came home from school. It turns into games straight away, for each of your children.',
+     art:()=>`<div class="oc"><span class="oc-code oc-new">+ New list</span><div class="oc-list"><div>This week<em>New</em></div><p>${['because','heart','caught','famous'].map(w=>`<span>${w}</span>`).join('')}</p></div></div>`}
   ];
   app.innerHTML=`<section class="welcome onb"><div class="wcard">
     <div class="onb-top fade"><div class="wordmark"><span class="wm" aria-label="spellthings"><span class="lt lt-s" aria-hidden="true">s</span><span aria-hidden="true">pell</span><span class="lt lt-t" aria-hidden="true">t</span><b aria-hidden="true">hings</b></span></div><button class="linkbtn" id="oskip">Skip</button></div>
@@ -3123,6 +3166,8 @@ function fromWelcome(fn){app.classList.add('snap');scrollTo(0,0);fn();requestAni
 // A brand new device asks who's spelling and their school year, so the words start at the right level.
 // First run starts with who's setting it up: a family, or a teacher who gets their own dashboard.
 function welcome(){
+  const kidReady=!R.setup&&!(R.kids.length===1&&S.name==='Player 1'&&!S.year);
+  if(!SCHOOLS){fromWelcome(kidReady?home:welcomeKid);return}
   onKey=null;app.dataset.view='welcome';
   app.innerHTML=`<section class="welcome"><div class="wcard">
     <div class="wordmark fade"><span class="wm" aria-label="spellthings"><span class="lt lt-s" aria-hidden="true">s</span><span aria-hidden="true">pell</span><span class="lt lt-t" aria-hidden="true">t</span><b aria-hidden="true">hings</b></span></div>
@@ -3134,7 +3179,6 @@ function welcome(){
     </div>
     <button class="linkbtn tourlink fade" id="rtour">How spellthings works</button></div></section>`;
   app.querySelector('#rtour').onclick=()=>{sfx.soft();onboard()};
-  const kidReady=!R.setup&&!(R.kids.length===1&&S.name==='Player 1'&&!S.year);
   app.querySelector('#rfam').onclick=()=>{sfx.soft();delete R.mode;save();fromWelcome(kidReady?home:welcomeKid)};
   app.querySelector('#rteach').onclick=()=>{sfx.soft();R.mode='teacher';delete R.setup;save();fromWelcome(teacherHome)};
   
@@ -3150,17 +3194,20 @@ function welcomeKid(){
       <div class="field"><label>School year</label>
         <div class="yrs" role="radiogroup" aria-label="School year">${YEARS.map(y=>`<button type="button" class="yr" data-y="${y}" role="radio" aria-checked="false"><b>Year ${y}</b><small>${yearAge(y)}</small></button>`).join('')}</div></div>
       <div class="field"><label>Colour</label><div class="swatches" role="radiogroup" aria-label="Colour">${KID_COLOURS.map((c,i)=>`<button type="button" class="sw ${i===col?'on':''}" data-c="${i}" style="--sw:${c}" role="radio" aria-checked="${i===col}" aria-label="Colour ${i+1}"></button>`).join('')}</div></div>
-      <div class="field"><label for="wcode">Class code <span class="opt">optional</span></label>
+      ${SCHOOLS?`<div class="field"><label for="wcode">Class code <span class="opt">optional</span></label>
         <input id="wcode" class="codein" maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false">
         <small>Their teacher gives you this, like OTTER42. No code? Skip it.</small>
         <p class="jmsg" id="wmsg" role="status"></p>
-        <div class="sharerow" id="wshare" hidden><span><b>Share practice with the teacher</b><small>First name, last practised and this week’s progress. Nothing else.</small></span><button type="button" class="switch" id="wsw" role="switch" aria-checked="false" aria-label="Share practice"><i></i></button></div></div>
+        <div class="sharerow" id="wshare" hidden><span><b>Share practice with the teacher</b><small>First name, last practised and this week’s progress. Nothing else.</small></span><button type="button" class="switch" id="wsw" role="switch" aria-checked="false" aria-label="Share practice"><i></i></button></div></div>`
+      :`<div class="field"><label for="wlist">This week’s spellings <span class="opt">optional</span></label>
+        <textarea id="wlist" class="wlist" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="One word per line"></textarea>
+        <small>Got a list from school? Type it in and it’ll be ready to play. No list? We’ll start with words for their year.</small></div>`}
       <button class="pill" type="submit" id="wgo">Let’s go</button>
     </form></div></section>`;
   let share=false;
   const wc=app.querySelector('#wcode'),wm=app.querySelector('#wmsg'),ws=app.querySelector('#wshare'),sw=app.querySelector('#wsw');
-  wc.oninput=()=>{const v=cleanCode(wc.value);if(wc.value!==v)wc.value=v;wm.textContent='';ws.hidden=v.length<4};
-  sw.onclick=()=>{share=!share;sw.classList.toggle('on',share);sw.setAttribute('aria-checked',share);sfx.soft()};
+  if(wc)wc.oninput=()=>{const v=cleanCode(wc.value);if(wc.value!==v)wc.value=v;wm.textContent='';ws.hidden=v.length<4};
+  if(sw)sw.onclick=()=>{share=!share;sw.classList.toggle('on',share);sw.setAttribute('aria-checked',share);sfx.soft()};
   app.querySelectorAll('.yr').forEach(b=>b.onclick=()=>{yr=+b.dataset.y;sfx.soft();app.querySelectorAll('.yr').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-checked',x===b)})});
   app.querySelectorAll('.sw').forEach(b=>b.onclick=()=>{col=+b.dataset.c;sfx.soft();app.querySelectorAll('.sw').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-checked',x===b)})});
   app.querySelector('#wf').onsubmit=async e=>{
@@ -3168,7 +3215,7 @@ function welcomeKid(){
     if(!name){app.querySelector('#kname').focus();toast('Type a name',1200,'var(--tricky)');return}
     if(!yr){toast('Choose a school year',1300,'var(--tricky)');app.querySelector('.yrs').animate([{transform:'translateX(-6px)'},{transform:'translateX(6px)'},{transform:'none'}],{duration:260});return}
     // An optional class code joins the class as part of setup.
-    let cls=null;const code=wc.value?fixCode(cleanCode(wc.value)):'';
+    let cls=null;const code=wc&&wc.value?fixCode(cleanCode(wc.value)):'';
     if(code){
       if(!DB){wm.textContent='Classes only work when spellthings is opened in Claude. Leave this blank for now.';return}
       const go=app.querySelector('#wgo');go.disabled=true;go.textContent='Checking class code…';
@@ -3178,13 +3225,15 @@ function welcomeKid(){
       }catch(err){wm.textContent='Couldn’t check that just now. Try again, or leave it blank.';go.disabled=false;go.textContent='Let’s go';return}
     }
     S.name=name;S.colour=col;S.year=yr;if(!S.sets.some(x=>x.id===S.active))S.active=yearList(yr);S.dailyPick=null;delete R.setup;
+    const wl=app.querySelector('#wlist'),first=wl?parseWords(wl.value).words:[];
+    if(first.length){const nid='c'+Date.now();S.sets.unshift({id:nid,name:weekName(),words:first});S.active=nid}
     if(cls){S.cls=cls}save();
     if(cls){watchClass();if(cls.share)shareProgress()}
     fromWelcome(home);sfx.win();toast(cls?`Hello ${name}. Joined ${cls.name}`:`Hello ${name}`,1800,'var(--good)');
   };
 }
 
-// Prototype: always start on the landing page so either side can be picked.
+// Returning families go straight to the games; first visits get the tour.
 if(R.toured)welcome();else onboard();
 })();
 
