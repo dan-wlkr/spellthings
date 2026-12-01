@@ -6,11 +6,11 @@ Live at [spellthings.danwalker.site](https://spellthings.danwalker.site)
 
 ## What's in it
 
-- Five games: Look, Cover, Write, Jumble, Gaps, Spelling Test and Paper Test
+- Games: Look, Cover, Write, Jumble, Gaps, Spelling Test and Test
 - Words that stick: each right answer fills a box, three full boxes and a word is learnt, tricky words come back sooner
 - Daily Challenge, Weekly Challenge and Daily Mix
 - Built in word lists for each school year, plus your own lists
-- Paper Test: the app or a grown-up reads each word aloud, the child writes it on paper, and a grown-up marks it (with a printable A4 answer sheet)
+- Test: a real spelling test. Type the answers in the app and it marks them when handed in, or write them on paper (read out by the app or a grown-up, with a printable A4 answer sheet) for a grown-up to mark
 - Several children on one device, each with their own progress
 
 ## Classes and scanning
