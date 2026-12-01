@@ -1170,7 +1170,7 @@ li.wk.xed{list-style:none;border-radius:0;box-shadow:none;padding:16px}
 .masthead+.dateline,.masthead+.subbar{margin-top:18px}
 @media (min-width:900px){.masthead+.dateline,.masthead+.subbar{margin-top:26px}}
 .gbar{filter:none;border-bottom:1.5px solid var(--ink);padding-bottom:10px;margin-bottom:24px;position:sticky;top:0;z-index:20}
-html.splashing,html.splashing body{background:var(--top)}html.splashing .masthead{visibility:hidden}
+html.splashing,html.splashing body{background:var(--top)}#topband{position:fixed;top:0;left:0;right:0;height:max(56px,env(safe-area-inset-top));z-index:31;pointer-events:none}html.splashing .masthead{visibility:hidden}
 /* Safari on iOS 26 ignores theme-color and tints the status bar from a sticky or fixed bar at the top,
    so the game bar sticks to the top edge like the main bar does. */
 .gbar::before,.gbar::after{display:none}
@@ -3297,6 +3297,11 @@ function syncTop(){topQ=0;const sp=document.querySelector('.splash:not(.closing)
   // Under a start screen, the grey top bar would still be the bar Safari samples, so it steps aside
   // and the page behind takes the start screen's colour until it starts to close.
   document.documentElement.classList.toggle('splashing',!!sp);if(sp)document.documentElement.style.setProperty('--top',getComputedStyle(sp).backgroundColor);
+  // Safari tints from a header-sized bar pinned to the top, not a full-screen layer, so a start screen
+  // gets an invisible band in its own colour along the top edge while it's open.
+  let band=document.getElementById('topband');
+  if(sp){if(!band){band=document.createElement('div');band.id='topband';band.setAttribute('aria-hidden','true');document.body.appendChild(band)}band.style.background=getComputedStyle(sp).backgroundColor}
+  else if(band)band.remove();
   let c=el?getComputedStyle(el).backgroundColor:'';if(!c||c==='rgba(0, 0, 0, 0)'||c==='transparent')c=getComputedStyle(document.body).backgroundColor;
   if(topMeta&&topMeta.content!==c)topMeta.content=c}
 const queueTop=()=>{if(!topQ)topQ=requestAnimationFrame(syncTop)};
