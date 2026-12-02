@@ -10,7 +10,7 @@
   --brand:#121212; --brand-ink:#ffffff; --accent:#b49cff;
   --good:#1fa463; --good-ink:#121212; --good-text:#0b7340; --miss:#6b6b64; --tricky:#b49cff; --tricky-ink:#121212; --tricky-text:#6736ff; --on-tile:#121212;
   --toast:#121212; --toast-ink:#f2f2ee;
-  --c-mix:#121212; --c-daily:#ffd21f; --c-weekly:#ff8fc7; --c-look:#2b5cff; --c-jumble:#f2f2ee; --c-gaps:#a9a9a2; --c-hear:#121212; --c-paper:#1fa463; --c-paper-text:#0b7340; --on-c:#ffffff;
+  --c-mix:#121212; --c-daily:#ffd21f; --c-weekly:#ff8fc7; --c-look:#2b5cff; --c-jumble:#1fa463; --c-gaps:#a9a9a2; --c-hear:#121212; --on-c:#ffffff;
   --f-word:"Andika","Comic Sans MS",system-ui,sans-serif;
   --f-ui:"Bricolage Grotesque",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
   --spring:cubic-bezier(.3,1.5,.6,1);
@@ -21,13 +21,13 @@
   --tray:#151514; --edge:#000000; --key:#262624; --key-ink:#f2f2ee;
   --brand:#b49cff; --brand-ink:#121212; --accent:#b49cff;
   --good:#1fa463; --good-ink:#121212; --good-text:#3fc184; --miss:#3a3a37; --tricky:#b49cff; --tricky-ink:#121212; --tricky-text:#b49cff; --on-tile:#121212; --toast:#f2f2ee; --toast-ink:#121212;
-  --c-mix:#1a1a19; --c-daily:#ffd21f; --c-weekly:#ff8fc7; --c-look:#2b5cff; --c-jumble:#f2f2ee; --c-gaps:#a9a9a2; --c-hear:#121212; --c-paper:#1fa463; --c-paper-text:#3fc184; color-scheme:dark}}
+  --c-mix:#1a1a19; --c-daily:#ffd21f; --c-weekly:#ff8fc7; --c-look:#2b5cff; --c-jumble:#1fa463; --c-gaps:#a9a9a2; --c-hear:#121212; color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#0d0d0d; --surface:#1a1a19; --ink:#f2f2ee; --muted:#a3a39c; --line:#2e2e2c; --line-2:#5c5c57;
   --tray:#151514; --edge:#000000; --key:#262624; --key-ink:#f2f2ee;
   --brand:#b49cff; --brand-ink:#121212; --accent:#b49cff;
   --good:#1fa463; --good-ink:#121212; --good-text:#3fc184; --miss:#3a3a37; --tricky:#b49cff; --tricky-ink:#121212; --tricky-text:#b49cff; --on-tile:#121212; --toast:#f2f2ee; --toast-ink:#121212;
-  --c-mix:#1a1a19; --c-daily:#ffd21f; --c-weekly:#ff8fc7; --c-look:#2b5cff; --c-jumble:#f2f2ee; --c-gaps:#a9a9a2; --c-hear:#121212; --c-paper:#1fa463; --c-paper-text:#3fc184; color-scheme:dark}
+  --c-mix:#1a1a19; --c-daily:#ffd21f; --c-weekly:#ff8fc7; --c-look:#2b5cff; --c-jumble:#1fa463; --c-gaps:#a9a9a2; --c-hear:#121212; color-scheme:dark}
 
 html,body{height:100%}
 body{background:var(--bg);color:var(--ink);font-family:var(--f-ui);font-size:16px;padding:0 16px;-webkit-tap-highlight-color:transparent;-webkit-font-smoothing:antialiased;overflow-x:hidden}
@@ -51,76 +51,6 @@ svg{display:block}
 textarea.scanned{animation:scanFlash 1.2s ease}
 @keyframes scanFlash{0%{box-shadow:0 0 0 3px color-mix(in srgb,var(--good) 55%,transparent)}100%{box-shadow:0 0 0 3px transparent}}
 
-/* ---------- Paper Test ---------- */
-.glist .gwide{grid-column:1/-1}
-@media (min-width:900px){.glist .gwide button{flex-direction:row !important;align-items:center !important}}
-.pp-page{width:100%;max-width:560px;margin:0 auto;padding:8px 0 40px;display:grid;justify-items:center;gap:18px;text-align:center}
-.pp-page h2{margin:0;font-size:clamp(1.6rem,5vw,2.1rem);letter-spacing:-.03em;line-height:1.1}
-.pp-page .prompt{margin:0;max-width:420px}
-.pp-page .pill{min-width:220px}
-.pp-acts{display:grid;gap:12px;justify-items:center}.pp-acts .pill{width:100%;max-width:300px}
-.pp-art{width:120px;height:124px;border-radius:34px;background:var(--c-paper);display:grid;place-items:center;box-shadow:inset 0 -7px 0 rgba(0,0,0,.18);animation:tileIn .55s var(--spring) both;transform:rotate(-4deg)}
-.pp-art .gicon{width:84px;height:84px}
-.pp-lines{width:min(100%,300px);display:grid;gap:10px;padding:16px 18px;border-radius:18px;background:var(--surface);box-shadow:inset 0 0 0 1.5px var(--line),inset 0 -5px 0 var(--line)}
-.pp-lines span{display:flex;align-items:end;gap:12px;font-family:var(--f-word);font-size:1.15rem}
-.pp-lines b{width:1.2em;text-align:right;color:var(--muted)}
-.pp-lines i{flex:1;height:2px;border-radius:1px;background:var(--line-2);margin-bottom:6px}
-.pp-lines .more{justify-content:center;color:var(--muted)}
-.pp-track{display:flex;gap:6px;justify-content:center}
-.pp-track i{width:22px;height:6px;border-radius:3px;background:var(--line);transition:background .3s}
-.pp-track i.done{background:var(--c-paper)}.pp-track i.now{background:var(--ink)}
-.pp-num{display:grid;justify-items:center;font-family:var(--f-word);font-weight:700;font-size:3rem;line-height:1;color:var(--ink);margin-bottom:-4px}.pp-num small{font-family:var(--f-ui);font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
-.pp .speaker{background:var(--c-paper);width:128px;height:128px;border-radius:38px}.pp .speaker::after{border-color:var(--c-paper);border-radius:38px}.pp .speaker svg{width:56px;height:56px}
-.pp-write .pp-page{padding-top:clamp(12px,6vh,60px);gap:22px}
-.pp-mhead{display:grid;gap:8px}
-.pp-marks{list-style:none;margin:0;padding:0;width:100%;display:grid;gap:8px;text-align:left}
-.pp-m{width:100%;box-sizing:border-box;display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:16px;background:var(--surface);box-shadow:inset 0 0 0 1.5px var(--line),inset 0 -4px 0 var(--line);transition:transform .15s var(--spring),box-shadow .2s}
-.pp-m:active{transform:translateY(2px)}
-.pp-m .n{width:1.6em;color:var(--muted);font-weight:800;text-align:right}
-.pp-m .w{flex:1;text-align:left;font-family:var(--f-word);font-weight:700;font-size:1.3rem}
-.pp-m .mk{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;color:#fff;flex:none}
-.pp-m.ok .mk{background:var(--good)}
-.pp-m.ok .mk::after{content:'';width:12px;height:7px;border:solid #fff;border-width:0 0 3px 3px;transform:translate(0,-2px) rotate(-45deg)}
-.pp-m.no{box-shadow:inset 0 0 0 2px var(--tricky),inset 0 -4px 0 color-mix(in srgb,var(--tricky) 40%,var(--line))}
-.pp-m.no .w{color:var(--tricky-text)}
-.pp-m.no .mk{background:var(--tricky)}
-.pp-m.no .mk::before,.pp-m.no .mk::after{content:'';position:absolute;width:16px;height:3px;border-radius:2px;background:#fff;transform:rotate(45deg)}
-.pp-m.no .mk::before{transform:rotate(-45deg)}
-.pp-m .mk{position:relative}
-.pp-m .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-.pp-sum{font-weight:700;color:var(--muted)}.pp-sum b{color:var(--ink);font-size:1.2rem}
-@media (min-width:700px){.pp-marks{grid-template-columns:1fr 1fr}}
-
-.pp-mode,.pp-reader{width:min(100%,300px)}
-.pp-reader{margin-top:-8px}
-.pp-label{margin:0 0 -10px;font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700}
-.pp-read .soundclue b{font-family:var(--f-word)}
-.pp-type .pp-page{padding-top:8px;gap:16px;padding-bottom:12px}
-.pp-thead{display:flex;align-items:center;gap:22px}
-.pp-type .speaker{width:84px;height:84px;border-radius:26px}.pp-type .speaker::after{border-radius:26px}.pp-type .speaker svg{width:38px;height:38px}
-.pp-ans{width:min(100%,360px);min-height:72px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;padding:8px 18px;border-radius:20px;background:var(--surface);box-shadow:inset 0 0 0 2px var(--c-paper),inset 0 -5px 0 var(--line);font-family:var(--f-word);font-weight:700;font-size:clamp(1.9rem,8vw,2.6rem);letter-spacing:.02em;overflow-wrap:anywhere}
-.pp-ans em{font-family:var(--f-ui);font-style:normal;font-weight:600;font-size:1rem;color:var(--muted);letter-spacing:0}
-.pp-ans .caret{width:3px;height:1.1em;border-radius:2px;background:var(--c-paper);margin:0 3px;animation:blink 1s steps(1) infinite}
-@keyframes blink{50%{opacity:0}}
-.pp-dock{width:100%;max-width:560px;margin:0 auto;padding:0 6px 14px;box-sizing:border-box}
-.pp-review .pp-m .w.blank,.pp-marked .blank{color:var(--muted);font-family:var(--f-ui);font-size:1rem;font-weight:600}
-.pp-marked .pp-m small{display:block;font-size:.95rem;color:var(--good-text);font-weight:700}
-.pp-marked .pp-m.no .w{color:var(--ink)}.pp-marked .pp-m.no s{text-decoration-color:var(--tricky);text-decoration-thickness:2px}
-.pp-score{display:grid;justify-items:center;font-weight:700;color:var(--muted)}.pp-score b{font-family:var(--f-word);font-size:4rem;line-height:1;color:var(--ink)}
-.pp-mode button.on,.pp-reader button.on{background:var(--surface);color:var(--ink);box-shadow:0 1px 0 var(--line),0 2px 6px rgba(20,30,90,.08)}
-.pp-steps{list-style:none;margin:0;padding:0;display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
-.pp-steps li{padding:5px 11px;border-radius:999px;background:var(--tray);color:var(--muted);font-weight:800;font-size:.8rem;letter-spacing:.02em;transition:background .25s,color .25s}
-.pp-steps li.on{background:var(--c-paper);color:#1b1e3c}
-.pp-steps li.done{color:var(--c-paper-text)}
-.pp-word{min-height:84px;display:flex;align-items:center;justify-content:center;gap:4px;padding:10px 26px;border-radius:24px;background:var(--surface);box-shadow:inset 0 0 0 1.5px var(--line),inset 0 -5px 0 var(--line);font-family:var(--f-word);font-weight:700;font-size:clamp(2.2rem,9vw,3.4rem);letter-spacing:.02em;max-width:100%;overflow-wrap:anywhere}
-.pp-word.covered{background:var(--c-paper);box-shadow:inset 0 -6px 0 rgba(0,0,0,.18);min-width:min(100%,260px);box-sizing:border-box;animation:coverIn .35s var(--spring) both}
-.pp-word.covered span{display:flex;align-items:center;gap:10px;font-family:var(--f-ui);font-size:1.1rem;font-weight:800;color:#fff;letter-spacing:0}.pp-word.covered .gicon{width:40px;height:40px}
-@keyframes coverIn{from{transform:scaleY(.6);opacity:0}}
-.pp-word.reveal{gap:0}
-.pp-word.reveal span{display:inline-block;animation:ltIn .4s var(--spring) both;animation-delay:calc(var(--i)*70ms)}
-.pp-prac .pp-page{gap:18px}
-.pp-donelist{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:440px}
-.pp-donelist li{font-family:var(--f-word);font-weight:700;font-size:1.1rem;padding:5px 12px;border-radius:11px;background:var(--surface);box-shadow:inset 0 0 0 1.5px var(--line)}
 
 /* ---------- First visit tour ---------- */
 .onb .wcard{gap:24px;max-width:460px}
@@ -1186,7 +1116,6 @@ html.splashing,html.splashing body{background:var(--top)}#topband{position:fixed
 .listnudge,.newlist,.nowcard{background:var(--surface);box-shadow:inset 0 0 0 1.5px var(--ink)!important}
 .nl-plus{background:var(--accent);color:#121212}
 .askwrap.brand .asktile{background:var(--accent);color:#121212}
-.pp-art{border-radius:22px;box-shadow:none!important;filter:none!important;outline:1.5px solid var(--ink);outline-offset:-1.5px}
 .sec-title{border-color:var(--ink)}
 .eyebrow,.sec-title h3,.field>label,.nowcard small,.dl-date,.dl-st,.gbar .count,.cc .cst,.splash .meta,.chip-lv,.chip-st,.kbnote,.lvlnums{font-family:var(--f-mono);letter-spacing:.02em}
 .eyebrow,.sec-title h3,.field>label,.nowcard small{text-transform:uppercase;font-size:.76rem;letter-spacing:.12em}
@@ -1227,17 +1156,6 @@ html.splashing,html.splashing body{background:var(--top)}#topband{position:fixed
 .speaker{border-radius:20px;box-shadow:inset 0 0 0 1.5px var(--ink)}
 .speaker::after{border-radius:20px}
 @media (min-width:900px){.speaker{border-radius:24px}.speaker::after{border-radius:24px}}
-.pp-art{border-radius:20px}
-.pp-ans{border-radius:12px;box-shadow:inset 0 0 0 1.5px var(--ink)}
-.pp-ans .caret{background:var(--ink)}
-.pp-mode,.pp-reader{border-radius:10px}
-.pp-mode button,.pp-reader button{border-radius:8px}
-.pp-mode button.on,.pp-reader button.on{box-shadow:inset 0 0 0 1.5px var(--ink)}
-.pp-word{border-radius:12px;box-shadow:inset 0 0 0 1.5px var(--ink)}
-.pp-word.covered{box-shadow:inset 0 0 0 1.5px var(--ink)}
-.pp-m{border-radius:12px;box-shadow:inset 0 0 0 1.5px var(--line-2)}
-.pp-m.no{box-shadow:inset 0 0 0 1.5px var(--ink)}
-.pp-lines{border-radius:12px;box-shadow:inset 0 0 0 1.5px var(--line-2)}
 .stat{border-radius:12px;background:var(--surface);box-shadow:inset 0 0 0 1.5px var(--line)}
 .stat span{font-family:var(--f-mono);letter-spacing:.02em}
 .sgrid i{border-radius:4px;box-shadow:none}
@@ -1416,7 +1334,6 @@ const chevI=`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke=
 const delI=`<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 5H9l-6 7 6 7h12z"/><path d="m17 9-6 6M11 9l6 6"/></svg>`;
 const bulbI=`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.8.6 1.1 1.3 1.1 2.2h5c0-.9.3-1.6 1.1-2.2A6 6 0 0 0 12 3z"/></svg>`;
 const camI=`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.8l1.4-2h4.6l1.4 2h1.8A2.5 2.5 0 0 1 20 8.5v8A2.5 2.5 0 0 1 17.5 19h-11A2.5 2.5 0 0 1 4 16.5z"/><circle cx="12" cy="12.5" r="3.3"/></svg>`;
-const printI=`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9V3h10v6"/><rect x="3" y="9" width="18" height="9" rx="2.5"/><path d="M7 14h10v7H7z"/></svg>`;
 const listsI=`<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10 5 7.2 4.5 3.5 4.8v13.4c3.7-.3 6.5.2 8.5 1.8 2-1.6 4.8-2.1 8.5-1.8V4.8C16.8 4.5 14 5 12 6.5z"/><path d="M12 6.5V20"/></svg>`;
 const binI=`<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg>`;
 const gearI=`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>`;
@@ -1444,7 +1361,6 @@ function gicon(mode){
     hear:`<g transform="translate(12 12) scale(1.5)" fill="none" stroke="${w}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${sp(24,w).replace(/<\/?svg[^>]*>/g,'')}</g>`,
     daily:`<rect x="9" y="14" width="42" height="38" rx="8" fill="#1b1e3c"/><rect x="17" y="8" width="5" height="12" rx="2.5" fill="#1b1e3c"/><rect x="38" y="8" width="5" height="12" rx="2.5" fill="#1b1e3c"/><rect x="16" y="26" width="28" height="19" rx="4" fill="#ffc21a"/>`,
     weekly:`<path d="M18 15H12.5V19C12.5 24.5 15.5 28 20 28.5M42 15H47.5V19C47.5 24.5 44.5 28 40 28.5" fill="none" stroke="#1b1e3c" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path fill-rule="evenodd" d="M17 10H43V24C43 31.5 37.2 37 30 37S17 31.5 17 24ZM30.0 17.4 L31.4 21.1 L35.3 21.3 L32.3 23.7 L33.3 27.5 L30.0 25.4 L26.7 27.5 L27.7 23.7 L24.7 21.3 L28.6 21.1Z" fill="#1b1e3c"/><rect x="26.5" y="36" width="7" height="8" fill="#1b1e3c"/><rect x="18" y="43" width="24" height="8" rx="3" fill="#1b1e3c"/>`,
-    paper:`<g transform="rotate(-6 30 30)"><rect x="12" y="7" width="32" height="44" rx="5" fill="#fff"/><rect x="18" y="16" width="20" height="3" rx="1.5" fill="#121212" opacity=".28"/><rect x="18" y="24" width="20" height="3" rx="1.5" fill="#121212" opacity=".28"/><rect x="18" y="32" width="13" height="3" rx="1.5" fill="#121212" opacity=".28"/></g><g transform="rotate(38 42 38)"><rect x="38" y="16" width="8" height="34" rx="2" fill="#121212"/><path d="M38 50H46L42 58Z" fill="#ffd21f"/><rect x="38" y="16" width="8" height="6" rx="2" fill="#b49cff"/></g>`,
     mix:sq(12,12,'#2b5cff')+sq(31,12,'#ff8fc7')+sq(12,31,'#ffd21f')+sq(31,31,'#1fa463')
   }[mode];
   return `<svg class="gicon" viewBox="0 0 60 60" aria-hidden="true">${body}</svg>`;
@@ -1457,7 +1373,6 @@ const GAMES={
   jumble:{name:'Jumble',d:'Put the mixed up letters back in order.',c:'var(--c-jumble)',l:'j',ink:true},
   gaps:{name:'Gaps',d:'Find the letters that have gone missing.',c:'var(--c-gaps)',l:'g',ink:true},
   hear:{name:'Spelling Test',d:'Listen to the word, then spell it.',c:'var(--c-hear)',l:'s'},
-  paper:{name:'Test',d:'A real spelling test. Type your answers in the app, or write them on paper for a grown-up to mark.',c:'var(--c-paper)',l:'p',ink:true}
 };
 
 /* ---------- sound ---------- */
@@ -1701,7 +1616,7 @@ function home(){
     </button>
   </div></div>
   <div class="sec-title fade" style="animation-delay:.1s"><h3>Games</h3></div>
-  <ul class="glist fade" style="animation-delay:.12s">${['look','jumble','gaps','hear','paper'].map(k=>`<li${k==='paper'?' class="gwide"':''}><button data-g="${k}"><span class="sq" style="background:${GAMES[k].c};color:${gInk(k)}">${gicon(k)}</span><span class="gt"><strong>${GAMES[k].name}</strong><small>${GAMES[k].d}</small></span><span class="chev">${chevI}</span></button></li>`).join('')}</ul>
+  <ul class="glist fade" style="animation-delay:.12s">${['look','jumble','gaps','hear'].map(k=>`<li><button data-g="${k}"><span class="sq" style="background:${GAMES[k].c};color:${gInk(k)}">${gicon(k)}</span><span class="gt"><strong>${GAMES[k].name}</strong><small>${GAMES[k].d}</small></span><span class="chev">${chevI}</span></button></li>`).join('')}</ul>
   </div><aside class="hub-side">
   <div class="setcard fade" style="animation-delay:.16s">
     <p class="eyebrow">List</p>
@@ -2665,10 +2580,6 @@ function start(mode,q,challenge){G={mode,q,i:0,res:[],streak:0,best:0,challenge}
 const trackHTML=()=>G.q.map((_,i)=>`<i class="${i<G.res.length?(G.res[i].ok?'ok':'no'):i===G.i?'now':''}"></i>`).join('');
 // Leaving mid-round asks first. Stars already earned this round are kept.
 async function quitRound(){
-  if(G.mode==='paper'&&G.pstage!=='ready'){
-    const pr=G.pmode==='practise';if(!await ask({title:pr?'Stop practising?':'Stop this test?',body:pr?`You’ve practised ${G.i} of ${G.q.length} words.`:'The words written so far won’t be marked.',ok:'Stop',cancel:'Keep going',tone:'brand',glyph:'!'}))return;
-    Speech.stop();home();return;
-  }
   const done=G.res.length,earned=G.res.filter(r=>r.star).length;
   if(done){
     if(!await ask({title:'Stop this round?',body:`You’ve done ${done} of ${G.q.length} words.${earned?` Your ${earned} star${earned===1?'':'s'} will be kept.`:''}`,ok:'Stop',cancel:'Keep playing',tone:'brand',glyph:'!'}))return;
@@ -2679,7 +2590,6 @@ async function quitRound(){
 }
 function turn(){
   onKey=null;app.dataset.view='game';
-  if(G.mode==='paper')return paperTurn();
   if(G.i>=G.q.length)return results();
   const w=G.q[G.i],mode=G.mode==='mix'?['look','jumble','gaps','hear'][G.i%4]:G.mode;
   Speech.stop();Speech.prefetch(w);if(G.q[G.i+1])Speech.prefetch(G.q[G.i+1]);
@@ -2902,265 +2812,6 @@ function levelUpMoment(lv){
     const k=e=>{if(e.key==='Enter'||e.key==='Escape'){e.preventDefault();removeEventListener('keydown',k,true);close()}};addEventListener('keydown',k,true);
     setTimeout(()=>o.querySelector('#lmok').focus({preventScroll:true}),300);
   });
-}
-
-// A4 answer sheet for Paper Test, drawn as a small PDF by hand so it prints crisply anywhere.
-function answerSheetPDF(n,name){
-  const W=595,H=842,M=48;let c='';
-  const hex=h=>[1,3,5].map(i=>(parseInt(h.substr(i,2),16)/255).toFixed(3)).join(' ');
-  const fill=h=>c+=hex(h)+' rg\n',stroke=h=>c+=hex(h)+' RG\n';
-  const rr=(x,y,w,h,r,op)=>{const k=.5523*r;c+=`${x+r} ${y} m ${x+w-r} ${y} l ${x+w-r+k} ${y} ${x+w} ${y+r-k} ${x+w} ${y+r} c ${x+w} ${y+h-r} l ${x+w} ${y+h-r+k} ${x+w-r+k} ${y+h} ${x+w-r} ${y+h} c ${x+r} ${y+h} l ${x+r-k} ${y+h} ${x} ${y+h-r+k} ${x} ${y+h-r} c ${x} ${y+r} l ${x} ${y+r-k} ${x+r-k} ${y} ${x+r} ${y} c ${op}\n`};
-  const pdfStr=t=>String(t).replace(/[^\x20-\x7e\xa0-\xff]/g,'').replace(/[\\()]/g,m=>'\\'+m);
-  const text=(x,y,t,size,bold,col)=>{fill(col);c+=`BT /${bold?'F2':'F1'} ${size} Tf ${x} ${y} Td (${pdfStr(t)}) Tj ET\n`};
-  const line=(x1,y1,x2,y2,w,col,dash)=>{stroke(col);c+=`${w} w ${dash?'[3 3] 0 d':'[] 0 d'} ${x1} ${y1} m ${x2} ${y2} l S\n`};
-  // Helvetica-Bold widths for the wordmark letters (per 1000 units).
-  const BW={s:556,p:611,e:556,l:278,t:333,h:611,i:278,n:611,g:611};
-  const wm=(x,y,sz)=>{const tile=(ch,col,rot)=>{const w=sz*.95;fill(col);c+=`q 1 0 0 1 ${x} ${y-sz*.2} cm\n`;rr(0,0,w,w*1.05,sz*.22,'f');c+='Q\n';text(x+(w-BW[ch]*sz/1000)/2,y+sz*.02,ch,sz,1,'#ffffff');x+=w+sz*.08};
-    const word=(t,col)=>{text(x,y,t,sz,1,col);x+=[...t].reduce((a,ch)=>a+BW[ch]*sz/1000,0)+sz*.06};
-    tile('s','#3a5bff');word('pell','#1b1e3c');tile('t','#ff4f9a');word('hings','#3a5bff')};
-  // Header
-  wm(M,H-M-22,24);
-  fill('#1d9be0');rr(W-M-104,H-M-26,104,30,15,'f');text(W-M-95,H-M-16,'Spelling Test',13,1,'#ffffff');
-  const fy=H-M-78;
-  text(M,fy,'Name',11,1,'#6b6f8e');line(M+40,fy-3,M+260,fy-3,1,'#c9cddd');if(name)text(M+46,fy,name,15,1,'#1b1e3c');
-  text(M+290,fy,'Date',11,1,'#6b6f8e');line(M+322,fy-3,W-M,fy-3,1,'#c9cddd');
-  text(M,fy-34,'Listen to each word, then write it next to its number.',12,0,'#1b1e3c');
-  // Writing rows with handwriting guide lines: top, dashed middle, baseline, and a light descender line.
-  const top=fy-56,rowH=Math.min(58,(top-150)/n),boxX=W-M-34;
-  for(let i=0;i<n;i++){
-    const y=top-(i+1)*rowH,base=y+rowH*.32,x0=M+46;
-    fill('#e8f5fd');rr(M,base-4,32,32,9,'f');stroke('#1d9be0');c+='1.4 w [] 0 d ';rr(M,base-4,32,32,9,'S');
-    const num=String(i+1);text(M+16-(num.length*7.8*15/14)/2,base+6,num,15,1,'#1d9be0');
-    line(x0,base+rowH*.5,boxX-14,base+rowH*.5,.6,'#d9dce8');
-    line(x0,base+rowH*.25,boxX-14,base+rowH*.25,.6,'#9fd3f2',1);
-    line(x0,base,boxX-14,base,1.2,'#7f849f');
-    line(x0,base-rowH*.22,boxX-14,base-rowH*.22,.5,'#e6e8f0');
-    stroke('#c9cddd');c+='1.2 w [] 0 d ';rr(boxX,base-4,30,30,8,'S');
-  }
-  text(boxX-6,top+6,'Mark',9,1,'#6b6f8e');
-  // Footer: score box for the grown-up.
-  const sy=M+44;
-  fill('#f4f5fa');rr(M,sy-18,W-2*M,62,16,'f');
-  text(M+18,sy+18,'Marked by a grown-up',12,1,'#1b1e3c');text(M+18,sy-1,'Tick the words spelt right, then mark them in spellthings.',10,0,'#6b6f8e');
-  text(W-M-150,sy+6,'Score',12,1,'#6b6f8e');stroke('#1d9be0');c+='1.4 w [] 0 d ';rr(W-M-104,sy-6,44,34,9,'S');text(W-M-52,sy+6,'/ '+n,16,1,'#1b1e3c');
-  text(M,M-14,'spellthings',8,1,'#9ea3c4');
-  const objs=['<< /Type /Catalog /Pages 2 0 R >>','<< /Type /Pages /Kids [3 0 R] /Count 1 >>',
-    `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${W} ${H}] /Resources << /Font << /F1 5 0 R /F2 6 0 R >> >> /Contents 4 0 R >>`,
-    `<< /Length ${c.length} >>\nstream\n${c}endstream`,
-    '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>',
-    '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>'];
-  let out='%PDF-1.4\n',offs=[];
-  objs.forEach((o,i)=>{offs.push(out.length);out+=`${i+1} 0 obj\n${o}\nendobj\n`});
-  const xref=out.length;
-  out+=`xref\n0 ${objs.length+1}\n0000000000 65535 f \n`+offs.map(o=>String(o).padStart(10,'0')+' 00000 n \n').join('')+`trailer\n<< /Size ${objs.length+1} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF`;
-  const bytes=new Uint8Array(out.length);for(let i=0;i<out.length;i++)bytes[i]=out.charCodeAt(i)&255;return bytes;
-}
-async function printSheet(n){
-  const data=answerSheetPDF(n,S.name&&S.name!=='Player 1'?S.name:'');
-  const fname='spellthings-spelling-test.pdf';
-  let dl=null;try{dl=window.claude&&window.claude.use?await window.claude.use('downloads'):null}catch(e){}
-  if(dl){try{await dl.save({filename:fname,data});toast('Answer sheet saved. Open it to print.',2000,'var(--good)')}catch(e){if(e&&e.code!=='declined')toast('Couldn’t save the sheet just now',1800,'var(--tricky)')}return}
-  try{const u=URL.createObjectURL(new Blob([data],{type:'application/pdf'}));const a=document.createElement('a');a.href=u;a.download=fname;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}
-  catch(e){toast('Printing isn’t available here',1800,'var(--tricky)')}
-}
-
-/* ---------- Paper Test ---------- */
-// Away from the screen: the app or a grown-up reads each word, the child writes it on paper, then a grown-up marks it here.
-function paperTurn(){
-  G.pstage=G.pstage||'ready';G.cur='paper';G.pmode=G.pmode||'test';
-  const n=G.q.length,st=G.pstage,prac=G.pmode==='practise',inApp=!prac&&(S.pwhere||'app')==='app',byGrown=!prac&&!inApp&&S.preader==='grown';
-  if(st==='write'&&prac)return paperPractise();
-  if(st==='write'&&inApp)return typeTest();
-  if(st==='review')return typeReview();
-  const head=st==='mark'?'Marking':prac?'Paper Practice':st==='write'&&byGrown?'Read aloud':GAMES.paper.name,count=st==='write'?`${G.i+1} of ${n}`:'';
-  const dots=()=>G.q.map((_,i)=>`<i class="${i<G.i?'done':i===G.i&&st==='write'?'now':''}"></i>`).join('');
-  let body='';
-  if(st==='ready')body=`<div class="pp-art" aria-hidden="true">${gicon('paper')}</div>
-      <h2>${inApp?'Spelling test':'Get a pencil and paper'}</h2>
-      <div class="seg pp-mode" role="radiogroup" aria-label="Mode">${[['test','Test'],['practise','Practise']].map(([v,l])=>`<button type="button" role="radio" data-v="${v}" aria-checked="${G.pmode===v}" class="${G.pmode===v?'on':''}">${l}</button>`).join('')}</div>
-      ${prac?'':`<p class="pp-label" id="pwl">Where do you write?</p>
-      <div class="seg pp-reader pp-where" role="radiogroup" aria-labelledby="pwl">${[['app','In the app'],['paper','On paper']].map(([v,l])=>{const on=(S.pwhere||'app')===v;return `<button type="button" role="radio" data-v="${v}" aria-checked="${on}" class="${on?'on':''}">${l}</button>`}).join('')}</div>`}
-      ${prac||inApp?'':`<p class="pp-label" id="prl">Who reads the words?</p>
-      <div class="seg pp-reader pp-who" role="radiogroup" aria-labelledby="prl">${[['app','The app'],['grown','A grown-up']].map(([v,l])=>{const on=(S.preader||'app')===v;return `<button type="button" role="radio" data-v="${v}" aria-checked="${on}" class="${on?'on':''}">${l}</button>`}).join('')}</div>`}
-      ${inApp?`<p class="prompt">Hear each of the ${n} words and type it. You won’t find out what’s right until you hand it in, just like a real test.</p>
-      <div class="pp-acts"><button class="pill" id="pgo">I’m ready</button></div>`:`<p class="prompt">${prac?`See each word, cover it, write it from memory, then check it yourself. No marking needed.`:byGrown?`A grown-up reads each word from the phone, you write it next to its number, then they mark it at the end.`:`Hear each word and write it next to its number. A grown-up marks it at the end.`} Write 1 to ${n} down the side, or print an answer sheet.</p>
-      <div class="pp-lines" aria-hidden="true">${G.q.slice(0,Math.min(n,4)).map((_,i)=>`<span><b>${i+1}</b><i></i></span>`).join('')}${n>4?'<span class="more">…</span>':''}</div>
-      <div class="pp-acts"><button class="pill" id="pgo">I’m ready</button><button class="pill outline" id="pprint">${printI}Print an answer sheet</button></div>`}`;
-  else if(st==='write'&&byGrown){const w=G.q[G.i],clue=clueFor(w);
-    const said=clue?esc(clue).replace('___',`<b>${esc(clue.startsWith('___')?w.charAt(0).toUpperCase()+w.slice(1):w)}</b>`):'';
-    body=`<div class="pp-track" aria-hidden="true">${dots()}</div>
-      <span class="pp-num"><small>Word</small>${G.i+1}</span>
-      <div class="pp-word">${esc(w)}</div>
-      ${said?`<p class="soundclue">${said}</p>`:''}
-      <p class="prompt">${said?'Say the word, read the sentence, then say the word again.':'Say the word clearly, then say it once more.'} Give time to write it next to number ${G.i+1}.</p>
-      <div class="pp-acts"><button class="pill" id="pnext">${G.i+1>=n?'All read out':'Next word'}</button><button class="pill outline" id="phear">${sp(18)} How to say it</button></div>`}
-  else if(st==='write'){const w=G.q[G.i],clue=clueFor(w);
-    body=`<div class="pp-track" aria-hidden="true">${dots()}</div>
-      <span class="pp-num"><small>Word</small>${G.i+1}</span>
-      <button class="speaker" id="ps" aria-label="Play the word">${sp(42,'#ffffff')}</button>
-      <p class="prompt">Write it next to number ${G.i+1}. Tap to hear it again.</p>
-      ${clue?`<p class="soundclue">${esc(clue).replace('___','<span class="gap" aria-label="blank"></span>')}</p>`:''}
-      <button class="pill" id="pnext">${G.i+1>=n?'I’ve finished':'Next word'}</button>`}
-  else if(st==='hand')body=`<div class="pp-art" aria-hidden="true">${gicon('paper')}</div>
-      <h2>All ${n} written</h2>
-      <p class="prompt">Hand the phone and the paper to a grown-up to mark.</p>
-      <button class="pill" id="pmark">I’m a grown-up</button>
-      <button class="linkbtn" id="pagain">Hear the words again</button>`;
-  else body=`<div class="pp-mhead"><h2>Mark ${esc(S.name)}’s test</h2><p class="prompt">Everything starts as right. Tap any word that’s spelt wrong.</p></div>
-      <ol class="pp-marks">${G.q.map((w,i)=>`<li><button class="pp-m ok" data-i="${i}" aria-pressed="false"><span class="n">${i+1}</span><span class="w">${esc(w)}</span><span class="mk" aria-hidden="true"></span><span class="sr">Right</span></button></li>`).join('')}</ol>
-      <div class="pp-sum" id="psum"></div>
-      <button class="pill" id="pdone">Done marking</button>`;
-  app.innerHTML=`<div class="gscreen pp pp-${st}${st==='write'&&byGrown?' pp-read':''}">
-    <div class="gbar ink" style="--gc:${GAMES.paper.c}"><button class="icon-btn" id="back" aria-label="Stop and go back">${backI}</button><h1><i></i>${head}</h1><span class="count">${count}</span></div>
-    <section class="pp-page fade">${body}</section></div>`;
-  app.querySelector('#back').onclick=quitRound;
-  const go=next=>{G.pstage=next;paperTurn()};
-  if(st==='ready'){const b=app.querySelector('#pgo');b.focus({preventScroll:true});onKey=k=>{if(k==='enter')b.click()};b.onclick=async()=>{sfx.soft();
-      Speech.warm();G.i=0;G.pph='look';G.ans=G.q.map(()=>'');G.fromReview=false;go('write')};
-    app.querySelectorAll('.pp-where button').forEach(m=>m.onclick=()=>{if((S.pwhere||'app')===m.dataset.v)return;S.pwhere=m.dataset.v;save();sfx.soft();app.dataset.quiet='1';paperTurn();requestAnimationFrame(()=>requestAnimationFrame(()=>delete app.dataset.quiet))});
-    app.querySelectorAll('.pp-who button').forEach(m=>m.onclick=()=>{if((S.preader||'app')===m.dataset.v)return;S.preader=m.dataset.v;save();sfx.soft();app.dataset.quiet='1';paperTurn();requestAnimationFrame(()=>requestAnimationFrame(()=>delete app.dataset.quiet))});
-    app.querySelectorAll('.pp-mode button').forEach(m=>m.onclick=()=>{if(G.pmode===m.dataset.v)return;G.pmode=m.dataset.v;sfx.soft();app.dataset.quiet='1';paperTurn();requestAnimationFrame(()=>requestAnimationFrame(()=>delete app.dataset.quiet))});const pr=app.querySelector('#pprint');if(pr)pr.onclick=e=>{sfx.soft();const t=e.currentTarget;t.disabled=true;printSheet(n).finally(()=>t.disabled=false)}}
-  if(st==='write'&&byGrown){
-    const w=G.q[G.i];Speech.prefetch(w);if(G.q[G.i+1])Speech.prefetch(G.q[G.i+1]);
-    const hb=app.querySelector('#phear');hb.onclick=()=>say(w,null,hb);
-    const nx=app.querySelector('#pnext');onKey=k=>{if(k==='enter')nx.click()};
-    // The grown-up already has the phone, so go straight to marking.
-    nx.onclick=()=>{sfx.soft();Speech.stop();if(G.i+1>=n){go('mark')}else{G.i++;paperTurn()}};
-  }
-  else if(st==='write'){
-    const w=G.q[G.i],b=app.querySelector('#ps');Speech.prefetch(w);if(G.q[G.i+1])Speech.prefetch(G.q[G.i+1]);
-    const play=()=>say(w,null,b);b.onclick=play;setTimeout(()=>{if(b.isConnected)play()},400);
-    const nx=app.querySelector('#pnext');onKey=k=>{if(k==='enter')nx.click()};
-    nx.onclick=()=>{sfx.soft();Speech.stop();if(G.i+1>=n){go('hand')}else{G.i++;paperTurn()}};
-  }
-  if(st==='hand'){
-    app.querySelector('#pmark').onclick=()=>go('mark');
-    app.querySelector('#pagain').onclick=()=>{sfx.soft();G.i=0;go('write')};
-  }
-  if(st==='mark'){
-    const wrong=new Set(),sum=app.querySelector('#psum');
-    const tally=()=>{const r=n-wrong.size;sum.innerHTML=`<b>${r}</b> of ${n} right`};tally();
-    app.querySelectorAll('.pp-m').forEach(b=>b.onclick=()=>{const i=+b.dataset.i,no=!wrong.has(i);no?wrong.add(i):wrong.delete(i);
-      b.classList.toggle('ok',!no);b.classList.toggle('no',no);b.setAttribute('aria-pressed',no);b.querySelector('.sr').textContent=no?'Wrong':'Right';
-      no?sfx.miss():sfx.soft();if(!RM)b.querySelector('.mk').animate([{transform:'scale(.5)'},{transform:'scale(1.15)'},{transform:'none'}],{duration:260});tally()});
-    app.querySelector('#pdone').onclick=()=>{
-      // Same rules as the other games: right fills a box, wrong empties one, stars only for words not yet learnt.
-      G.res=[];G.streak=0;G.best=0;
-      G.q.forEach((w,i)=>{const k=w.toLowerCase(),before=S.mastery[k]||0,ok=!wrong.has(i);
-        S.mastery[k]=Math.max(0,Math.min(3,before+(ok?1:-1)));if(S.mastery[k]>before)gained.add(k);
-        G.res.push({w,ok,skipped:false,helped:false,star:ok&&before<3});G.streak=ok?G.streak+1:0;G.best=Math.max(G.best,G.streak)});
-      save();G.i=n;results();
-    };
-  }
-}
-
-// Typed in the app, like a real test: hear the word, type it, no marks until it's handed in.
-// The answer box grows with what's typed, so it never gives away how long the word is.
-const tnorm=x=>String(x||'').toLowerCase().replace(/[^a-z]/g,'');
-function typeTest(){
-  const n=G.q.length,w=G.q[G.i],clue=clueFor(w),last=G.i+1>=n;
-  const dots=G.q.map((_,i)=>`<i class="${i===G.i?'now':G.ans[i]?'done':''}"></i>`).join('');
-  app.innerHTML=`<div class="gscreen pp pp-write pp-type">
-    <div class="gbar ink" style="--gc:${GAMES.paper.c}"><button class="icon-btn" id="back" aria-label="Stop and go back">${backI}</button><h1><i></i>${GAMES.paper.name}</h1><span class="count">${G.i+1} of ${n}</span></div>
-    <section class="pp-page ${app.dataset.quiet?'':'fade'}">
-      <div class="pp-track" aria-hidden="true">${dots}</div>
-      <div class="pp-thead"><span class="pp-num"><small>Word</small>${G.i+1}</span><button class="speaker" id="ps" aria-label="Play the word">${sp(34,'#ffffff')}</button></div>
-      ${clue?`<p class="soundclue">${esc(clue).replace('___','<span class="gap" aria-label="blank"></span>')}</p>`:''}
-      <div class="pp-ans" id="pa" role="textbox" aria-label="Your spelling" aria-live="polite"></div>
-      <div class="pp-acts"><button class="pill" id="pnext">${G.fromReview?'Back to my answers':last?'I’ve finished':'Next word'}</button>${G.i>0&&!G.fromReview?'<button class="textbtn" id="pprev">Go back a word</button>':''}</div>
-    </section>
-    <div class="dock pp-dock" id="dock"></div></div>`;
-  app.querySelector('#back').onclick=quitRound;
-  const pa=app.querySelector('#pa'),b=app.querySelector('#ps');
-  const draw=()=>{const a=G.ans[G.i];pa.innerHTML=a?`<span>${esc(a)}</span><i class="caret"></i>`:'<i class="caret"></i><em>Type the word</em>'};draw();
-  Speech.prefetch(w);if(G.q[G.i+1])Speech.prefetch(G.q[G.i+1]);
-  const play=()=>say(w,null,b);b.onclick=play;setTimeout(()=>{if(b.isConnected)play()},400);
-  const dock=app.querySelector('#dock');keyboard(dock);const kn=dock.querySelector('.kbnote');if(kn)kn.textContent='You can type on your own keyboard too. Press Enter for the next word.';
-  const move=i=>{onKey=null;Speech.stop();sfx.soft();G.i=i;typeTest()};
-  const next=()=>{if(G.fromReview||last){onKey=null;Speech.stop();sfx.soft();G.fromReview=false;G.pstage='review';typeReview()}else move(G.i+1)};
-  app.querySelector('#pnext').onclick=next;
-  const pv=app.querySelector('#pprev');if(pv)pv.onclick=()=>move(G.i-1);
-  onKey=k=>{if(k==='enter')return next();
-    if(k==='back'){if(!G.ans[G.i])return;G.ans[G.i]=G.ans[G.i].slice(0,-1);draw();return}
-    if(G.ans[G.i].length>=24)return;G.ans[G.i]+=k;sfx.key();draw()};
-}
-// Check your work before handing it in. Tap any answer to go back and change it.
-function typeReview(){
-  const n=G.q.length,blanks=G.ans.filter(a=>!a).length;
-  app.innerHTML=`<div class="gscreen pp pp-review">
-    <div class="gbar ink" style="--gc:${GAMES.paper.c}"><button class="icon-btn" id="back" aria-label="Stop and go back">${backI}</button><h1><i></i>${GAMES.paper.name}</h1><span class="count"></span></div>
-    <section class="pp-page fade"><div class="pp-mhead"><h2>Check your answers</h2><p class="prompt">Tap any word to hear it again and change it. When you’re happy, hand it in.</p></div>
-      <ol class="pp-marks">${G.q.map((_,i)=>`<li><button class="pp-m" data-i="${i}"><span class="n">${i+1}</span><span class="w${G.ans[i]?'':' blank'}">${G.ans[i]?esc(G.ans[i]):'No answer'}</span></button></li>`).join('')}</ol>
-      ${blanks?`<p class="pp-sum">${blanks} left blank</p>`:''}
-      <button class="pill" id="phand">Hand it in</button></section></div>`;
-  app.querySelector('#back').onclick=quitRound;
-  app.querySelectorAll('.pp-m').forEach(b=>b.onclick=()=>{sfx.soft();G.i=+b.dataset.i;G.fromReview=true;G.pstage='write';typeTest()});
-  const h=app.querySelector('#phand');h.focus({preventScroll:true});onKey=k=>{if(k==='enter')h.click()};
-  h.onclick=async()=>{
-    if(blanks&&!await ask({title:'Hand it in?',body:`${blanks} ${blanks===1?'word is':'words are'} still blank.`,ok:'Hand it in',cancel:'Keep going',tone:'brand',glyph:'!'}))return;
-    onKey=null;sfx.soft();typeMarked();
-  };
-}
-// Marked like a teacher would: a tick or a cross by each answer, the right spelling by any that are wrong.
-function typeMarked(){
-  const n=G.q.length;G.res=[];G.streak=0;G.best=0;G.pstage='marked';
-  G.q.forEach((w,i)=>{const k=w.toLowerCase(),before=S.mastery[k]||0,ok=tnorm(G.ans[i])===tnorm(w);
-    S.mastery[k]=Math.max(0,Math.min(3,before+(ok?1:-1)));if(S.mastery[k]>before)gained.add(k);
-    G.res.push({w,ok,skipped:!G.ans[i],helped:false,star:ok&&before<3});G.streak=ok?G.streak+1:0;G.best=Math.max(G.best,G.streak)});
-  save();G.i=n;
-  const right=G.res.filter(r=>r.ok).length;
-  app.innerHTML=`<div class="gscreen pp pp-marked">
-    <div class="gbar ink" style="--gc:${GAMES.paper.c}"><button class="icon-btn" id="back" aria-label="See results">${backI}</button><h1><i></i>Marked</h1><span class="count"></span></div>
-    <section class="pp-page fade"><div class="pp-score"><b>${right}</b><span>out of ${n}</span></div>
-      <ol class="pp-marks">${G.res.map((r,i)=>`<li><div class="pp-m ${r.ok?'ok':'no'}" style="--d:${i}"><span class="n">${i+1}</span><span class="w">${G.ans[i]?(r.ok?esc(G.ans[i]):`<s>${esc(G.ans[i])}</s>`):'<span class="blank">No answer</span>'}${r.ok?'':`<small>${esc(r.w)}</small>`}</span><span class="mk" aria-hidden="true"></span><span class="sr">${r.ok?'Right':'Wrong, it’s spelt '+esc(r.w)}</span></div></li>`).join('')}</ol>
-      <button class="pill" id="pres">See my stars</button></section></div>`;
-  [...app.querySelectorAll('.pp-m')].forEach((el,i)=>{if(!RM)el.querySelector('.mk').animate([{transform:'scale(0)'},{transform:'scale(1.2)',offset:.7},{transform:'none'}],{duration:300,delay:300+i*120,fill:'backwards'});setTimeout(()=>{if(el.isConnected)G.res[i].ok?sfx.soft():sfx.miss()},RM?0:300+i*120)});
-  const go=()=>{sfx.soft();results()};
-  app.querySelector('#back').onclick=go;const p=app.querySelector('#pres');p.onclick=go;onKey=k=>{if(k==='enter')go()};
-}
-
-// Practise on paper: Look, Say, Cover, Write, Check. Self-checked, so no stars and the boxes don't move.
-function paperPractise(){
-  const n=G.q.length,w=G.q[G.i],ph=G.pph||'look';
-  const dots=G.q.map((_,i)=>`<i class="${i<G.i?'done':i===G.i?'now':''}"></i>`).join('');
-  const steps=['Look','Cover','Write','Check'],on=ph==='look'?0:ph==='cover'?2:3;
-  let body=`<div class="pp-track" aria-hidden="true">${dots}</div>
-    <ol class="pp-steps" aria-hidden="true">${steps.map((t,i)=>`<li class="${i<on?'done':i===on||(on===2&&i===1)?'on':''}">${t}</li>`).join('')}</ol>`;
-  if(ph==='look')body+=`<span class="pp-num"><small>Word</small>${G.i+1}</span>
-    <div class="pp-word" id="pw">${esc(w)}</div>
-    <p class="prompt">Look closely and say it out loud. Which letters are tricky?</p>
-    <div class="pp-acts"><button class="pill" id="pcov">Cover it</button><button class="pill outline" id="phear">${sp(18)} Hear it</button></div>`;
-  else if(ph==='cover')body+=`<span class="pp-num"><small>Word</small>${G.i+1}</span>
-    <div class="pp-word covered" aria-label="Covered"><span>${gicon('paper')}Covered</span></div>
-    <p class="prompt">Now write it next to number ${G.i+1} from memory.</p>
-    <div class="pp-acts"><button class="pill" id="pchk">Check it</button></div>`;
-  else body+=`<span class="pp-num"><small>Word</small>${G.i+1}</span>
-    <div class="pp-word reveal" id="pw">${[...w].map((c,i)=>`<span style="--i:${i}">${esc(c)}</span>`).join('')}</div>
-    <p class="prompt">Check it letter by letter. If it’s not quite right, write it again underneath.</p>
-    <div class="pp-acts"><button class="pill" id="pnext">${G.i+1>=n?'Finish':'Next word'}</button></div>`;
-  app.innerHTML=`<div class="gscreen pp pp-write pp-prac">
-    <div class="gbar ink" style="--gc:${GAMES.paper.c}"><button class="icon-btn" id="back" aria-label="Stop and go back">${backI}</button><h1><i></i>Paper Practice</h1><span class="count">${G.i+1} of ${n}</span></div>
-    <section class="pp-page ${app.dataset.quiet?'':'fade'}">${body}</section></div>`;
-  app.querySelector('#back').onclick=quitRound;
-  const step=next=>{G.pph=next;sfx.soft();paperPractise()};
-  if(ph==='look'){Speech.prefetch(w);setTimeout(()=>{if(app.querySelector('#pcov'))say(w)},350);
-    app.querySelector('#phear').onclick=()=>say(w);const c=app.querySelector('#pcov');c.onclick=()=>step('cover');onKey=k=>{if(k==='enter')c.click()}}
-  if(ph==='cover'){const c=app.querySelector('#pchk');c.onclick=()=>step('check');onKey=k=>{if(k==='enter')c.click()}}
-  if(ph==='check'){const c=app.querySelector('#pnext');onKey=k=>{if(k==='enter')c.click()};
-    c.onclick=()=>{sfx.soft();if(G.i+1>=n)return paperPractiseDone();G.i++;G.pph='look';paperPractise()}}
-}
-function paperPractiseDone(){
-  onKey=null;const n=G.q.length;S.lastPlayed=Date.now();save();if(S.cls&&S.cls.share)shareProgress();
-  app.innerHTML=`<div class="gscreen pp pp-done">
-    <div class="gbar ink" style="--gc:${GAMES.paper.c}"><button class="icon-btn" id="back" aria-label="Back to games">${backI}</button><h1><i></i>Paper Practice</h1><span class="count"></span></div>
-    <section class="pp-page fade"><div class="pp-art" aria-hidden="true">${gicon('paper')}</div>
-      <h2>${n} words practised</h2>
-      <p class="prompt">When they feel easy, take the test and a grown-up can mark it for stars.</p>
-      <ul class="pp-donelist">${G.q.map(w=>`<li>${esc(w)}</li>`).join('')}</ul>
-      <div class="pp-acts"><button class="pill" id="ptest">Take the test</button><button class="pill outline" id="phome">Back to games</button></div></section></div>`;
-  sfx.done();
-  const home_=()=>{home()};app.querySelector('#back').onclick=home_;app.querySelector('#phome').onclick=home_;
-  app.querySelector('#ptest').onclick=()=>{sfx.soft();G={mode:'paper',q:shuffle(G.q.slice()),i:0,res:[],streak:0,best:0,pmode:'test',pstage:'ready'};turn()};
 }
 
 /* ---------- Results ---------- */
