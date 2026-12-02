@@ -1120,6 +1120,9 @@ html.splashing,html.splashing body{background:var(--top)}#topband{position:fixed
 .eyebrow,.sec-title h3,.field>label,.nowcard small,.dl-date,.dl-st,.gbar .count,.cc .cst,.splash .meta,.chip-lv,.chip-st,.kbnote,.lvlnums{font-family:var(--f-mono);letter-spacing:.02em}
 .eyebrow,.sec-title h3,.field>label,.nowcard small{text-transform:uppercase;font-size:.76rem;letter-spacing:.12em}
 
+/* On phones the two challenge cards line up: titles at the top, progress and status pinned to the bottom,
+   however many lines each subtitle takes. */
+@media (max-width:899px){.chal .cc{display:flex;flex-direction:column;align-items:stretch}.chal .cc .dots5{margin-top:auto}}
 /* Daily Mix is the headline game: a dark hero card that leads the page, with a lilac Play button. */
 .feature{color:#ffffff}
 .feature p{opacity:1}
