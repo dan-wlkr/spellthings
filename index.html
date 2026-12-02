@@ -1607,13 +1607,13 @@ function home(){
   <div class="chal fade" style="animation-delay:.05s">
     <button class="cc daily ${today?'done':''}" id="daily">
       ${gicon('daily')}
-      <span><strong>Daily Challenge</strong><small>5 words, new every day</small></span>
+      <span><strong>Daily Challenge</strong><small>5 new words a day, one a little harder</small></span>
       <span class="dots5" aria-hidden="true">${[0,1,2,3,4].map(i=>`<i class="${today&&i<today.r?'on':''}"></i>`).join('')}</span>
       <span class="cst">${today?`Done, ${today.r} of ${today.t}`:'Play today’s'}${chevI}</span>
     </button>
     <button class="cc weekly ${wDone>=t.words.length?'done':''}" id="weekly">
       ${gicon('weekly')}
-      <span><strong>Weekly Challenge</strong><small>10 words, new every week</small></span>
+      <span><strong>Weekly Challenge</strong><small>10 words that share a spelling pattern</small></span>
       <span class="dots5 ten" aria-hidden="true">${t.words.map(w=>`<i class="${got.has(w.toLowerCase())?'on':''}"></i>`).join('')}</span>
       <span class="cst">${wDone>=t.words.length?'Complete':`${wDone} of ${t.words.length} spelt`}${chevI}</span>
     </button>
