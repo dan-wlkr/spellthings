@@ -1405,7 +1405,6 @@ const bulbI=`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke=
 const camI=`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.8l1.4-2h4.6l1.4 2h1.8A2.5 2.5 0 0 1 20 8.5v8A2.5 2.5 0 0 1 17.5 19h-11A2.5 2.5 0 0 1 4 16.5z"/><circle cx="12" cy="12.5" r="3.3"/></svg>`;
 const printI=`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9V3h10v6"/><rect x="3" y="9" width="18" height="9" rx="2.5"/><path d="M7 14h10v7H7z"/></svg>`;
 const listsI=`<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10 5 7.2 4.5 3.5 4.8v13.4c3.7-.3 6.5.2 8.5 1.8 2-1.6 4.8-2.1 8.5-1.8V4.8C16.8 4.5 14 5 12 6.5z"/><path d="M12 6.5V20"/></svg>`;
-const lockI=`<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg>`;
 const binI=`<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg>`;
 const gearI=`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>`;
 const xI=`<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>`;
@@ -1707,7 +1706,7 @@ function home(){
   app.querySelector('.feature .gicon').style.cssText='width:58px;height:58px';
   gained=new Set();
   requestAnimationFrame(fitUpnext);
-  app.querySelector('#settings').onclick=gated(openSettings);app.querySelector('#lists').onclick=gated(()=>openSheet());
+  app.querySelector('#settings').onclick=openSettings;app.querySelector('#lists').onclick=()=>openSheet();
   // The whole Daily Mix card plays, apart from the list picker on it.
   {const f=app.querySelector('.feature');
    f.addEventListener('pointerdown',e=>{if(!e.target.closest('#setchip'))f.classList.add('press')});
@@ -1715,14 +1714,14 @@ function home(){
    f.addEventListener('click',e=>{if(!e.target.closest('button'))app.querySelector('#go').click()});}
   app.querySelector('#stars').onclick=openStars;
   app.querySelector('#kid').onclick=()=>openKids();
-  const yn=app.querySelector('#yrn');if(yn)yn.onclick=gated(()=>openKids('form',S.id));
-  const ln=app.querySelector('#lnudge');if(ln)ln.onclick=gated(()=>{sfx.soft();edit(null)});
-  app.querySelector('#newl').onclick=gated(()=>{sfx.soft();edit(null)});
+  const yn=app.querySelector('#yrn');if(yn)yn.onclick=()=>openKids('form',S.id);
+  const ln=app.querySelector('#lnudge');if(ln)ln.onclick=()=>{sfx.soft();edit(null)};
+  app.querySelector('#newl').onclick=()=>{sfx.soft();edit(null)};
   app.querySelector('#go').onclick=()=>splash('mix');
   app.querySelector('#daily').onclick=()=>{const dp=dailyPick();splash('daily',dp.w,{play:'mix',challenge:'daily',from:'today’s challenge',d:dp.desc})};
   app.querySelector('#weekly').onclick=()=>splash('weekly',weeklyQueue(),{play:'mix',challenge:'weekly',d:`${t.name}. ${t.d}`,from:'this week’s challenge'});
   app.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>splash(b.dataset.g));
-  app.querySelector('#setchip').onclick=gated(()=>openSheet());app.querySelector('#switch').onclick=gated(()=>openSheet());app.querySelector('#seewords').onclick=()=>{sfx.soft();words()};
+  app.querySelector('#setchip').onclick=()=>openSheet();app.querySelector('#switch').onclick=()=>openSheet();app.querySelector('#seewords').onclick=()=>{sfx.soft();words()};
 }
 
 // Desktop: show only the Up next rows that fit, so none is cut in half.
@@ -1754,7 +1753,7 @@ function words(){
       :`<p class="empty">${wfilter==='learnt'?'No words learnt yet. Each word needs three right answers.':wfilter==='practising'?'Nothing in progress right now.':'Every word has been started.'}</p>`}
   </section>`;
   app.querySelector('#back').onclick=goBack;wireBar();
-  app.querySelector('#sw').onclick=gated(()=>openSheet());
+  app.querySelector('#sw').onclick=()=>openSheet();
   const ed=app.querySelector('#ed');if(ed)ed.onclick=()=>edit(set.id);
   const pr=app.querySelector('#prac');
   pr.onclick=()=>{const q=[0,1,2,3].flatMap(l=>shuffle(list.filter(w=>m(w)===l))).slice(0,10);splash('mix',q,{from:set.name})};
@@ -1844,8 +1843,8 @@ function openKids(view,editId){
   mountSheet(el);
   el.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>closeSheet());
   el.querySelectorAll('.krow').forEach(b=>b.onclick=()=>{const was=S.id;switchKid(b.dataset.id);closeSheet();home();if(was!==S.id){sfx.win();toast(`${S.name} is playing`,1400,kidColour(S))}});
-  el.querySelectorAll('[data-edit]').forEach(b=>b.onclick=gated(()=>stepTo(()=>openKids('form',b.dataset.edit),()=>openKids())));
-  el.querySelector('#addkid').onclick=gated(()=>stepTo(()=>openKids('form'),()=>openKids()));
+  el.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>stepTo(()=>openKids('form',b.dataset.edit),()=>openKids()));
+  el.querySelector('#addkid').onclick=()=>stepTo(()=>openKids('form'),()=>openKids());
   el.querySelector('.krow.on').focus({preventScroll:true});
 }
 
@@ -2157,38 +2156,6 @@ function ask({title,body='',ok='OK',cancel='Cancel',tone='danger',glyph='?'}){
 }
 
 
-/* ---------- Parent gate ---------- */
-// Lists, settings and player edits are for grown-ups. A quick sum keeps little hands out; once
-// answered it stays open for ten minutes.
-let gateUntil=0;
-function grownUp(o={}){
-  if(!o.always&&Date.now()<gateUntil)return Promise.resolve(true);
-  return new Promise(res=>{
-    document.querySelectorAll('.askwrap').forEach(x=>x.remove());
-    const a=6+Math.floor(Math.random()*7),b=6+Math.floor(Math.random()*7),ans=a*b;
-    const prevKey=onKey;onKey=null;sfx.soft();
-    const el=document.createElement('div');el.className='askwrap brand';
-    el.innerHTML=`<div class="askscrim"></div><form class="ask" role="dialog" aria-modal="true" aria-labelledby="ask-t" id="gf">
-      <span class="asktile" aria-hidden="true">${lockI}</span>
-      <h2 id="ask-t">Grown-ups only</h2><p>${o.why||'To change lists and settings, answer this.'}</p>
-      <label class="gsum" for="gin">${a} × ${b} =</label>
-      <input id="gin" class="gin" inputmode="numeric" pattern="[0-9]*" maxlength="3" autocomplete="off" aria-label="Answer">
-      <div class="askbtns"><button class="pill outline" type="button" data-a="0">Cancel</button><button class="pill askok" type="submit">Continue</button></div></form>`;
-    document.body.appendChild(el);
-    const inp=el.querySelector('#gin');
-    const done=v=>{if(el.dataset.done)return;el.dataset.done='1';document.removeEventListener('keydown',kd,true);onKey=prevKey;
-      if(v)gateUntil=Date.now()+10*60e3;
-      if(RM){el.remove()}else{el.classList.add('out');setTimeout(()=>el.remove(),200)}res(v)};
-    const kd=e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();done(false)}};
-    document.addEventListener('keydown',kd,true);
-    el.querySelector('.askscrim').onclick=()=>done(false);
-    el.querySelector('[data-a="0"]').onclick=()=>done(false);
-    inp.oninput=()=>{inp.value=inp.value.replace(/\D/g,'');inp.classList.remove('bad')};
-    el.querySelector('#gf').onsubmit=e=>{e.preventDefault();if(+inp.value===ans){sfx.soft();done(true)}else{inp.classList.add('bad');shake(inp);inp.select()}};
-    setTimeout(()=>inp.focus(),80);
-  });
-}
-const gated=fn=>async(...args)=>{if(await grownUp())fn(...args)};
 
 /* ---------- Classes ---------- */
 // Teachers publish spelling lists to a class. Families join once with a code and the
@@ -2351,7 +2318,7 @@ function appBar(kind){
 }
 function wireBar(kind){
   if(kind==='teacher'){app.querySelector('#tsettings').onclick=openSettings;return}
-  app.querySelector('#settings').onclick=gated(openSettings);app.querySelector('#lists').onclick=gated(()=>openSheet());
+  app.querySelector('#settings').onclick=openSettings;app.querySelector('#lists').onclick=()=>openSheet();
 }
 const subBar=(title,label='Back')=>`<div class="subbar fade"><button class="icon-btn" id="back" aria-label="${label}">${backI}</button><h1>${title}</h1></div>`;
 
@@ -3001,8 +2968,6 @@ function paperTurn(){
   app.querySelector('#back').onclick=quitRound;
   const go=next=>{G.pstage=next;paperTurn()};
   if(st==='ready'){const b=app.querySelector('#pgo');b.focus({preventScroll:true});onKey=k=>{if(k==='enter')b.click()};b.onclick=async()=>{sfx.soft();
-      // The words show on screen when a grown-up reads them, so check it's a grown-up holding the phone.
-      if(byGrown&&!await grownUp({always:true,why:'The words will show on screen for you to read out. Answer this to start.'}))return;
       Speech.warm();G.i=0;G.pph='look';G.ans=G.q.map(()=>'');G.fromReview=false;go('write')};
     app.querySelectorAll('.pp-where button').forEach(m=>m.onclick=()=>{if((S.pwhere||'app')===m.dataset.v)return;S.pwhere=m.dataset.v;save();sfx.soft();app.dataset.quiet='1';paperTurn();requestAnimationFrame(()=>requestAnimationFrame(()=>delete app.dataset.quiet))});
     app.querySelectorAll('.pp-who button').forEach(m=>m.onclick=()=>{if((S.preader||'app')===m.dataset.v)return;S.preader=m.dataset.v;save();sfx.soft();app.dataset.quiet='1';paperTurn();requestAnimationFrame(()=>requestAnimationFrame(()=>delete app.dataset.quiet))});
@@ -3021,7 +2986,7 @@ function paperTurn(){
     nx.onclick=()=>{sfx.soft();Speech.stop();if(G.i+1>=n){go('hand')}else{G.i++;paperTurn()}};
   }
   if(st==='hand'){
-    app.querySelector('#pmark').onclick=async()=>{if(await grownUp({always:true,why:'Marking is for grown-ups. Answer this to mark the test.'}))go('mark')};
+    app.querySelector('#pmark').onclick=()=>go('mark');
     app.querySelector('#pagain').onclick=()=>{sfx.soft();G.i=0;go('write')};
   }
   if(st==='mark'){
