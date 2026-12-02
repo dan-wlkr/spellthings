@@ -1245,6 +1245,19 @@ html.splashing,html.splashing body{background:var(--top)}#topband{position:fixed
 .lvlup{border-radius:14px;box-shadow:inset 0 0 0 1.5px var(--ink);background:var(--surface)}
 .lvlup .eyebrow{color:var(--ink)}
 .statrow div{border-radius:14px;box-shadow:inset 0 0 0 1.5px var(--line)}
+
+/* Bottom sheets: sized to the visible screen, lifted above the keyboard, page behind held still. */
+html.sheet-open,html.sheet-open body{overflow:hidden;overscroll-behavior:none}
+.scrim{touch-action:none}
+/* iOS 26 Safari won't draw fixed layers behind its floating bottom bar; it fills that strip with the
+   colour of the fixed layer touching the bottom edge. Stopping the dimmed backdrop short of the edge
+   leaves the sheet as that layer, so the bar area matches the sheet and it reads as reaching the bottom. */
+@media (max-width:899px){.scrim{bottom:48px}}
+.sheet .grab,.sheet .sheet-head{touch-action:none}
+.sheet{max-height:min(82vh,82dvh,calc(var(--vvh,100dvh) - 24px));bottom:var(--kb,0px);border-radius:16px 16px 0 0;box-shadow:inset 0 1.5px 0 var(--ink)}
+.sheet.setsheet{height:min(82vh,82dvh,760px,calc(var(--vvh,100dvh) - 24px))}
+.grab{width:40px;height:5px;margin:4px 0 6px;opacity:1;background:var(--line-2)}
+@media (min-width:900px){.sheet{bottom:0;max-height:none;border-radius:16px 0 0 16px;box-shadow:inset 1.5px 0 0 var(--ink)}.sheet.setsheet{height:auto}}
 </style>
 
 <div class="wrap" id="app"></div>
@@ -1999,8 +2012,43 @@ function mountSheet(el){
   const sh=el.querySelector('.sheet'),sc=document.createElement('div');sc.className='sheet-scroll';
   [...sh.children].forEach(c=>{if(!c.classList.contains('grab')&&!c.classList.contains('sheet-head'))sc.appendChild(c)});
   sh.appendChild(sc);document.body.appendChild(el);
+  lockPage();dragToClose(el);fitSheet();
 }
-function closeSheet(now){const el=document.getElementById('sheet');if(!el)return;if(now||RM){el.remove();return}el.classList.remove('instant','fromback');el.classList.add('out');setTimeout(()=>el.remove(),260)}
+function closeSheet(now){const el=document.getElementById('sheet');if(!el)return;el.id='';
+  if(now||RM){el.remove();lockPage();return}el.classList.remove('instant','fromback');el.classList.add('out');lockPage();setTimeout(()=>el.remove(),260)}
+// While a sheet is open the page behind it stays put, so a drag on the dimmed area or the sheet's
+// header doesn't scroll the home screen underneath.
+function lockPage(){document.documentElement.classList.toggle('sheet-open',!!document.getElementById('sheet'))}
+// On a phone a sheet follows your finger down from its handle or header, or from its content once
+// that's scrolled to the top, and closes if it's pulled far enough or flicked.
+function dragToClose(el){
+  const sh=el.querySelector('.sheet'),sc=el.querySelector('.sheet-scroll'),scrim=el.querySelector('.scrim');
+  if(!sh||matchMedia('(min-width:900px)').matches)return;
+  let y0=0,t0=0,dy=0,on=false,live=false;
+  sh.addEventListener('touchstart',e=>{if(e.touches.length!==1)return;const t=e.target;
+    if(t.closest('input,textarea,select,.seg,.swatches,.yrs'))return;
+    const inScroll=sc&&sc.contains(t);if(inScroll&&sc.scrollTop>0)return;
+    y0=e.touches[0].clientY;t0=performance.now();dy=0;on=true;live=false},{passive:true});
+  sh.addEventListener('touchmove',e=>{if(!on)return;dy=e.touches[0].clientY-y0;
+    if(!live){if(dy<-4){on=false;return}if(dy<8)return;live=true;sh.style.animation='none';sh.style.transition='none'}
+    e.preventDefault();const d=Math.max(0,dy);sh.style.transform=`translateY(${d}px)`;
+    if(scrim)scrim.style.opacity=String(Math.max(0,1-d/(sh.offsetHeight||1)))},{passive:false});
+  const end=()=>{if(!on)return;on=false;if(!live)return;live=false;
+    const v=dy/Math.max(1,performance.now()-t0);
+    if(dy>Math.min(140,sh.offsetHeight*.3)||v>.6){
+      sh.style.transition='transform .22s cubic-bezier(.4,0,1,1)';sh.style.transform='translateY(105%)';
+      if(scrim){scrim.style.transition='opacity .22s';scrim.style.opacity='0'}
+      el.id='';lockPage();setTimeout(()=>el.remove(),230);
+    }else{sh.style.transition='transform .3s cubic-bezier(.2,.9,.25,1.1)';sh.style.transform='';if(scrim){scrim.style.transition='opacity .3s';scrim.style.opacity=''}}};
+  sh.addEventListener('touchend',end);sh.addEventListener('touchcancel',end);
+}
+// When the on-screen keyboard opens, the sheet sits above it and shrinks to fit, so the field
+// being typed in stays in view.
+function fitSheet(){const vv=window.visualViewport,el=document.getElementById('sheet');if(!vv||!el)return;
+  const kb=Math.max(0,innerHeight-vv.height-vv.offsetTop);
+  el.style.setProperty('--kb',kb+'px');el.style.setProperty('--vvh',vv.height+'px');
+  const f=document.activeElement;if(kb>0&&f&&el.contains(f)&&f.scrollIntoView)setTimeout(()=>f.scrollIntoView({block:'nearest'}),50)}
+if(window.visualViewport){visualViewport.addEventListener('resize',fitSheet);visualViewport.addEventListener('scroll',fitSheet)}
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
 
 /* ---------- Splash ---------- */
@@ -3299,7 +3347,7 @@ function welcomeKid(){
 // iPhone Safari tints the status bar from theme-color, so it follows whatever sits at the top:
 // a game's start screen, a game's header bar, or the page itself.
 const topMeta=document.querySelector('meta[name="theme-color"]');let topQ=0;
-function syncTop(){topQ=0;const sp=document.querySelector('.splash:not(.closing)');const el=sp||document.querySelector('.gbar')||document.querySelector('.masthead');
+function syncTop(){topQ=0;lockPage();const sp=document.querySelector('.splash:not(.closing)');const el=sp||document.querySelector('.gbar')||document.querySelector('.masthead');
   // Under a start screen, the grey top bar would still be the bar Safari samples, so it steps aside
   // and the page behind takes the start screen's colour until it starts to close.
   document.documentElement.classList.toggle('splashing',!!sp);app.inert=!!sp;if(sp)document.documentElement.style.setProperty('--top',getComputedStyle(sp).backgroundColor);
