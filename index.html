@@ -1370,7 +1370,7 @@ function gicon(mode){
 }
 const GAMES={
   daily:{name:'Daily Challenge',d:'Five words, new every day. One is from the year above.',c:'var(--c-daily)',l:'5',ink:true},
-  weekly:{name:'Weekly Challenge',d:'Ten words that share a spelling pattern.',c:'var(--c-weekly)',l:'7',ink:true},
+  weekly:{name:'Weekly Challenge',d:'Ten words that share a spelling pattern, new every week.',c:'var(--c-weekly)',l:'7',ink:true},
   mix:{name:'Daily Mix',d:'All four games, starting with the words that need most practice.',c:'var(--c-mix)',l:'Aa'},
   look:{name:'Look, Cover, Write',d:'Study the word, cover it up, write it from memory.',c:'var(--c-look)',l:'L'},
   jumble:{name:'Jumble',d:'Put the mixed up letters back in order.',c:'var(--c-jumble)',l:'j',ink:true},
@@ -1613,7 +1613,7 @@ function home(){
     </button>
     <button class="cc weekly ${wDone>=t.words.length?'done':''}" id="weekly">
       ${gicon('weekly')}
-      <span><strong>Weekly Challenge</strong><small>${esc(t.name)}</small></span>
+      <span><strong>Weekly Challenge</strong><small>10 words, new every week</small></span>
       <span class="dots5 ten" aria-hidden="true">${t.words.map(w=>`<i class="${got.has(w.toLowerCase())?'on':''}"></i>`).join('')}</span>
       <span class="cst">${wDone>=t.words.length?'Complete':`${wDone} of ${t.words.length} spelt`}${chevI}</span>
     </button>
@@ -1650,7 +1650,7 @@ function home(){
   app.querySelector('#newl').onclick=()=>{sfx.soft();edit(null)};
   app.querySelector('#go').onclick=()=>splash('mix');
   app.querySelector('#daily').onclick=()=>{const dp=dailyPick();splash('daily',dp.w,{play:'mix',challenge:'daily',from:'today’s challenge',d:dp.desc})};
-  app.querySelector('#weekly').onclick=()=>splash('weekly',weeklyQueue(),{play:'mix',challenge:'weekly',d:`${t.name}. ${t.d}`,from:'this week’s challenge'});
+  app.querySelector('#weekly').onclick=()=>splash('weekly',weeklyQueue(),{play:'mix',challenge:'weekly',from:'this week’s challenge'});
   app.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>splash(b.dataset.g));
   app.querySelector('#setchip').onclick=()=>openSheet();app.querySelector('#switch').onclick=()=>openSheet();app.querySelector('#seewords').onclick=()=>{sfx.soft();words()};
 }
@@ -2873,7 +2873,7 @@ function results(){
   count(app.querySelector('#c1'),total);count(app.querySelector('#c2'),pct);setTimeout(()=>count(app.querySelector('#c3'),S.stars,before),300);
   const a=app.querySelector('#again');
   if(a)a.onclick=()=>G.challenge==='weekly'
-    ?splash('weekly',shuffle(wrong),{play:'mix',challenge:'weekly',d:`${theme().name}. ${theme().d}`,from:'this week’s challenge'})
+    ?splash('weekly',shuffle(wrong),{play:'mix',challenge:'weekly',from:'this week’s challenge'})
     :splash('look',shuffle(wrong),{from:'your missed words'});
   app.querySelector('#hm').onclick=home;app.querySelector('#x').onclick=home;
 }
