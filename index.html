@@ -664,7 +664,12 @@ button.score-chip{padding:4px 10px 4px 4px;gap:8px}
   .wrap[data-view="game"] .dock>.kb.kb-off:not(.desk){opacity:1;filter:none}
   .wrap[data-view="game"] .dock>.kb:not(.desk) .k{transition:opacity .3s,filter .3s}
   .wrap[data-view="game"] .dock>.kb.kb-off:not(.desk) .k{opacity:.35;filter:saturate(.4)}
+  /* Safari on iOS 26 tints its bottom bar from whatever is fixed to the bottom edge, and after a game's start
+     screen closes it can keep that screen's colour. A strip in the page colour, only as tall as the empty
+     space under the keys and buttons, gives it the right colour to pick up instead. */
+  html:has(.wrap[data-view="game"]) #botband{display:block;position:fixed;left:0;right:0;bottom:0;height:calc(14px + env(safe-area-inset-bottom,0px));background:var(--bg);z-index:1;pointer-events:none}
 }
+#botband{display:none}
 .kpop{position:fixed;z-index:70;pointer-events:none;display:grid;place-items:center;border-radius:12px;background:var(--key);color:var(--key-ink);
   font-family:var(--f-word);font-weight:700;line-height:1;padding-bottom:4px;box-sizing:border-box;box-shadow:0 0 0 1px var(--line),0 8px 18px rgba(0,0,0,.18)}
 
@@ -1191,7 +1196,7 @@ html.sheet-open,html.sheet-open body{overflow:hidden;overscroll-behavior:none}
 @media (min-width:900px){.sheet{bottom:0;max-height:none;border-radius:16px 0 0 16px;box-shadow:inset 1.5px 0 0 var(--ink)}.sheet.setsheet{height:auto}}
 </style>
 
-<div class="wrap" id="app"></div>
+<div class="wrap" id="app"></div><div id="botband" aria-hidden="true"></div>
 
 <script>
 (function(){
