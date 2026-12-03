@@ -168,9 +168,26 @@ textarea.scanned,.wchips.scanned{animation:scanFlash 1.2s ease}
 @keyframes iconIn{from{transform:scale(.4) rotate(-12deg);opacity:0}}
 .splash h1{font-weight:800;font-size:clamp(2.4rem,11vw,3.3rem);margin:0;line-height:.95;letter-spacing:-.04em;animation:fade .45s .1s both;text-wrap:balance}
 .splash p{margin:0;font-size:1.15rem;max-width:22ch;line-height:1.35;opacity:.9;animation:fade .45s .18s both}
-.splash .spick{margin:2px 0 0;animation:fade .45s .22s both;font-size:1rem;padding:8px 14px;max-width:min(100%,280px)}.splash .spick .sn{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.splash.ink .spick{background:rgba(0,0,0,.1);color:#121212}.splash.ink .spick:hover{background:rgba(0,0,0,.16)}.splash .setchip:has(select:focus-visible){outline-color:currentColor}
-.splash .acts{display:flex;flex-direction:column;gap:10px;width:min(100%,200px);margin-top:12px;animation:fade .45s .26s both}
+/* Start screen as a structured column: icon, name and description up top, a labelled list field and full-width buttons at the bottom */
+.splash{align-items:stretch;justify-content:space-between;text-align:left;gap:28px}
+.splash .shead,.splash .sfoot{width:min(100%,440px);margin-inline:auto;display:flex;flex-direction:column}
+.splash .shead{flex:1;justify-content:center;gap:14px}
+.splash .shead .gicon{width:64px;height:64px;margin-bottom:6px}
+.splash .shead p{max-width:30ch}
+.splash .sfoot{gap:18px}
+.splash .sfield{display:grid;gap:8px;animation:fade .45s .22s both}
+.splash .slab{font-family:var(--f-mono);font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.8}
+.splash .spick{position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;height:54px;padding:0 16px;border-radius:14px;font-weight:700;font-size:1.05rem;cursor:pointer;
+  background:rgba(255,255,255,.14);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.4)}
+.splash .spick:hover{background:rgba(255,255,255,.2)}
+.splash .spick .sn{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.splash .spick svg{flex:none;width:18px;height:18px}
+.splash .spick select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px;appearance:none;-webkit-appearance:none;border:0;margin:0}
+.splash .spick:has(select:focus-visible){outline:2px solid currentColor;outline-offset:2px}
+.splash.ink .spick{background:rgba(0,0,0,.06);box-shadow:inset 0 0 0 1.5px rgba(0,0,0,.35)}.splash.ink .spick:hover{background:rgba(0,0,0,.1)}
+.splash .acts{display:flex;flex-direction:column;gap:10px;width:100%;animation:fade .45s .26s both}
+.splash .acts .pill{width:100%;height:54px}
+@media (min-width:700px) and (min-height:600px){.splash{justify-content:center;gap:44px}.splash .shead{flex:none}}
 .splash .meta{font-size:.85rem;opacity:.85;animation:fade .45s .34s both}
 .splash .meta b{display:block;font-weight:700}
 .splash.out{animation:out .35s ease-in forwards}
@@ -2010,9 +2027,10 @@ function splash(mode,list,opts={}){
   // The four single games play the current list, so their start screen can switch it on the spot.
   const canPick=!list&&['look','jumble','gaps','hear'].includes(mode);
   const el=document.createElement('div');el.className='splash'+(g.ink?' ink':'');el.style.setProperty('--sc',g.c);
-  el.innerHTML=`${gicon(mode)}<h1>${g.name}</h1><p>${esc(g.d)}</p>
-    ${canPick?`<label class="setchip spick"><span class="sn">${esc(active().name)}</span>${listSelect(S.active,'spick')}${chevD}</label>`:''}
-    <div class="acts"><button class="pill on-c" id="play">Play</button><button class="pill on-c outline" id="sback">Back</button></div>`;
+  // Laid out like a card: what the game is at the top, then the list it will use and the buttons at the bottom.
+  el.innerHTML=`<div class="shead">${gicon(mode)}<h1>${g.name}</h1><p>${esc(g.d)}</p></div>
+    <div class="sfoot">${canPick?`<div class="sfield"><span class="slab" aria-hidden="true">List</span><label class="spick"><span class="sn">${esc(active().name)}</span>${listSelect(S.active,'spick')}${chevD}</label></div>`:''}
+    <div class="acts"><button class="pill on-c" id="play">Play</button><button class="pill on-c outline" id="sback">Back</button></div></div>`;
   document.body.appendChild(el);
   const sp=el.querySelector('#spick');
   if(sp)sp.onchange=()=>{if(!getSet(sp.value)||sp.value===S.active)return;S.active=sp.value;showAll=false;save();sfx.soft();
