@@ -666,7 +666,10 @@ button.score-chip{padding:4px 10px 4px 4px;gap:8px}
   .wrap[data-view="game"] .dock>.kb.kb-off:not(.desk){opacity:1;filter:none}
   .wrap[data-view="game"] .dock>.kb:not(.desk) .k{transition:opacity .3s,filter .3s}
   .wrap[data-view="game"] .dock>.kb.kb-off:not(.desk) .k{opacity:.35;filter:saturate(.4)}
-  body:has(.wrap[data-view="game"] .dock>.kb:not(.desk))::after{content:"";position:fixed;left:0;right:0;bottom:0;height:120px;background:var(--tray);z-index:-1;pointer-events:none}
+  /* It falls back to the page's own backdrop, so that takes the keyboard's colour too; the body keeps the usual background above it. */
+  html:has(.wrap[data-view="game"] .dock>.kb:not(.desk)){background:var(--tray)}
+  .wrap[data-view="game"] .dock>.kb:not(.desk){position:relative;z-index:1}
+  body:has(.wrap[data-view="game"] .dock>.kb:not(.desk))::after{content:"";position:fixed;left:0;right:0;bottom:0;height:120px;background:var(--tray);z-index:0;pointer-events:none}
 }
 .kpop{position:fixed;z-index:70;pointer-events:none;display:grid;place-items:center;border-radius:12px;background:var(--key);color:var(--key-ink);
   font-family:var(--f-word);font-weight:700;line-height:1;padding-bottom:4px;box-sizing:border-box;box-shadow:0 0 0 1px var(--line),0 8px 18px rgba(0,0,0,.18)}
