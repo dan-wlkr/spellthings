@@ -168,6 +168,8 @@ textarea.scanned,.wchips.scanned{animation:scanFlash 1.2s ease}
 @keyframes iconIn{from{transform:scale(.4) rotate(-12deg);opacity:0}}
 .splash h1{font-weight:800;font-size:clamp(2.4rem,11vw,3.3rem);margin:0;line-height:.95;letter-spacing:-.04em;animation:fade .45s .1s both;text-wrap:balance}
 .splash p{margin:0;font-size:1.15rem;max-width:22ch;line-height:1.35;opacity:.9;animation:fade .45s .18s both}
+.splash .spick{margin:2px 0 0;animation:fade .45s .22s both;font-size:1rem;padding:8px 14px;max-width:min(100%,280px)}.splash .spick .sn{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.splash.ink .spick{background:rgba(0,0,0,.1);color:#121212}.splash.ink .spick:hover{background:rgba(0,0,0,.16)}.splash .setchip:has(select:focus-visible){outline-color:currentColor}
 .splash .acts{display:flex;flex-direction:column;gap:10px;width:min(100%,200px);margin-top:12px;animation:fade .45s .26s both}
 .splash .meta{font-size:.85rem;opacity:.85;animation:fade .45s .34s both}
 .splash .meta b{display:block;font-weight:700}
@@ -1618,7 +1620,7 @@ function home(){
     ${gicon('mix')}
     <p class="fkick">Today’s game</p>
     <h2>Daily Mix</h2>
-    <label class="setchip" id="setchip">${esc(set.name)}${listSelect(set.id)}<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></label>
+    <label class="setchip" id="setchip">${esc(set.name)}${listSelect(set.id)}${chevD}</label>
     <p>All four games in one round, trickiest words first.</p>
     <div class="minigrid ${n>30?'dense':''}" aria-hidden="true">${set.words.map(w=>`<i class="l${m(w)}"></i>`).join('')}</div>
     <button class="pill on-c" id="go">Play</button>
@@ -1881,15 +1883,16 @@ function setRow(s,edit){
 }
 const setList=(sets,edit)=>`<ul class="slist">${sets.map(x=>setRow(x,edit)).join('')}</ul>`;
 // A native dropdown of every list, laid invisibly over the Daily Mix list chip so it opens the phone's own picker.
-function listSelect(cur){
+function listSelect(cur,id='setpick'){
   const opts=l=>l.map(x=>`<option value="${esc(x.id)}"${x.id===cur?' selected':''}>${esc(x.name)}</option>`).join('');
   const groups=[[classSets(),S.cls?S.cls.name:'Class'],[S.sets,'My lists'],[libOrdered(),'Built in']].filter(g=>g[0].length);
-  return `<select id="setpick" aria-label="List to practise">${groups.map(([l,n])=>`<optgroup label="${esc(n)}">${opts(l)}</optgroup>`).join('')}</select>`;
+  return `<select id="${id}" aria-label="List to practise">${groups.map(([l,n])=>`<optgroup label="${esc(n)}">${opts(l)}</optgroup>`).join('')}</select>`;
 }
 function wireListSelect(){
   const sel=app.querySelector('#setpick');if(!sel)return;
   sel.onchange=()=>{if(!getSet(sel.value)||sel.value===S.active)return;S.active=sel.value;showAll=false;save();sfx.soft();home()};
 }
+const chevD=`<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>`;
 const libOrdered=()=>{const y=yearList(S.year);return [...LIB.filter(l=>l.id===y),...LIB.filter(l=>l.id!==y)]};
 // Look at a list's words before choosing it.
 function openPreview(id){
@@ -2002,12 +2005,18 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
 function splash(mode,list,opts={}){
   sfx.soft();Speech.warm();
   const g=Object.assign({},GAMES[mode],opts);
-  const q=list||pick();
+  let q=list||pick();
   if(q[0])Speech.prefetch(q[0]);
+  // The four single games play the current list, so their start screen can switch it on the spot.
+  const canPick=!list&&['look','jumble','gaps','hear'].includes(mode);
   const el=document.createElement('div');el.className='splash'+(g.ink?' ink':'');el.style.setProperty('--sc',g.c);
   el.innerHTML=`${gicon(mode)}<h1>${g.name}</h1><p>${esc(g.d)}</p>
+    ${canPick?`<label class="setchip spick"><span class="sn">${esc(active().name)}</span>${listSelect(S.active,'spick')}${chevD}</label>`:''}
     <div class="acts"><button class="pill on-c" id="play">Play</button><button class="pill on-c outline" id="sback">Back</button></div>`;
   document.body.appendChild(el);
+  const sp=el.querySelector('#spick');
+  if(sp)sp.onchange=()=>{if(!getSet(sp.value)||sp.value===S.active)return;S.active=sp.value;showAll=false;save();sfx.soft();
+    q=pick();if(q[0])Speech.prefetch(q[0]);el.querySelector('.spick .sn').textContent=active().name;home()};
   // Play cuts straight to the game (a fade leaves Safari's bottom bar in the start screen's colour),
   // and the game's pieces then settle in one after another so the switch doesn't feel abrupt.
   const close=()=>{el.remove();syncTop();introGame()};
