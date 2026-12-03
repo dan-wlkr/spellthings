@@ -2380,16 +2380,19 @@ function teacher(){
 // Changeover day picker: Monday to Friday chips.
 const dayChips=(id,cur)=>`<div class="daychips" id="${id}" role="radiogroup" aria-label="Changeover day">${[1,2,3,4,5].map(d=>`<button type="button" role="radio" data-d="${d}" aria-checked="${d===cur}" class="${d===cur?'on':''}">${DAYS[d].slice(0,3)}</button>`).join('')}</div>`;
 function wireDayChips(box,onPick){if(!box)return;box.querySelectorAll('button').forEach(b=>b.onclick=()=>{box.querySelectorAll('button').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-checked',on)});sfx.soft();if(onPick)onPick(+b.dataset.d)})}
-// Words as chips: type and press Enter or comma, or paste a whole list. The x removes one.
+// Words as chips: type and press Enter, comma or space, or paste a whole list. The x removes one.
 function chipEditor(box,words,onChange){
   let list=[...words];
   const clean=v=>String(v).split(/[\n,;\t ]+/).map(x=>x.trim()).filter(w=>w.replace(/[^a-z]/gi,'').length>=2);
   const add=raw=>{let added=0;clean(raw).forEach(w=>{if(!list.some(x=>x.toLowerCase()===w.toLowerCase())){list.push(w);added++}});if(added){draw();onChange(list)}};
   const draw=()=>{
+    const old=box.querySelector('.wadd input');if(old)old.onblur=null;
     box.innerHTML=`<ul class="wchips">${list.map((w,i)=>`<li>${esc(w)}<button type="button" data-i="${i}" aria-label="Remove ${esc(w)}">${xI}</button></li>`).join('')}<li class="wadd"><input placeholder="${list.length?'Add a word':'Type or paste words'}" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Add words"></li></ul>`;
     const inp=box.querySelector('input');
     box.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{list.splice(+b.dataset.i,1);draw();onChange(list);box.querySelector('input').focus()});
-    inp.onkeydown=e=>{if(e.key==='Enter'||e.key===','){e.preventDefault();if(inp.value.trim()){add(inp.value);box.querySelector('input').focus()}}else if(e.key==='Backspace'&&!inp.value&&list.length){list.pop();draw();onChange(list);box.querySelector('input').focus()}};
+    inp.onkeydown=e=>{if(e.key==='Enter'||e.key===','||e.key===' '){e.preventDefault();if(inp.value.trim()){add(inp.value);box.querySelector('input').focus()}}else if(e.key==='Backspace'&&!inp.value&&list.length){list.pop();draw();onChange(list);box.querySelector('input').focus()}};
+    // Phone keyboards don't always report the key pressed, so a space or comma that lands in the box splits it too.
+    inp.oninput=()=>{const v=inp.value;if(!/[\s,;]/.test(v))return;const parts=v.split(/[\s,;]+/),rest=parts.pop();inp.value='';if(parts.join('').trim()){add(parts.join(' '));const n=box.querySelector('.wadd input');n.value=rest;n.focus()}else inp.value=rest};
     inp.onpaste=e=>{const t=(e.clipboardData||window.clipboardData).getData('text');if(/[\n,;\t ]/.test(t.trim())){e.preventDefault();add(t);box.querySelector('input').focus()}};
     inp.onblur=()=>{if(inp.value.trim())add(inp.value)};
   };
