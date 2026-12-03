@@ -25,4 +25,4 @@ This first phase is for parents and children. Teacher mode, classes and class co
 
 - `index.html` is the whole app
 - `speech-worker.js` reads words aloud, so it works offline and sounds the same on every device
-- `share.jpg` is the preview image shown when a link to the site is shared (WhatsApp, Messages, etc.)
+- `share.png` is the preview image shown when a link to the site is shared (WhatsApp, Messages, etc.)
