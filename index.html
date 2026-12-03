@@ -668,6 +668,8 @@ button.score-chip{padding:4px 10px 4px 4px;gap:8px}
      screen closes it can keep that screen's colour. A strip in the page colour, only as tall as the empty
      space under the keys and buttons, gives it the right colour to pick up instead. */
   html:has(.wrap[data-view="game"]) #botband{display:block;position:fixed;left:0;right:0;bottom:0;height:calc(14px + env(safe-area-inset-bottom,0px));background:var(--bg);z-index:1;pointer-events:none}
+  /* While the start screen shrinks away, the strip sits above it so Safari switches colour at once */
+  html:has(.splash.closing) #botband{z-index:31}
 }
 #botband{display:none}
 .kpop{position:fixed;z-index:70;pointer-events:none;display:grid;place-items:center;border-radius:12px;background:var(--key);color:var(--key-ink);
