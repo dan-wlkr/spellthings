@@ -1211,6 +1211,12 @@ html.sheet-open,html.sheet-open body{overflow:hidden;overscroll-behavior:none}
 .sheet.setsheet{height:min(82vh,82dvh,760px,calc(var(--vvh,100dvh) - 24px))}
 .grab{width:40px;height:5px;margin:4px 0 6px;opacity:1;background:var(--line-2)}
 @media (min-width:900px){.sheet{bottom:0;max-height:none;border-radius:16px 0 0 16px;box-shadow:inset 1.5px 0 0 var(--ink)}.sheet.setsheet{height:auto}}
+.accform{display:grid;gap:20px}.accform .kidform{gap:16px}.accintro{margin:0;color:var(--muted);text-wrap:pretty}.accnote{margin:0;font-weight:700}
+.accbox{display:grid;gap:4px;padding:12px 14px;border-radius:16px;background:var(--surface);box-shadow:inset 0 0 0 1.5px var(--line)}.accbox b{overflow-wrap:anywhere}.accbox small{color:var(--muted)}
+.mlist{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:6px}.mlist li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 14px;border-radius:14px;background:var(--surface);box-shadow:inset 0 0 0 1.5px var(--line)}.mlist li span{overflow-wrap:anywhere;font-weight:700}.mlist em{font-style:normal;color:var(--muted);font-weight:600;margin-left:4px}.mlist .linkbtn.danger{margin:0}.mlist li.muted{color:var(--muted)}
+.invbox{display:grid;gap:12px}.invbox p{margin:0;text-wrap:pretty}.invcode{display:flex;align-items:center;gap:10px}.invcode .codechip{font-size:1.3rem;padding:6px 12px}.invcode small{color:var(--muted)}
+.joinrow{display:flex;gap:8px}.joinrow input{flex:1;min-width:0}.joinrow .pill{height:auto;padding:0 20px}
+.accform>.linkbtn.danger{justify-self:center;margin-top:0}
 </style>
 
 <div class="wrap" id="app"></div><div id="botband" aria-hidden="true"></div>
@@ -1220,7 +1226,9 @@ html.sheet-open,html.sheet-open body{overflow:hidden;overscroll-behavior:none}
 const KEY='spellingbook.v1';
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function load(){try{const v=localStorage.getItem(KEY);return v?JSON.parse(v):null}catch(e){return null}}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(R))}catch(e){}}
+function saveLocal(){try{localStorage.setItem(KEY,JSON.stringify(R))}catch(e){}}
+// Every save also nudges the family sync (once it has started) to send the change on.
+function save(){saveLocal();if(syncReady)queueSync()}
 /* ---------- word lists ---------- */
 const LIB=[
   {id:'y12',builtin:true,name:'Year 1 & 2 words',words:'the do to today of said says are were was is his has you your they be he me she we no go so by my here there where love come some one once ask friend school put push pull full house our door floor poor because find kind mind behind child children wild climb most only both old cold gold hold told every everybody even great break steak pretty beautiful after fast last past father class grass pass plant path bath hour move prove improve sure sugar eye could should would who whole any many clothes busy people water again half money parents Christmas'.split(' ')},
@@ -1775,7 +1783,7 @@ function openKids(view,editId){
     const del=el.querySelector('#kdel');
     if(del)del.onclick=async()=>{
       const only=R.kids.length===1;
-      if(!await ask({title:`Delete ${k.name}’s account?`,body:`Their lists, progress, stars and streaks on this device will be deleted${k.cls&&k.cls.share?', and their practice will no longer be shared with the class':''}. This can’t be undone.${only?' You’ll go back to the start to set up a new player.':''}`,ok:'Delete account',cancel:'Keep',glyph:k.name.charAt(0).toUpperCase()}))return;
+      if(!await ask({title:`Delete ${k.name}’s account?`,body:`Their lists, progress, stars and streaks ${sbUser?'will be deleted for everyone in the family':'on this device will be deleted'}${k.cls&&k.cls.share?', and their practice will no longer be shared with the class':''}. This can’t be undone.${only?' You’ll go back to the start to set up a new player.':''}`,ok:'Delete account',cancel:'Keep',glyph:k.name.charAt(0).toUpperCase()}))return;
       R.kids=R.kids.filter(x=>x.id!==k.id);
       if(only){const nk=prepKid({id:'k'+Date.now(),name:'Player 1',colour:0});R.kids=[nk];R.setup=true;switchKid(nk.id);save();shareProgress();closeSheet(true);welcome();toast(`${k.name}’s account deleted`,1600,'var(--tricky)');return}
       if(S.id===k.id)switchKid(R.kids[0].id);save();shareProgress();closeSheet(true);home();toast(`${k.name}’s account deleted`,1600,'var(--tricky)');
@@ -1857,6 +1865,7 @@ function openSettings(){
       <div class="field"><label>Appearance</label><div id="sTheme">${seg('Appearance',[['light','Light',sunI],['dark','Dark',moonI],['auto','Auto']],thm)}</div></div>
       ${SCHOOLS&&R.mode==='teacher'?`<div class="field"><label>Student mode</label><button class="setrow" id="sFam"><span><b>Switch to student mode</b><small>Games, stars and lists</small></span>${chevI}</button></div>`:`<div class="field"><label>Player</label>
         <button class="setrow" id="sKid">${avatar(S)}<span><b>${esc(S.name)}</b><small>${S.year?`Year ${S.year}`:'<span class="needyr">Add school year</span>'}</small></span>${chevI}</button></div>
+      ${SB_KEY?`<div class="field"><label>Family</label><button class="setrow" id="sAcc"><span><b>${sbUser?esc(sbUser.email||'Signed in'):'Sign in to sync'}</b><small>${sbUser?'Synced with the family':'Keep progress safe and share it with other grown-ups'}</small></span>${chevI}</button></div>`:''}
       ${SCHOOLS?`<div class="field"><label>Teachers</label><button class="setrow" id="sTeach"><span><b>Switch to teacher mode</b><small>Set weekly spellings for a class</small></span>${chevI}</button></div>`:''}`}
     </div>`;
   mountSheet(el);
@@ -1868,6 +1877,7 @@ function openSettings(){
     if(v==='auto'){delete root.dataset.theme;delete R.theme}else{root.dataset.theme=v;R.theme=v}
     save();pick(el.querySelector('#sTheme'),v);sfx.soft();
   });
+  const sa=el.querySelector('#sAcc');if(sa)sa.onclick=()=>{sfx.soft();openAccount(true)};
   const sk=el.querySelector('#sKid');if(sk)sk.onclick=()=>stepTo(()=>openKids('form',S.id),openSettings);
   const sf=el.querySelector('#sFam');if(sf)sf.onclick=toFamily;
   const st=el.querySelector('#sTeach');if(st)st.onclick=async()=>{
@@ -3028,7 +3038,8 @@ function welcomeKid(){
         <div class="wk-chips" id="wlist"></div>
         <small>Got a list from school? Type each word and press return, and it’ll be ready to play. No list? We’ll start with words for their year.</small></div>`}
       <button class="pill" type="submit" id="wgo">Let’s go</button>
-    </form></div></section>`;
+    </form>${SB_KEY?'<button class="linkbtn tourlink fade" type="button" id="wsign">Already using spellthings? Sign in</button>':''}</div></section>`;
+  const wsg=app.querySelector('#wsign');if(wsg)wsg.onclick=()=>{sfx.soft();openAccount()};
   let share=false;
   const wlb=app.querySelector('#wlist'),wce=wlb?chipEditor(wlb,[],()=>{}):null;
   const wc=app.querySelector('#wcode'),wm=app.querySelector('#wmsg'),ws=app.querySelector('#wshare'),sw=app.querySelector('#wsw');
@@ -3058,6 +3069,295 @@ function welcomeKid(){
     fromWelcome(home);sfx.win();
   };
 }
+
+/* ---------- Family account and sync ---------- */
+// A grown-up signs in with their email (a code is emailed, no passwords) and the children, their
+// lists and their progress are kept safe online and shared with every grown-up in the family.
+// The copy on the device is still the one the app plays from, so everything works offline:
+// changes go up in the background and changes from other devices are merged in.
+// Children never sign in. Sound and the Daily Mix stay per device.
+var SB_URL='https://yszpdtpertncflclifzn.supabase.co',SB_KEY='sb_publishable_IAgzBXpm0f7egcwnAhFNRA_a7jLjAcp';
+var sb=null,sbUser=null,syncReady=false,syncT=null,syncing=false,syncAgain=false,syncChan=null,syncErr='',syncAt=0;
+const SYNC_KEY='spellthings.sync',SB_TOKEN='sb-yszpdtpertncflclifzn-auth-token';
+const LOCAL_ONLY=['dailyPick','muted','cls'];
+// SY remembers which family this device syncs with, and the last version of each child it agreed
+// on with the server (the base for merging edits made on two devices at once).
+let SY=(()=>{try{return JSON.parse(localStorage.getItem(SYNC_KEY))||{}}catch(e){return {}}})();
+function saveSY(){try{localStorage.setItem(SYNC_KEY,JSON.stringify(SY))}catch(e){}}
+const isObj=x=>!!x&&typeof x==='object'&&!Array.isArray(x);
+const canon=v=>JSON.stringify(v,(k,x)=>isObj(x)?Object.keys(x).sort().reduce((o,y)=>(o[y]=x[y],o),{}):x);
+const same=(a,b)=>canon(a)===canon(b);
+const clone=v=>v===undefined?v:JSON.parse(JSON.stringify(v));
+function packKid(k){const o={};Object.keys(k).forEach(x=>{if(!LOCAL_ONLY.includes(x))o[x]=k[x]});return clone(o)}
+function applyKid(k,d){Object.keys(k).forEach(x=>{if(!LOCAL_ONLY.includes(x))delete k[x]});Object.assign(k,clone(d));prepKid(k)}
+// Three-way merge: whatever changed on only one side wins. When both sides changed the same thing,
+// objects merge key by key, lists merge item by item (by id, or by value for words), stars add up
+// what each side earned, other numbers take the higher one, and anything else keeps this device's.
+function merge3(b,l,r,key){
+  if(same(l,r))return l;
+  if(same(l,b))return r;
+  if(same(r,b))return l;
+  if(l===undefined)return r;
+  if(r===undefined)return l;
+  if(isObj(l)&&isObj(r)){
+    const bb=isObj(b)?b:{},o={};
+    new Set([...Object.keys(l),...Object.keys(r)]).forEach(k=>{const v=merge3(bb[k],l[k],r[k],k);if(v!==undefined)o[k]=v});
+    return o;
+  }
+  if(Array.isArray(l)&&Array.isArray(r)){
+    const idOf=x=>isObj(x)&&x.id!=null?'#'+x.id:typeof x==='string'||typeof x==='number'?'='+x:null;
+    if(![...l,...r].every(x=>idOf(x)!==null))return l;
+    const bm=new Map((Array.isArray(b)?b:[]).map(x=>[idOf(x),x])),lm=new Map(l.map(x=>[idOf(x),x])),rm=new Map(r.map(x=>[idOf(x),x]));
+    const out=[];
+    // An item stays unless the other side removed it and this side left it alone.
+    l.forEach(x=>{const i=idOf(x);if(rm.has(i))out.push(merge3(bm.get(i),x,rm.get(i)));else if(!bm.has(i)||!same(bm.get(i),x))out.push(x)});
+    r.forEach(x=>{const i=idOf(x);if(!lm.has(i)&&(!bm.has(i)||!same(bm.get(i),x)))out.push(x)});
+    return out;
+  }
+  if(typeof l==='number'&&typeof r==='number'){
+    if(key==='stars'&&typeof b==='number')return Math.max(0,l+r-b);
+    return Math.max(l,r);
+  }
+  return l;
+}
+function queueSync(ms=1500){if(!syncReady||!sbUser||!SY.fam)return;clearTimeout(syncT);syncT=setTimeout(syncNow,ms)}
+async function syncNow(){
+  if(!sb||!sbUser||!SY.fam)return;
+  if(syncing){syncAgain=true;return}
+  syncing=true;clearTimeout(syncT);
+  try{
+    // A clash (someone else saved first) means fetch again and merge again.
+    for(let i=0;i<4&&await syncRound();i++);
+    syncErr='';syncAt=Date.now();
+  }catch(e){syncErr=navigator.onLine===false?'offline':'error'}
+  finally{syncing=false;paintSync();if(syncAgain){syncAgain=false;queueSync(300)}}
+}
+async function syncRound(){
+  const fam=SY.fam;
+  const {data:rows,error}=await sb.from('kids').select('id,data,version,deleted').eq('family_id',fam);
+  if(error)throw error;
+  if(fam!==SY.fam)return false;
+  const base=SY.base||(SY.base={});
+  let changed=false,clash=false;const seen=new Set(),writes=[];
+  // A new device (still on its blank first player) takes the family's children instead.
+  if(R.setup&&rows.some(r=>!r.deleted&&!base[r.id])){R.kids=[];delete R.setup;R.toured=true;changed=true}
+  const put=async(id,d,v,del)=>{
+    let res;
+    if(v===0)res=await sb.from('kids').insert({family_id:fam,id,data:d}).select('version');
+    else res=await sb.from('kids').update(del?{deleted:true,version:v+1}:{data:d,version:v+1}).eq('family_id',fam).eq('id',id).eq('version',v).select('version');
+    if(res.error){if(res.error.code==='23505'){clash=true;return}throw res.error}
+    if(!res.data||!res.data.length){clash=true;return}
+    base[id]={v:res.data[0].version,d:del?null:d,del:!!del};
+  };
+  for(const row of rows){
+    seen.add(row.id);
+    const k=R.kids.find(x=>x.id===row.id),b=base[row.id];
+    if(row.deleted){if(k){dropKid(k);changed=true}base[row.id]={v:row.version,d:null,del:true};continue}
+    if(!k){
+      if(b&&!b.del)writes.push(put(row.id,null,row.version,true)); // deleted on this device
+      else{R.kids.push(prepKid(Object.assign(clone(row.data),{id:row.id})));base[row.id]={v:row.version,d:row.data};changed=true}
+      continue;
+    }
+    const mine=packKid(k);
+    if(b&&b.v===row.version){if(!same(mine,b.d))writes.push(put(row.id,mine,row.version));continue}
+    const merged=merge3(b&&b.d,mine,row.data);
+    if(!same(merged,mine)){applyKid(k,merged);changed=true}
+    if(same(merged,row.data))base[row.id]={v:row.version,d:row.data};
+    else writes.push(put(row.id,merged,row.version));
+  }
+  if(!R.setup)R.kids.forEach(k=>{if(!seen.has(k.id))writes.push(put(k.id,packKid(k),0))});
+  await Promise.all(writes);
+  if(fam!==SY.fam)return false;
+  if(changed){
+    if(!R.kids.length){const nk=prepKid({id:'k'+Date.now(),name:'Player 1',colour:0});R.kids=[nk];R.setup=true}
+    S=R.kids.find(k=>k.id===R.current)||R.kids[0];R.current=S.id;
+  }
+  saveLocal();saveSY();
+  if(changed)refreshAfterSync();
+  return clash;
+}
+function dropKid(k){R.kids=R.kids.filter(x=>x!==k)}
+// Show what arrived, unless a game or a panel is open; it'll be there when they come back.
+function refreshAfterSync(){
+  const v=app.dataset.view;
+  if(R.setup){if(v==='welcome'||calmView())welcome();return}
+  if(v==='welcome'||calmView())home();
+}
+function paintSync(){const el=document.getElementById('async');if(el)el.textContent=syncLine()}
+function syncLine(){
+  if(syncErr==='offline')return 'Offline. Changes will sync when you’re back online.';
+  if(syncErr)return 'Couldn’t sync just now. It’ll try again shortly.';
+  if(syncing||!syncAt)return 'Syncing…';
+  return 'Synced. Changes on any device show up everywhere.';
+}
+
+/* sign in */
+async function loadSB(){
+  if(sb)return sb;
+  const {createClient}=await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm');
+  if(sb)return sb;
+  sb=createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:'implicit'}});
+  // Supabase asks for nothing else to be awaited inside this callback, so the work runs just after.
+  sb.auth.onAuthStateChange((ev,session)=>setTimeout(()=>onAuth(session),0));
+  return sb;
+}
+let authBusy=null;
+async function onAuth(session){
+  const u=session&&session.user;
+  if(!u){if(sbUser){sbUser=null;syncReady=false;stopLive();paintAccount()}return}
+  if(sbUser&&sbUser.id===u.id)return;
+  sbUser=u;
+  if(SY.uid!==u.id){SY={uid:u.id,base:{},join:SY.join};saveSY()}
+  authBusy=startFamily();await authBusy;authBusy=null;
+}
+async function startFamily(){
+  try{
+    const {data:fam,error}=await sb.rpc('ensure_family');if(error)throw error;
+    if(SY.fam!==fam){SY.fam=fam;SY.base={};saveSY()}
+    syncReady=true;startLive();await syncNow();
+  }catch(e){syncErr='error'}
+  paintAccount();
+  if(SY.join)offerJoin();
+}
+function startLive(){
+  stopLive();if(!sb||!SY.fam)return;
+  syncChan=sb.channel('kids-'+SY.fam).on('postgres_changes',{event:'*',schema:'public',table:'kids',filter:'family_id=eq.'+SY.fam},()=>queueSync(400)).subscribe();
+}
+function stopLive(){if(syncChan&&sb){sb.removeChannel(syncChan)}syncChan=null}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)queueSync(200)});
+addEventListener('online',()=>queueSync(200));
+async function joinFamily(code){
+  const {data:fam,error}=await sb.rpc('join_family',{invite:code});
+  if(error)return /INVITE_NOT_FOUND/.test(error.message)?'That invite code didn’t work. It may have expired: ask for a new one.':'Couldn’t join just now. Try again in a moment.';
+  delete SY.join;
+  // The children on this device come along into the new family.
+  SY.fam=fam;SY.base={};saveSY();startLive();await syncNow();return '';
+}
+async function offerJoin(){
+  const code=SY.join;if(!code||!sbUser)return;
+  if(!await ask({title:'Join this family?',body:`You’ve been invited to share a family’s children on spellthings. Any children on this device will be added to it, and everyone in the family will see their lists and progress.`,ok:'Join family',cancel:'Not now',tone:'brand',glyph:'+'})){delete SY.join;saveSY();return}
+  const err=await joinFamily(code);
+  if(err){toast(err,2600,'var(--tricky)');delete SY.join;saveSY();return}
+  toast('Joined the family',1600,'var(--good)');paintAccount();
+}
+
+/* the account panel */
+const syncDone=()=>new Promise(r=>{const t=setInterval(()=>{if(!authBusy&&!syncing){clearInterval(t);r()}},120)});
+function paintAccount(){const el=document.getElementById('sheet');if(el&&el.dataset.acc){const back=el.querySelector('.sback');openAccount(!!back);const n=document.getElementById('sheet');if(n)n.classList.add('instant')}}
+function openAccount(fromSettings){
+  if(fromSettings){stepTo(()=>openAccount(),openSettings);return}
+  closeSheet(true);
+  const el=document.createElement('div');el.className='sheet-wrap';el.id='sheet';el.dataset.acc='1';
+  const head=`<div class="grab" aria-hidden="true"></div><div class="sheet-head"><h2 id="sh-t">Family account</h2><button class="icon-btn" data-close aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>`;
+  let body;
+  if(!sbUser){
+    body=`<div class="accform">
+      <p class="accintro">Sign in to keep your children’s lists and progress safe, and share them with other grown-ups and devices.</p>
+      ${SY.join?`<p class="accnote">Sign in to join the family that invited you.</p>`:''}
+      <form id="af1" class="kidform">
+        <div class="field"><label for="aemail">Your email</label><input id="aemail" type="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" maxlength="200"><small>We’ll email you a code. No passwords.</small></div>
+        <div class="formacts"><button class="pill" type="submit" id="ago">Email me a code</button></div>
+      </form>
+      <form id="af2" class="kidform" hidden>
+        <div class="field"><label for="acode">Code from the email</label><input id="acode" class="codein" inputmode="numeric" autocomplete="one-time-code" maxlength="10"><small id="asent"></small></div>
+        <div class="formacts"><button class="pill" type="submit" id="ain">Sign in</button></div>
+        <button class="linkbtn" type="button" id="aredo">Use a different email</button>
+      </form>
+      <p class="jmsg" id="amsg" role="status"></p></div>`;
+  }else{
+    body=`<div class="accform">
+      <div class="field"><label>Signed in</label><div class="accbox"><b>${esc(sbUser.email||'')}</b><small id="async">${syncLine()}</small></div></div>
+      <div class="field"><label>Grown-ups in this family</label><ul class="mlist" id="amem"><li class="muted">Loading…</li></ul>
+        <button class="pill outline" type="button" id="ainv">Invite a grown-up</button>
+        <div class="invbox" id="ainvbox" hidden></div></div>
+      <form class="field" id="ajf"><label for="ajoin">Join another family <span class="opt">optional</span></label>
+        <div class="joinrow"><input id="ajoin" class="codein" maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false"><button class="pill outline" type="submit">Join</button></div>
+        <small>Got an invite code from another grown-up? The children on this device come with you.</small>
+        <p class="jmsg" id="ajmsg" role="status"></p></form>
+      <button class="linkbtn danger" type="button" id="aout">Sign out</button></div>`;
+  }
+  el.innerHTML=`<div class="scrim" data-close></div><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sh-t">${head}${body}</div>`;
+  mountSheet(el);
+  el.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>closeSheet());
+  const msg=t=>{const m=el.querySelector('#amsg')||el.querySelector('#ajmsg');if(m)m.textContent=t};
+  if(!sbUser){
+    const f1=el.querySelector('#af1'),f2=el.querySelector('#af2'),em=el.querySelector('#aemail'),cd=el.querySelector('#acode');
+    let email='';
+    f1.onsubmit=async e=>{
+      e.preventDefault();email=em.value.trim();
+      if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){msg('Type your email address.');shake(em);return}
+      const go=el.querySelector('#ago');go.disabled=true;go.textContent='Sending…';msg('');
+      try{await loadSB();const {error}=await sb.auth.signInWithOtp({email,options:{shouldCreateUser:true,emailRedirectTo:location.origin+location.pathname}});
+        if(error)throw error;
+        f1.hidden=true;f2.hidden=false;el.querySelector('#asent').textContent=`Sent to ${email}. It can take a minute: check spam too.`;setTimeout(()=>cd.focus(),50);
+      }catch(err){msg(/rate|seconds/i.test(err&&err.message||'')?'Too many emails just now. Wait a minute, then try again.':'Couldn’t send the email. Check the address and your connection, then try again.')}
+      go.disabled=false;go.textContent='Email me a code';
+    };
+    cd.oninput=()=>{const v=cd.value.replace(/\D/g,'');if(cd.value!==v)cd.value=v;msg('')};
+    el.querySelector('#aredo').onclick=()=>{f2.hidden=true;f1.hidden=false;cd.value='';msg('');em.focus()};
+    f2.onsubmit=async e=>{
+      e.preventDefault();const token=cd.value.trim();
+      if(token.length<6){msg('Type the code from the email.');shake(cd);return}
+      const go=el.querySelector('#ain');go.disabled=true;go.textContent='Signing in…';msg('');
+      const {error}=await sb.auth.verifyOtp({email,token,type:'email'});
+      if(error){go.disabled=false;go.textContent='Sign in';msg('That code didn’t work. Check it, or send a new one.');shake(cd);return}
+      go.textContent='Syncing…';
+      await new Promise(r=>setTimeout(r,50));await syncDone();
+      sfx.win();
+      if(!R.setup&&app.dataset.view==='welcome'){closeSheet(true);home()}
+      toast('Signed in',1400,'var(--good)');
+    };
+    setTimeout(()=>em.focus(),250);
+    return;
+  }
+  // Signed in: who's in the family, inviting, joining another family and signing out.
+  sb.from('family_members').select('user_id,email,joined_at').order('joined_at').then(({data})=>{
+    const ul=el.querySelector('#amem');if(!ul)return;
+    ul.innerHTML=(data||[]).map(m=>`<li><span>${esc(m.email||'A grown-up')}${m.user_id===sbUser.id?' <em>you</em>':''}</span>${m.user_id===sbUser.id?'':`<button class="linkbtn danger" type="button" data-rm="${esc(m.user_id)}">Remove</button>`}</li>`).join('')||'<li class="muted">Just you so far</li>';
+    ul.querySelectorAll('[data-rm]').forEach(b=>b.onclick=async()=>{
+      const who=b.previousElementSibling.textContent;
+      if(!await ask({title:`Remove ${who}?`,body:'They’ll stop seeing the children’s lists and progress. You can invite them again later.',ok:'Remove',cancel:'Keep'}))return;
+      const {error}=await sb.rpc('remove_member',{member:b.dataset.rm});
+      if(error){toast('Couldn’t remove them just now',1800,'var(--tricky)');return}
+      b.closest('li').remove();toast(`${who} removed`,1400,'var(--tricky)');
+    });
+  });
+  el.querySelector('#ainv').onclick=async()=>{
+    const box=el.querySelector('#ainvbox'),btn=el.querySelector('#ainv');btn.disabled=true;
+    const {data:code,error}=await sb.rpc('create_invite');btn.disabled=false;
+    if(error){toast('Couldn’t make an invite just now',1800,'var(--tricky)');return}
+    const link=`${location.origin}${location.pathname}#join=${code}`,nice=code.replace(/(.{4})(.{4})/,'$1 $2');
+    box.hidden=false;btn.hidden=true;
+    box.innerHTML=`<p>Send this to another grown-up. They sign in and see the same children, lists and progress.</p>
+      <div class="invcode"><span class="codechip">${esc(nice)}</span><small>Lasts a week</small></div>
+      <button class="pill" type="button" id="ashare">Share invite</button>`;
+    box.querySelector('#ashare').onclick=async()=>{
+      const text=`Join our family on spellthings to see the children’s spellings and progress. Invite code: ${nice}`;
+      if(navigator.share){try{await navigator.share({title:'Join our family on spellthings',text,url:link});return}catch(e){if(e&&e.name==='AbortError')return}}
+      try{await navigator.clipboard.writeText(`${text}\n${link}`);toast('Invite copied',1400,'var(--good)')}catch(e){toast('Code: '+nice,2600,'var(--brand)')}
+    };
+  };
+  const jin=el.querySelector('#ajoin');
+  jin.oninput=()=>{const v=cleanCode(jin.value);if(jin.value!==v)jin.value=v;msg('')};
+  el.querySelector('#ajf').onsubmit=async e=>{
+    e.preventDefault();const code=cleanCode(jin.value);
+    if(code.length<8){msg('Type the 8 letter invite code.');shake(jin);return}
+    if(!await ask({title:'Join this family?',body:'You’ll leave the family you’re in now. The children on this device come with you, and everyone in the new family will see their lists and progress.',ok:'Join family',cancel:'Stay',tone:'brand',glyph:'+'}))return;
+    const err=await joinFamily(code);
+    if(err){msg(err);shake(jin);return}
+    toast('Joined the family',1600,'var(--good)');paintAccount();
+  };
+  el.querySelector('#aout').onclick=async()=>{
+    if(!await ask({title:'Sign out?',body:'The children stay on this device, but changes here stop syncing with the rest of the family until you sign in again.',ok:'Sign out',cancel:'Stay signed in'}))return;
+    syncReady=false;stopLive();try{await sb.auth.signOut({scope:'local'})}catch(e){}
+    sbUser=null;SY={};saveSY();paintAccount();toast('Signed out',1300,'var(--tricky)');
+  };
+}
+// An invite link opens the app with #join=CODE: keep the code, sign in, then offer to join.
+(()=>{const m=location.hash.match(/join=([A-Za-z0-9]+)/);if(!m)return;SY.join=cleanCode(m[1]);saveSY();history.replaceState(null,'',location.pathname+location.search)})();
+// Start syncing straight away on devices that are signed in, or arriving from an emailed link.
+if(SB_KEY&&(localStorage.getItem(SB_TOKEN)||/access_token|error_description/.test(location.hash)))loadSB().catch(()=>{});
+else if(SB_KEY&&SY.join)setTimeout(()=>openAccount(),600);
 
 // iPhone Safari tints the status bar from theme-color, so it follows whatever sits at the top:
 // a game's start screen, a game's header bar, or the page itself.
