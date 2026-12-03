@@ -2,4 +2,4 @@
 
 The backend for family accounts runs on Supabase. Each file in `migrations` changes the database once, in order of its name.
 
-Migrations are applied by hand: paste a new file into Supabase's SQL Editor and run it, once. (The GitHub integration's "Deploy to production" never ran for this project, so it’s switched off.)
+Supabase applies new migrations to the live database when they are pushed to `main` (Project Settings → Integrations → GitHub → Deploy to production). Don't also run them by hand in the SQL Editor, or the deploy will try to make the same tables twice and fail.
