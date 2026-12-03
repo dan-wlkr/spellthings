@@ -2022,7 +2022,7 @@ function edit(id){
   <form class="edit fade" id="f">
     <p class="note" style="margin:0">${s?`Change the words in ${esc(S.name)}’s list. Progress on each word is kept.`:`Type or paste the spellings that came home from school. They turn into games straight away.`}</p>
     ${many?`<div class="field"><label>Who is it for?</label><div class="forkids" role="group" aria-label="Who is it for">${R.kids.map(k=>`<button type="button" class="chip ${k.id===S.id?'on':''}" data-kid="${k.id}" aria-pressed="${k.id===S.id}">${avatar(k)}${esc(k.name)}</button>`).join('')}</div></div>`:''}
-    <div class="field"><label>Words</label><div class="wk-chips" id="ws"></div><small>Type or paste in your words</small>${scanBtn('scan')}</div>
+    <div class="field"><label>Words</label><div class="wk-chips" id="ws"></div>${scanBtn('scan')}</div>
     <div class="field"><label for="nm">List name <span class="opt">optional</span></label><input id="nm" value="${esc(s?s.name:'')}" placeholder="${esc(weekName())}" autocomplete="off"></div>
     <div class="acts-row" style="justify-content:flex-start"><button class="pill" type="submit" id="fgo">${s?'Save list':'Make list'}</button><button class="pill outline" type="button" id="cancel">Cancel</button></div>
     ${s?`<button class="linkbtn danger" type="button" id="del">Delete this list</button>`:''}
