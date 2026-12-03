@@ -971,7 +971,6 @@ li.wk.xed{list-style:none;border-radius:0;box-shadow:none;padding:16px}
 .listnudge{margin:0 0 14px}
 .setsheet .newlist{margin-bottom:12px}
 .field textarea.wlist{min-height:120px}
-.wcount{font-weight:800;color:var(--brand)}
 .forkids{display:flex;gap:8px;flex-wrap:wrap}
 .forkids .chip{gap:8px;padding:7px 14px 7px 7px}
 .forkids .chip .av,.forkids .chip.on .av{width:26px;height:26px;font-size:.85rem;color:var(--avink,#fff);opacity:1}
@@ -2023,15 +2022,13 @@ function edit(id){
   <form class="edit fade" id="f">
     <p class="note" style="margin:0">${s?`Change the words in ${esc(S.name)}’s list. Progress on each word is kept.`:`Type or paste the spellings that came home from school. They turn into games straight away.`}</p>
     ${many?`<div class="field"><label>Who is it for?</label><div class="forkids" role="group" aria-label="Who is it for">${R.kids.map(k=>`<button type="button" class="chip ${k.id===S.id?'on':''}" data-kid="${k.id}" aria-pressed="${k.id===S.id}">${avatar(k)}${esc(k.name)}</button>`).join('')}</div></div>`:''}
-    <div class="field"><label>Words</label><div class="wk-chips" id="ws"></div><small>Press return after each word, or paste a whole list. <span class="wcount" id="wc" aria-live="polite"></span></small>${scanBtn('scan')}</div>
+    <div class="field"><label>Words</label><div class="wk-chips" id="ws"></div><small>Type or paste in your words</small>${scanBtn('scan')}</div>
     <div class="field"><label for="nm">List name <span class="opt">optional</span></label><input id="nm" value="${esc(s?s.name:'')}" placeholder="${esc(weekName())}" autocomplete="off"></div>
     <div class="acts-row" style="justify-content:flex-start"><button class="pill" type="submit" id="fgo">${s?'Save list':'Make list'}</button><button class="pill outline" type="button" id="cancel">Cancel</button></div>
     ${s?`<button class="linkbtn danger" type="button" id="del">Delete this list</button>`:''}
   </form>`;
   app.querySelector('#back').onclick=goBack;app.querySelector('#cancel').onclick=goBack;wireBar();
-  const wc=app.querySelector('#wc');
-  const count=l=>{const n=l.length;wc.textContent=n?`${n} word${n===1?'':'s'}`:''};
-  const ce=chipEditor(app.querySelector('#ws'),s?s.words:[],count);count(s?s.words:[]);
+  const ce=chipEditor(app.querySelector('#ws'),s?s.words:[],()=>{});
   const wsIn=()=>app.querySelector('#ws input');
   app.querySelectorAll('[data-kid]').forEach(b=>b.onclick=()=>{const k=b.dataset.kid;if(forIds.has(k)){if(forIds.size===1)return;forIds.delete(k)}else forIds.add(k);
     const on=forIds.has(k);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);sfx.soft()});
