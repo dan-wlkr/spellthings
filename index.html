@@ -2626,7 +2626,7 @@ function turn(){
 function introGame(){
   if(RM)return;const scr=app.querySelector('.gscreen');if(!scr)return;
   const parts=[...scr.querySelectorAll('.gbar>*'),scr.querySelector('#trk'),...scr.querySelectorAll('#board>*'),...scr.querySelectorAll('#dock>*'),scr.querySelector('#gside')].filter(Boolean);
-  parts.forEach((e,i)=>e.animate([{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:340,delay:40+i*55,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'}));
+  parts.forEach((e,i)=>e.animate([{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:520,delay:60+i*90,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'}));
 }
 // Desktop side panel: the round so far, live stats and how to play.
 function renderSide(){
