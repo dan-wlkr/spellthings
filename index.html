@@ -1217,6 +1217,20 @@ html.sheet-open,html.sheet-open body{overflow:hidden;overscroll-behavior:none}
 .invbox{display:grid;gap:12px}.invbox p{margin:0;text-wrap:pretty}.invcode{display:flex;align-items:center;gap:10px}.invcode .codechip{font-size:1.3rem;padding:6px 12px}.invcode small{color:var(--muted)}
 .joinrow{display:flex;gap:8px}.joinrow input{flex:1;min-width:0}.joinrow .pill{height:auto;padding:0 20px}
 .accform>.linkbtn.danger{justify-self:center;margin-top:0}
+.signin .sstep{display:grid;gap:22px}.signin .sstep h1{margin:0}.signin .sstep .prompt{margin-top:-8px}.signin .prompt b{color:var(--ink);overflow-wrap:anywhere}
+.signin .kidform{gap:18px}.signin .jmsg{text-align:center}
+.otp{position:relative;display:flex;justify-content:center;cursor:text}
+.otp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;caret-color:transparent;border:0;padding:0;z-index:1}
+.otp-tiles{display:flex;gap:clamp(6px,2vw,10px)}
+.otp .lc{width:clamp(42px,12vw,54px);height:clamp(52px,14vw,64px);font-size:clamp(1.5rem,6vw,1.9rem);padding-bottom:4px;transition:box-shadow .15s,background .2s,color .2s}
+.otp .lc.cur{box-shadow:inset 0 0 0 3px var(--brand)}
+.otp .lc.cur:empty::after{content:'';width:2px;height:42%;background:var(--brand);border-radius:2px;animation:otpBlink 1s steps(1) infinite}
+@keyframes otpBlink{50%{opacity:0}}
+.otp.bad .lc{box-shadow:inset 0 0 0 2px var(--tricky-text)}
+.otp.good .lc{background:var(--good);color:var(--good-ink);box-shadow:inset 0 0 0 1.5px var(--ink);animation:otpPop .45s var(--spring) both;animation-delay:calc(var(--i)*45ms)}
+@keyframes otpPop{40%{transform:translateY(-8px) rotate(-4deg)}}
+.signin .srow{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 22px}.signin .srow .linkbtn{margin:0;font-size:.95rem}.signin .srow .linkbtn:disabled{color:var(--muted);text-decoration:none}
+@media (prefers-reduced-motion:reduce){.otp.good .lc{animation:none}.otp .lc.cur:empty::after{animation:none}}
 </style>
 
 <div class="wrap" id="app"></div><div id="botband" aria-hidden="true"></div>
@@ -3039,7 +3053,7 @@ function welcomeKid(){
         <small>Got a list from school? Type each word and press return, and it’ll be ready to play. No list? We’ll start with words for their year.</small></div>`}
       <button class="pill" type="submit" id="wgo">Let’s go</button>
     </form>${SB_KEY?'<button class="linkbtn tourlink fade" type="button" id="wsign">Already using spellthings? Sign in</button>':''}</div></section>`;
-  const wsg=app.querySelector('#wsign');if(wsg)wsg.onclick=()=>{sfx.soft();openAccount()};
+  const wsg=app.querySelector('#wsign');if(wsg)wsg.onclick=()=>{sfx.soft();fromWelcome(()=>signin(welcomeKid))};
   let share=false;
   const wlb=app.querySelector('#wlist'),wce=wlb?chipEditor(wlb,[],()=>{}):null;
   const wc=app.querySelector('#wcode'),wm=app.querySelector('#wmsg'),ws=app.querySelector('#wshare'),sw=app.querySelector('#wsw');
@@ -3245,26 +3259,13 @@ async function offerJoin(){
 const syncDone=()=>new Promise(r=>{const t=setInterval(()=>{if(!authBusy&&!syncing){clearInterval(t);r()}},120)});
 function paintAccount(){const el=document.getElementById('sheet');if(el&&el.dataset.acc){const back=el.querySelector('.sback');openAccount(!!back);const n=document.getElementById('sheet');if(n)n.classList.add('instant')}}
 function openAccount(fromSettings){
+  if(!sbUser){closeSheet(true);signin();return}
   if(fromSettings){stepTo(()=>openAccount(),openSettings);return}
   closeSheet(true);
   const el=document.createElement('div');el.className='sheet-wrap';el.id='sheet';el.dataset.acc='1';
   const head=`<div class="grab" aria-hidden="true"></div><div class="sheet-head"><h2 id="sh-t">Family account</h2><button class="icon-btn" data-close aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>`;
   let body;
-  if(!sbUser){
-    body=`<div class="accform">
-      <p class="accintro">Sign in to keep your children’s lists and progress safe, and share them with other grown-ups and devices.</p>
-      ${SY.join?`<p class="accnote">Sign in to join the family that invited you.</p>`:''}
-      <form id="af1" class="kidform">
-        <div class="field"><label for="aemail">Your email</label><input id="aemail" type="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" maxlength="200"><small>We’ll email you a code. No passwords.</small></div>
-        <div class="formacts"><button class="pill" type="submit" id="ago">Email me a code</button></div>
-      </form>
-      <form id="af2" class="kidform" hidden>
-        <div class="field"><label for="acode">Code from the email</label><input id="acode" class="codein" inputmode="numeric" autocomplete="one-time-code" maxlength="10"><small id="asent"></small></div>
-        <div class="formacts"><button class="pill" type="submit" id="ain">Sign in</button></div>
-        <button class="linkbtn" type="button" id="aredo">Use a different email</button>
-      </form>
-      <p class="jmsg" id="amsg" role="status"></p></div>`;
-  }else{
+  {
     body=`<div class="accform">
       <div class="field"><label>Signed in</label><div class="accbox"><b>${esc(sbUser.email||'')}</b><small id="async">${syncLine()}</small></div></div>
       <div class="field"><label>Grown-ups in this family</label><ul class="mlist" id="amem"><li class="muted">Loading…</li></ul>
@@ -3280,36 +3281,6 @@ function openAccount(fromSettings){
   mountSheet(el);
   el.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>closeSheet());
   const msg=t=>{const m=el.querySelector('#amsg')||el.querySelector('#ajmsg');if(m)m.textContent=t};
-  if(!sbUser){
-    const f1=el.querySelector('#af1'),f2=el.querySelector('#af2'),em=el.querySelector('#aemail'),cd=el.querySelector('#acode');
-    let email='';
-    f1.onsubmit=async e=>{
-      e.preventDefault();email=em.value.trim();
-      if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){msg('Type your email address.');shake(em);return}
-      const go=el.querySelector('#ago');go.disabled=true;go.textContent='Sending…';msg('');
-      try{await loadSB();const {error}=await sb.auth.signInWithOtp({email,options:{shouldCreateUser:true,emailRedirectTo:location.origin+location.pathname}});
-        if(error)throw error;
-        f1.hidden=true;f2.hidden=false;el.querySelector('#asent').textContent=`Sent to ${email}. It can take a minute: check spam too.`;setTimeout(()=>cd.focus(),50);
-      }catch(err){msg(/rate|seconds/i.test(err&&err.message||'')?'Too many emails just now. Wait a minute, then try again.':'Couldn’t send the email. Check the address and your connection, then try again.')}
-      go.disabled=false;go.textContent='Email me a code';
-    };
-    cd.oninput=()=>{const v=cd.value.replace(/\D/g,'');if(cd.value!==v)cd.value=v;msg('')};
-    el.querySelector('#aredo').onclick=()=>{f2.hidden=true;f1.hidden=false;cd.value='';msg('');em.focus()};
-    f2.onsubmit=async e=>{
-      e.preventDefault();const token=cd.value.trim();
-      if(token.length<6){msg('Type the code from the email.');shake(cd);return}
-      const go=el.querySelector('#ain');go.disabled=true;go.textContent='Signing in…';msg('');
-      const {error}=await sb.auth.verifyOtp({email,token,type:'email'});
-      if(error){go.disabled=false;go.textContent='Sign in';msg('That code didn’t work. Check it, or send a new one.');shake(cd);return}
-      go.textContent='Syncing…';
-      await new Promise(r=>setTimeout(r,50));await syncDone();
-      sfx.win();
-      if(!R.setup&&app.dataset.view==='welcome'){closeSheet(true);home()}
-      toast('Signed in',1400,'var(--good)');
-    };
-    setTimeout(()=>em.focus(),250);
-    return;
-  }
   // Signed in: who's in the family, inviting, joining another family and signing out.
   sb.from('family_members').select('user_id,email,joined_at').order('joined_at').then(({data})=>{
     const ul=el.querySelector('#amem');if(!ul)return;
@@ -3350,14 +3321,96 @@ function openAccount(fromSettings){
   el.querySelector('#aout').onclick=async()=>{
     if(!await ask({title:'Sign out?',body:'The children stay on this device, but changes here stop syncing with the rest of the family until you sign in again.',ok:'Sign out',cancel:'Stay signed in'}))return;
     syncReady=false;stopLive();try{await sb.auth.signOut({scope:'local'})}catch(e){}
-    sbUser=null;SY={};saveSY();paintAccount();toast('Signed out',1300,'var(--tricky)');
+    sbUser=null;SY={};saveSY();closeSheet();toast('Signed out',1300,'var(--tricky)');
   };
+}
+/* the sign-in page */
+// A page of its own in the welcome screens' style: an email, then the emailed code typed into
+// letter tiles like the games'. Opened from Settings, the first-run screen or an invite link.
+const OTP_LEN=6;
+function signin(back){
+  back=back||(R.setup?welcome:home);
+  onKey=null;app.dataset.view='signin';scrollTo(0,0);
+  const inv=!!SY.join;
+  let email='',wait=0,waitT=null;
+  app.innerHTML=`<section class="welcome signin"><div class="wcard">
+    <div class="wordmark fade"><span class="wm" aria-label="spellthings"><span class="lt lt-s" aria-hidden="true">s</span><span aria-hidden="true">pell</span><span class="lt lt-t" aria-hidden="true">t</span><b aria-hidden="true">hings</b></span></div>
+    <div class="sstep" id="sstep"></div>
+    <button class="linkbtn tourlink fade" type="button" id="sback">Not now</button></div></section>`;
+  const box=app.querySelector('#sstep');
+  app.querySelector('#sback').onclick=()=>{clearInterval(waitT);sfx.soft();fromWelcome(back)};
+  const swap=html=>{box.innerHTML=html;box.querySelectorAll('.fade').forEach((x,i)=>x.style.setProperty('--i',i))};
+  function stepEmail(){
+    clearInterval(waitT);
+    swap(`<h1 class="fade">${inv?'You’re invited':'Sign in'}</h1>
+      <p class="prompt fade">${inv?'Sign in to join the family and see the children’s spellings and progress.':'Keep your children’s lists and progress safe, and share them with other grown-ups and devices.'}</p>
+      <form class="kidform fade" id="sf1" novalidate>
+        <div class="field"><label for="semail">Your email</label><input id="semail" type="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" maxlength="200" value="${esc(email)}"><small>No passwords. We’ll email you a code.</small></div>
+        <p class="jmsg" id="smsg" role="status"></p>
+        <button class="pill" type="submit" id="sgo">Email me a code</button>
+      </form>`);
+    const em=box.querySelector('#semail'),msg=box.querySelector('#smsg');
+    em.oninput=()=>{msg.textContent=''};
+    box.querySelector('#sf1').onsubmit=async e=>{
+      e.preventDefault();const v=em.value.trim();
+      if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){msg.textContent='Type your email address.';shake(em);em.focus();return}
+      email=v;const go=box.querySelector('#sgo');go.disabled=true;go.textContent='Sending…';msg.textContent='';
+      const err=await sendCode();
+      if(err){go.disabled=false;go.textContent='Email me a code';msg.textContent=err;return}
+      sfx.soft();stepCode();
+    };
+    setTimeout(()=>em.focus({preventScroll:true}),300);
+  }
+  async function sendCode(){
+    try{await loadSB();const {error}=await sb.auth.signInWithOtp({email,options:{shouldCreateUser:true,emailRedirectTo:location.origin+location.pathname}});
+      if(error)throw error;wait=30;return ''}
+    catch(err){return /rate|seconds|security purposes/i.test(err&&err.message||'')?'Too many emails just now. Wait a minute, then try again.':'Couldn’t send the email. Check the address and your connection, then try again.'}
+  }
+  function stepCode(){
+    swap(`<h1 class="fade">Check your email</h1>
+      <p class="prompt fade">We sent a ${OTP_LEN} digit code to <b>${esc(email)}</b>. It can take a minute, so check spam too.</p>
+      <form class="kidform fade" id="sf2">
+        <label class="otp" for="scode"><input id="scode" inputmode="numeric" autocomplete="one-time-code" maxlength="${OTP_LEN}" aria-label="${OTP_LEN} digit code from the email">
+          <span class="otp-tiles" aria-hidden="true">${Array.from({length:OTP_LEN},(_,i)=>`<span class="lc" style="--i:${i}"></span>`).join('')}</span></label>
+        <p class="jmsg" id="smsg" role="status"></p>
+        <button class="pill" type="submit" id="sin">Sign in</button>
+      </form>
+      <div class="srow fade"><button class="linkbtn" type="button" id="sresend"></button><button class="linkbtn" type="button" id="sredo">Use a different email</button></div>`);
+    const cd=box.querySelector('#scode'),tiles=[...box.querySelectorAll('.otp .lc')],msg=box.querySelector('#smsg'),otp=box.querySelector('.otp'),rs=box.querySelector('#sresend');
+    let busy=false;
+    const paint=()=>{const v=cd.value,focus=document.activeElement===cd;tiles.forEach((t,i)=>{t.textContent=v[i]||'';t.classList.toggle('full',!!v[i]);t.classList.toggle('cur',focus&&i===Math.min(v.length,OTP_LEN-1)&&!busy)})};
+    cd.oninput=()=>{const v=cd.value.replace(/\D/g,'').slice(0,OTP_LEN);if(cd.value!==v)cd.value=v;otp.classList.remove('bad');msg.textContent='';
+      const last=tiles[v.length-1];if(last&&!RM)last.animate([{transform:'scale(1.12)'},{transform:'none'}],{duration:160,easing:'ease-out'});
+      paint();if(v.length===OTP_LEN)submit()};
+    cd.onfocus=cd.onblur=paint;
+    const tick=()=>{if(wait>0){rs.disabled=true;rs.textContent=`Send a new code in ${wait}s`;wait--}else{rs.disabled=false;rs.textContent='Send a new code';clearInterval(waitT)}};
+    clearInterval(waitT);tick();waitT=setInterval(tick,1000);
+    rs.onclick=async()=>{rs.disabled=true;rs.textContent='Sending…';const err=await sendCode();
+      if(err){msg.textContent=err;rs.disabled=false;rs.textContent='Send a new code';return}
+      cd.value='';paint();toast('New code sent',1400,'var(--good)');clearInterval(waitT);tick();waitT=setInterval(tick,1000);cd.focus()};
+    box.querySelector('#sredo').onclick=()=>{sfx.soft();stepEmail()};
+    async function submit(){
+      const token=cd.value;if(busy)return;
+      if(token.length<OTP_LEN){msg.textContent='Type the code from the email.';shake(otp);cd.focus();return}
+      busy=true;paint();cd.blur();const go=box.querySelector('#sin');go.disabled=true;go.textContent='Signing in…';
+      const {error}=await sb.auth.verifyOtp({email,token,type:'email'});
+      if(error){busy=false;go.disabled=false;go.textContent='Sign in';otp.classList.add('bad');shake(otp);sfx.soft();
+        msg.textContent=/expired/i.test(error.message||'')?'That code has expired. Send a new one.':'That code didn’t work. Check it, or send a new one.';
+        cd.value='';paint();cd.focus();return}
+      clearInterval(waitT);otp.classList.add('good');go.textContent='Getting your children…';sfx.win();
+      await new Promise(r=>setTimeout(r,60));await syncDone();await new Promise(r=>setTimeout(r,RM?0:500));
+      fromWelcome(R.setup?welcome:home);toast(SY.join?'Signed in':`Signed in as ${email}`,1800,'var(--good)');
+    }
+    box.querySelector('#sf2').onsubmit=e=>{e.preventDefault();submit()};
+    paint();setTimeout(()=>cd.focus({preventScroll:true}),300);
+  }
+  stepEmail();
 }
 // An invite link opens the app with #join=CODE: keep the code, sign in, then offer to join.
 (()=>{const m=location.hash.match(/join=([A-Za-z0-9]+)/);if(!m)return;SY.join=cleanCode(m[1]);saveSY();history.replaceState(null,'',location.pathname+location.search)})();
 // Start syncing straight away on devices that are signed in, or arriving from an emailed link.
 if(SB_KEY&&(localStorage.getItem(SB_TOKEN)||/access_token|error_description/.test(location.hash)))loadSB().catch(()=>{});
-else if(SB_KEY&&SY.join)setTimeout(()=>openAccount(),600);
+else if(SB_KEY&&SY.join)setTimeout(()=>{if(!sbUser)signin()},600);
 
 // iPhone Safari tints the status bar from theme-color, so it follows whatever sits at the top:
 // a game's start screen, a game's header bar, or the page itself.
