@@ -2622,29 +2622,12 @@ function turn(){
   renderSide();
   ({look,jumble,gaps,hear})[mode](w,app.querySelector('#board'),app.querySelector('#dock'));
 }
-// The first screen of a round arrives piece by piece, with some bounce: the header drops in, the progress
-// bar fills along, the word's tiles pop up one at a time with a little wobble, the keys ripple in
-// row by row (or the letter cards tumble up), and the buttons spring in last.
-// End keyframes are left implicit so pieces that sit at a tilt (letter cards) settle back to it.
+// At the start of a round the word's letter slots load in one at a time; everything else is there at once.
+// The end keyframe is left implicit so each tile settles back to its own style.
 function introGame(){
-  if(RM)return;const scr=app.querySelector('.gscreen');if(!scr)return;
-  const q=sel=>[...scr.querySelectorAll(sel)],ease='cubic-bezier(.2,.8,.2,1)';
-  const go=(e,frames,delay,duration=560)=>e.animate(frames,{duration,delay,easing:ease,fill:'backwards'});
-  const bounce=(from,over)=>[{opacity:0,transform:from},{opacity:1,transform:over,offset:.6},{opacity:1}];
-  let t=80;
-  q('.gbar>*').forEach((e,i)=>go(e,bounce('translateY(-18px)','translateY(3px)'),t+i*70));t+=220;
-  q('#trk>i').forEach((e,i)=>go(e,[{opacity:0,transform:'scaleX(0)'},{opacity:1}],t+i*30,380));t+=150;
-  q('#board .speaker').forEach(e=>go(e,bounce('scale(.2) rotate(-25deg)','scale(1.15) rotate(6deg)'),t,700));
-  q('#board .prompt,#board .soundclue').forEach((e,i)=>go(e,bounce('translateY(14px)','translateY(-2px)'),t+100+i*80));t+=220;
-  const tiles=q('#board .rows .t');
-  tiles.forEach((e,i)=>go(e,bounce(`translateY(28px) scale(.3) rotate(${i%2?14:-14}deg)`,'translateY(-6px) scale(1.12) rotate(0deg)'),t+i*60,600));
-  t+=Math.round(tiles.length*60*.6);
-  const keys=q('#dock .kr').flatMap((r,ri)=>[...r.querySelectorAll('.k:not(.half)')].map((k,ci)=>[k,ri*70+ci*20]));
-  keys.forEach(([k,d])=>go(k,bounce('translateY(22px) scale(.6)','translateY(-3px) scale(1.06)'),t+d,480));
-  q('#dock .lc').forEach((e,i)=>go(e,bounce(`translateY(40px) scale(.4) rotate(${i%2?-30:30}deg)`,'translateY(-8px) scale(1.1)'),t+i*55,620));
-  t+=Math.round(Math.max(keys.length?Math.max(...keys.map(k=>k[1])):0,q('#dock .lc').length*55)*.7)+120;
-  q('#board .pill,#board .textbtn,#dock .pill,#dock .textbtn,#dock .kbnote').forEach((e,i)=>go(e,bounce('translateY(16px) scale(.7)','translateY(-2px) scale(1.06)'),t+i*90,540));
-  const side=scr.querySelector('#gside');if(side)go(side,[{opacity:0,transform:'translateX(24px)'},{opacity:1}],300,700);
+  if(RM)return;
+  app.querySelectorAll('#board .rows .t').forEach((t,i)=>{t.getAnimations().forEach(a=>a.cancel());
+    t.animate([{opacity:0,transform:'scale(.6)'},{opacity:1,transform:'scale(1.06)',offset:.6},{opacity:1}],{duration:380,delay:120+i*70,easing:'ease-out',fill:'backwards'})});
 }
 // Desktop side panel: the round so far, live stats and how to play.
 function renderSide(){
