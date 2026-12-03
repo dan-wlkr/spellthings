@@ -174,8 +174,6 @@ textarea.scanned,.wchips.scanned{animation:scanFlash 1.2s ease}
 .splash .shead{flex:1;justify-content:center;gap:14px}
 .splash .shead .gicon{width:64px;height:64px;margin-bottom:6px}
 .splash .shead p{max-width:30ch}
-/* On phones the description runs in a narrower column, so even the shortest one sits on two lines */
-@media (max-width:599px){.splash .shead p{max-width:14em}}
 .splash .sfoot{gap:18px}
 .splash .sfield{display:grid;gap:8px;animation:fade .45s .22s both}
 .splash .slab{font-family:var(--f-mono);font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.8}
@@ -316,10 +314,6 @@ textarea.scanned,.wchips.scanned{animation:scanFlash 1.2s ease}
 .dots5 i.on{background:#fff}
 .cc.daily .dots5 i.on{background:#1b1e3c}
 .cc.done .cst{opacity:.85}
-.setchip{position:relative;z-index:1;display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:10px;background:rgba(255,255,255,.16);color:#fff;font-weight:700;font-size:.92rem;max-width:100%;margin-top:-4px}
-.setchip:hover{background:rgba(255,255,255,.24)}
-.setchip{cursor:pointer}.setchip:has(select:focus-visible){outline:2px solid #fff;outline-offset:2px}
-.setchip select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px;appearance:none;-webkit-appearance:none;border:0;margin:0}
 .minigrid.dense{gap:3px}.minigrid.dense i{width:9px;height:9px;border-radius:2px}
 .sec-acts{display:flex;gap:14px}
 .sec-acts button{font-size:.9rem;font-weight:700;color:var(--brand)}
@@ -1167,7 +1161,7 @@ html.splashing,html.splashing body{background:var(--top)}#topband{position:fixed
 .feature .fkick{font-family:var(--f-mono);text-transform:uppercase;font-size:.76rem;letter-spacing:.12em;font-weight:700;margin:0 0 -6px}
 .feature h2{font-size:2.6rem}
 .feature .pill.on-c{background:var(--accent);color:#121212;min-width:150px}
-.feature .setchip{background:rgba(255,255,255,.14);color:#ffffff}.feature .setchip:hover{background:rgba(255,255,255,.22)}
+
 .feature .minigrid i{background:rgba(255,255,255,.18)}
 .splash[style*="c-mix"] .pill.on-c:not(.outline){background:var(--accent);color:#121212}
 .top>.feature{margin-bottom:14px}
@@ -1639,7 +1633,6 @@ function home(){
     ${gicon('mix')}
     <p class="fkick">Today’s game</p>
     <h2>Daily Mix</h2>
-    <label class="setchip" id="setchip">${esc(set.name)}${listSelect(set.id)}${chevD}</label>
     <p>All four games in one round, trickiest words first.</p>
     <div class="minigrid ${n>30?'dense':''}" aria-hidden="true">${set.words.map(w=>`<i class="l${m(w)}"></i>`).join('')}</div>
     <button class="pill on-c" id="go">Play</button>
@@ -1677,12 +1670,12 @@ function home(){
   app.querySelector('.feature .gicon').style.cssText='width:58px;height:58px';
   gained=new Set();
   requestAnimationFrame(fitUpnext);
-  app.querySelector('#settings').onclick=openSettings;app.querySelector('#lists').onclick=()=>openSheet();wireListSelect();
-  // The whole Daily Mix card plays, apart from the list picker on it.
+  app.querySelector('#settings').onclick=openSettings;app.querySelector('#lists').onclick=()=>openSheet();
+  // The whole Daily Mix card plays.
   {const f=app.querySelector('.feature');
-   f.addEventListener('pointerdown',e=>{if(!e.target.closest('#setchip'))f.classList.add('press')});
+   f.addEventListener('pointerdown',()=>f.classList.add('press'));
    ['pointerup','pointerleave','pointercancel'].forEach(t=>f.addEventListener(t,()=>f.classList.remove('press')));
-   f.addEventListener('click',e=>{if(!e.target.closest('button,#setchip'))app.querySelector('#go').click()});}
+   f.addEventListener('click',e=>{if(!e.target.closest('button'))app.querySelector('#go').click()});}
   app.querySelector('#stars').onclick=openStars;
   app.querySelector('#kid').onclick=()=>openKids();
   const yn=app.querySelector('#yrn');if(yn)yn.onclick=()=>openKids('form',S.id);
@@ -1901,15 +1894,11 @@ function setRow(s,edit){
   return `<li><button class="srow ${on?'on':''}" data-id="${s.id}" aria-pressed="${on}"><span class="sname"><b>${esc(s.name)}${s.latest?' <em class="newtag">This week</em>':''}</b><small>${setMeta(s)}</small></span>${on?`<span class="stick">${tickI}</span>`:''}</button>${edit&&!s.builtin?`<button class="sedit" data-edit="${s.id}" aria-label="Edit ${esc(s.name)}">${penI}</button>`:''}</li>`;
 }
 const setList=(sets,edit)=>`<ul class="slist">${sets.map(x=>setRow(x,edit)).join('')}</ul>`;
-// A native dropdown of every list, laid invisibly over the Daily Mix list chip so it opens the phone's own picker.
-function listSelect(cur,id='setpick'){
+// A native dropdown of every list, laid invisibly over a game start screen's List field so it opens the phone's own picker.
+function listSelect(cur,id){
   const opts=l=>l.map(x=>`<option value="${esc(x.id)}"${x.id===cur?' selected':''}>${esc(x.name)}</option>`).join('');
   const groups=[[classSets(),S.cls?S.cls.name:'Class'],[S.sets,'My lists'],[libOrdered(),'Built in']].filter(g=>g[0].length);
   return `<select id="${id}" aria-label="List to practise">${groups.map(([l,n])=>`<optgroup label="${esc(n)}">${opts(l)}</optgroup>`).join('')}</select>`;
-}
-function wireListSelect(){
-  const sel=app.querySelector('#setpick');if(!sel)return;
-  sel.onchange=()=>{if(!getSet(sel.value)||sel.value===S.active)return;S.active=sel.value;showAll=false;save();sfx.soft();home()};
 }
 const chevD=`<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>`;
 const libOrdered=()=>{const y=yearList(S.year);return [...LIB.filter(l=>l.id===y),...LIB.filter(l=>l.id!==y)]};
@@ -2026,8 +2015,8 @@ function splash(mode,list,opts={}){
   const g=Object.assign({},GAMES[mode],opts);
   let q=list||pick();
   if(q[0])Speech.prefetch(q[0]);
-  // The four single games play the current list, so their start screen can switch it on the spot.
-  const canPick=!list&&['look','jumble','gaps','hear'].includes(mode);
+  // Daily Mix and the four single games play the current list, so their start screen can switch it on the spot.
+  const canPick=!list&&['mix','look','jumble','gaps','hear'].includes(mode);
   const el=document.createElement('div');el.className='splash'+(g.ink?' ink':'');el.style.setProperty('--sc',g.c);
   // Laid out like a card: what the game is at the top, then the list it will use and the buttons at the bottom.
   el.innerHTML=`<div class="shead">${gicon(mode)}<h1>${g.name}</h1><p>${esc(g.d)}</p></div>
