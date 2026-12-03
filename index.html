@@ -2994,7 +2994,7 @@ function welcomeKid(){
     if(first.length){const nid='c'+Date.now();S.sets.unshift({id:nid,name:weekName(),words:first});S.active=nid}
     if(cls){S.cls=cls}save();
     if(cls){watchClass();if(cls.share)shareProgress()}
-    fromWelcome(home);sfx.win();toast(cls?`Hello ${name}. Joined ${cls.name}`:`Hello ${name}`,1800,'var(--good)');
+    fromWelcome(home);sfx.win();
   };
 }
 
