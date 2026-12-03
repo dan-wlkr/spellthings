@@ -48,7 +48,7 @@ svg{display:block}
 .scanbtn.busy svg{animation:scanPulse 1s ease-in-out infinite}
 @keyframes scanPulse{50%{opacity:.35;transform:scale(.88)}}
 .wk .scanbtn{margin:2px 0 4px}
-textarea.scanned{animation:scanFlash 1.2s ease}
+textarea.scanned,.wchips.scanned{animation:scanFlash 1.2s ease}
 @keyframes scanFlash{0%{box-shadow:0 0 0 3px color-mix(in srgb,var(--good) 55%,transparent)}100%{box-shadow:0 0 0 3px transparent}}
 
 
@@ -2023,33 +2023,34 @@ function edit(id){
   <form class="edit fade" id="f">
     <p class="note" style="margin:0">${s?`Change the words in ${esc(S.name)}’s list. Progress on each word is kept.`:`Type or paste the spellings that came home from school. They turn into games straight away.`}</p>
     ${many?`<div class="field"><label>Who is it for?</label><div class="forkids" role="group" aria-label="Who is it for">${R.kids.map(k=>`<button type="button" class="chip ${k.id===S.id?'on':''}" data-kid="${k.id}" aria-pressed="${k.id===S.id}">${avatar(k)}${esc(k.name)}</button>`).join('')}</div></div>`:''}
-    <div class="field"><label for="ws">Words</label><textarea id="ws" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="One word per line">${esc(s?s.words.join('\n'):'')}</textarea><small>One word per line, or separate them with commas. <span class="wcount" id="wc" aria-live="polite"></span></small>${scanBtn('scan')}</div>
+    <div class="field"><label>Words</label><div class="wk-chips" id="ws"></div><small>Press return after each word, or paste a whole list. <span class="wcount" id="wc" aria-live="polite"></span></small>${scanBtn('scan')}</div>
     <div class="field"><label for="nm">List name <span class="opt">optional</span></label><input id="nm" value="${esc(s?s.name:'')}" placeholder="${esc(weekName())}" autocomplete="off"></div>
     <div class="acts-row" style="justify-content:flex-start"><button class="pill" type="submit" id="fgo">${s?'Save list':'Make list'}</button><button class="pill outline" type="button" id="cancel">Cancel</button></div>
     ${s?`<button class="linkbtn danger" type="button" id="del">Delete this list</button>`:''}
   </form>`;
   app.querySelector('#back').onclick=goBack;app.querySelector('#cancel').onclick=goBack;wireBar();
-  const ta=app.querySelector('#ws'),wc=app.querySelector('#wc');
-  const count=()=>{const n=parseWords(ta.value).words.length;wc.textContent=n?`${n} word${n===1?'':'s'}`:''};
-  ta.oninput=count;count();
+  const wc=app.querySelector('#wc');
+  const count=l=>{const n=l.length;wc.textContent=n?`${n} word${n===1?'':'s'}`:''};
+  const ce=chipEditor(app.querySelector('#ws'),s?s.words:[],count);count(s?s.words:[]);
+  const wsIn=()=>app.querySelector('#ws input');
   app.querySelectorAll('[data-kid]').forEach(b=>b.onclick=()=>{const k=b.dataset.kid;if(forIds.has(k)){if(forIds.size===1)return;forIds.delete(k)}else forIds.add(k);
     const on=forIds.has(k);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);sfx.soft()});
   wireScan(app.querySelector('#scan'),(words,pattern,title)=>{
-    const have=ta.value.split(/[\n,]+/).map(x=>x.trim()).filter(Boolean);
+    const have=ce.get();
     const seen=new Set(have.map(w=>w.toLowerCase()));words.forEach(w=>{if(!seen.has(w.toLowerCase())){seen.add(w.toLowerCase());have.push(w)}});
-    ta.value=have.join('\n');count();const nm=app.querySelector('#nm');if(!nm.value.trim()&&(title||pattern))nm.value=title||pattern;
-    ta.classList.remove('scanned');void ta.offsetWidth;ta.classList.add('scanned');
+    ce.set(have);const nm=app.querySelector('#nm');if(!nm.value.trim()&&(title||pattern))nm.value=title||pattern;
+    const ul=app.querySelector('#ws .wchips');ul.classList.remove('scanned');void ul.offsetWidth;ul.classList.add('scanned');
   });
   const del=app.querySelector('#del');
   if(del)del.onclick=async()=>{
     if(!await ask({title:`Delete “${s.name}”?`,body:`The list will be removed. Progress on its words stays, so they’re still learnt in other lists.`,ok:'Delete list',cancel:'Keep'}))return;
     S.sets=S.sets.filter(x=>x.id!==s.id);if(S.active===s.id)S.active=yearList(S.year);save();home();toast('List deleted',1300,'var(--tricky)');
   };
-  if(!s)setTimeout(()=>ta.focus(),300);
+  if(!s)setTimeout(()=>wsIn().focus(),300);
   app.querySelector('#f').onsubmit=e=>{
     e.preventDefault();
-    const {words,single}=parseWords(ta.value);
-    if(!words.length){ta.focus();toast('Add at least one word',1300,'var(--tricky)');return}
+    const {words,single}=parseWords(ce.get().join('\n'));
+    if(!words.length){wsIn().focus();toast('Add at least one word',1300,'var(--tricky)');return}
     const name=app.querySelector('#nm').value.trim()||(s?s.name:weekName());
     if(s){s.name=name;s.words=words}
     else R.kids.filter(k=>forIds.has(k.id)).forEach((k,i)=>{const nid='c'+Date.now()+(i?'-'+i:'');k.sets.unshift({id:nid,name:uniqName(k,name),words:[...words]});k.active=nid});
@@ -2394,7 +2395,7 @@ function chipEditor(box,words,onChange){
   };
   box.onclick=e=>{if(e.target===box||e.target.classList.contains('wchips'))box.querySelector('input').focus()};
   draw();
-  return {get:()=>[...list],set:w=>{list=[...w];draw();onChange(list)}};
+  return {get:()=>{const i=box.querySelector('.wadd input');if(i&&i.value.trim())add(i.value);return [...list]},set:w=>{list=[...w];draw();onChange(list)}};
 }
 
 // One class, organised around time: what's live this week, what's next, other lists, and what's gone before.
@@ -2964,12 +2965,13 @@ function welcomeKid(){
         <small>Their teacher gives you this, like OTTER42. No code? Skip it.</small>
         <p class="jmsg" id="wmsg" role="status"></p>
         <div class="sharerow" id="wshare" hidden><span><b>Share practice with the teacher</b><small>First name, last practised and this week’s progress. Nothing else.</small></span><button type="button" class="switch" id="wsw" role="switch" aria-checked="false" aria-label="Share practice"><i></i></button></div></div>`
-      :`<div class="field"><label for="wlist">This week’s spellings <span class="opt">optional</span></label>
-        <textarea id="wlist" class="wlist" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="One word per line"></textarea>
-        <small>Got a list from school? Type it in and it’ll be ready to play. No list? We’ll start with words for their year.</small></div>`}
+      :`<div class="field"><label>This week’s spellings <span class="opt">optional</span></label>
+        <div class="wk-chips" id="wlist"></div>
+        <small>Got a list from school? Type each word and press return, and it’ll be ready to play. No list? We’ll start with words for their year.</small></div>`}
       <button class="pill" type="submit" id="wgo">Let’s go</button>
     </form></div></section>`;
   let share=false;
+  const wlb=app.querySelector('#wlist'),wce=wlb?chipEditor(wlb,[],()=>{}):null;
   const wc=app.querySelector('#wcode'),wm=app.querySelector('#wmsg'),ws=app.querySelector('#wshare'),sw=app.querySelector('#wsw');
   if(wc)wc.oninput=()=>{const v=cleanCode(wc.value);if(wc.value!==v)wc.value=v;wm.textContent='';ws.hidden=v.length<4};
   if(sw)sw.onclick=()=>{share=!share;sw.classList.toggle('on',share);sw.setAttribute('aria-checked',share);sfx.soft()};
@@ -2990,7 +2992,7 @@ function welcomeKid(){
       }catch(err){wm.textContent='Couldn’t check that just now. Try again, or leave it blank.';go.disabled=false;go.textContent='Let’s go';return}
     }
     S.name=name;S.colour=col;S.year=yr;if(!S.sets.some(x=>x.id===S.active))S.active=yearList(yr);S.dailyPick=null;delete R.setup;
-    const wl=app.querySelector('#wlist'),first=wl?parseWords(wl.value).words:[];
+    const first=wce?parseWords(wce.get().join('\n')).words:[];
     if(first.length){const nid='c'+Date.now();S.sets.unshift({id:nid,name:weekName(),words:first});S.active=nid}
     if(cls){S.cls=cls}save();
     if(cls){watchClass();if(cls.share)shareProgress()}
