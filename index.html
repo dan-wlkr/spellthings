@@ -3017,6 +3017,7 @@ function fromWelcome(fn){app.classList.add('snap');scrollTo(0,0);fn();requestAni
 // A brand new device asks who's spelling and their school year, so the words start at the right level.
 // First run starts with who's setting it up: a family, or a teacher who gets their own dashboard.
 function welcome(){
+  if(needSignin()){signin();return}
   const kidReady=!R.setup&&!(R.kids.length===1&&S.name==='Player 1'&&!S.year);
   if(!SCHOOLS){fromWelcome(kidReady?home:welcomeKid);return}
   onKey=null;app.dataset.view='welcome';
@@ -3054,8 +3055,7 @@ function welcomeKid(){
         <div class="wk-chips" id="wlist"></div>
         <small>Got a list from school? Type each word and press return, and it’ll be ready to play. No list? We’ll start with words for their year.</small></div>`}
       <button class="pill" type="submit" id="wgo">Let’s go</button>
-    </form>${SB_KEY?'<button class="linkbtn tourlink fade" type="button" id="wsign">Already using spellthings? Sign in</button>':''}</div></section>`;
-  const wsg=app.querySelector('#wsign');if(wsg)wsg.onclick=()=>{sfx.soft();fromWelcome(()=>signin(welcomeKid))};
+    </form></div></section>`;
   let share=false;
   const wlb=app.querySelector('#wlist'),wce=wlb?chipEditor(wlb,[],()=>{}):null;
   const wc=app.querySelector('#wcode'),wm=app.querySelector('#wmsg'),ws=app.querySelector('#wshare'),sw=app.querySelector('#wsw');
@@ -3217,10 +3217,14 @@ async function loadSB(){
   sb.auth.onAuthStateChange((ev,session)=>setTimeout(()=>onAuth(session),0));
   return sb;
 }
+// Signing in is required: a grown-up signs in before the first child is set up, so progress is
+// never kept only in a browser that can clear it. A device that was signed in keeps working
+// offline, and one already holding children isn't locked out just because it's offline.
+function needSignin(){return !!SB_KEY&&!sbUser&&!localStorage.getItem(SB_TOKEN)&&!(navigator.onLine===false&&!R.setup)}
 let authBusy=null;
 async function onAuth(session){
   const u=session&&session.user;
-  if(!u){if(sbUser){sbUser=null;syncReady=false;stopLive();paintAccount()}return}
+  if(!u){if(sbUser){sbUser=null;syncReady=false;stopLive();closeSheet(true)}if(needSignin()&&(calmView()||app.dataset.view==='welcome'))signin();return}
   if(sbUser&&sbUser.id===u.id)return;
   sbUser=u;
   if(SY.uid!==u.id){SY={uid:u.id,base:{},join:SY.join};saveSY()}
@@ -3321,31 +3325,35 @@ function openAccount(fromSettings){
     toast('Joined the family',1600,'var(--good)');paintAccount();
   };
   el.querySelector('#aout').onclick=async()=>{
-    if(!await ask({title:'Sign out?',body:'The children stay on this device, but changes here stop syncing with the rest of the family until you sign in again.',ok:'Sign out',cancel:'Stay signed in'}))return;
+    if(!await ask({title:'Sign out?',body:'The children’s lists and progress stay safe in your account and come back when you sign in again. This device will need someone to sign in before anyone can play.',ok:'Sign out',cancel:'Stay signed in'}))return;
+    // Send anything waiting first, so nothing is lost when the device is cleared.
+    await syncNow();
+    if(syncErr&&!await ask({title:'Some changes haven’t synced',body:'This device couldn’t reach your account, so its latest changes would be lost. Sign out anyway?',ok:'Sign out anyway',cancel:'Stay signed in'}))return;
     syncReady=false;stopLive();try{await sb.auth.signOut({scope:'local'})}catch(e){}
-    sbUser=null;SY={};saveSY();closeSheet();toast('Signed out',1300,'var(--tricky)');
+    sbUser=null;SY={};saveSY();
+    // Clear the children from this device so the next grown-up to sign in doesn't inherit them.
+    const nk=prepKid({id:'k'+Date.now(),name:'Player 1',colour:0});R.kids=[nk];R.current=nk.id;R.setup=true;S=nk;saveLocal();
+    closeSheet(true);signin();toast('Signed out',1300,'var(--tricky)');
   };
 }
 /* the sign-in page */
 // A page of its own in the welcome screens' style: an email, then the emailed code typed into
 // letter tiles like the games'. Opened from Settings, the first-run screen or an invite link.
 const OTP_LEN=6;
-function signin(back){
-  back=back||(R.setup?welcome:home);
+function signin(){
   onKey=null;app.dataset.view='signin';scrollTo(0,0);
   const inv=!!SY.join;
   let email='',wait=0,waitT=null;
   app.innerHTML=`<section class="welcome signin"><div class="wcard">
     <div class="wordmark fade"><span class="wm" aria-label="spellthings"><span class="lt lt-s" aria-hidden="true">s</span><span aria-hidden="true">pell</span><span class="lt lt-t" aria-hidden="true">t</span><b aria-hidden="true">hings</b></span></div>
-    <div class="sstep" id="sstep"></div>
-    <button class="linkbtn tourlink fade" type="button" id="sback">Not now</button></div></section>`;
+    <div class="sstep" id="sstep"></div></div></section>`;
   const box=app.querySelector('#sstep');
-  app.querySelector('#sback').onclick=()=>{clearInterval(waitT);sfx.soft();fromWelcome(back)};
   const swap=html=>{box.innerHTML=html;box.querySelectorAll('.fade').forEach((x,i)=>x.style.setProperty('--i',i))};
   function stepEmail(){
     clearInterval(waitT);
-    swap(`<h1 class="fade">${inv?'You’re invited':'Sign in'}</h1>
-      <p class="prompt fade">${inv?'Sign in to join the family and see the children’s spellings and progress.':'Keep your children’s lists and progress safe, and share them with other grown-ups and devices.'}</p>
+    const here=R.setup?[]:R.kids.map(k=>k.name).filter(Boolean),names=here.length>2?here.slice(0,-1).join(', ')+' and '+here.at(-1):here.join(' and ');
+    swap(`<h1 class="fade">${inv?'You’re invited':here.length?'Sign in to keep going':'Sign in'}</h1>
+      <p class="prompt fade">${inv?'Sign in to join the family and see the children’s spellings and progress.':here.length?`Sign in to keep ${esc(names)}’s lists and progress safe. Nothing on this device is lost: it’s saved to your account.`:'A grown-up signs in first. Your children’s lists and progress are then saved to your account, safe and on every device.'}</p>
       <form class="kidform fade" id="sf1" novalidate>
         <div class="field"><label for="semail">Your email</label><input id="semail" type="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" maxlength="200" value="${esc(email)}"><small>No passwords. We’ll email you a code.</small></div>
         <p class="jmsg" id="smsg" role="status"></p>
@@ -3401,7 +3409,7 @@ function signin(back){
         cd.value='';paint();cd.focus();return}
       clearInterval(waitT);otp.classList.add('good');go.textContent='Getting your children…';sfx.win();
       await new Promise(r=>setTimeout(r,60));await syncDone();await new Promise(r=>setTimeout(r,RM?0:500));
-      fromWelcome(R.setup?welcome:home);toast(SY.join?'Signed in':`Signed in as ${email}`,1800,'var(--good)');
+      fromWelcome(welcome);toast(SY.join?'Signed in':`Signed in as ${email}`,1800,'var(--good)');
     }
     box.querySelector('#sf2').onsubmit=e=>{e.preventDefault();submit()};
     paint();setTimeout(()=>cd.focus({preventScroll:true}),300);
@@ -3412,7 +3420,7 @@ function signin(back){
 (()=>{const m=location.hash.match(/join=([A-Za-z0-9]+)/);if(!m)return;SY.join=cleanCode(m[1]);saveSY();history.replaceState(null,'',location.pathname+location.search)})();
 // Start syncing straight away on devices that are signed in, or arriving from an emailed link.
 if(SB_KEY&&(localStorage.getItem(SB_TOKEN)||/access_token|error_description/.test(location.hash)))loadSB().catch(()=>{});
-else if(SB_KEY&&SY.join)setTimeout(()=>{if(!sbUser)signin()},600);
+
 
 // iPhone Safari tints the status bar from theme-color, so it follows whatever sits at the top:
 // a game's start screen, a game's header bar, or the page itself.
