@@ -1994,8 +1994,16 @@ function splash(mode,list,opts={}){
   el.innerHTML=`${gicon(mode)}<h1>${g.name}</h1><p>${esc(g.d)}</p>
     <div class="acts"><button class="pill on-c" id="play">Play</button><button class="pill on-c outline" id="sback">Back</button></div>`;
   document.body.appendChild(el);
-  // Play cuts straight to the game: no closing animation, so Safari's bottom bar isn't left in the start screen's colour.
-  const close=()=>{el.remove();syncTop()};
+  // Play fades the start screen's colour into the page colour, then lets the game show through.
+  // Safari tints its bottom bar from this screen, so whatever colour it last picks up is the page's own.
+  const close=()=>{
+    el.classList.add('closing');syncTop();
+    if(RM||!el.animate){el.remove();return}
+    [...el.children].forEach(c=>{c.getAnimations().forEach(a=>a.cancel());c.animate([{opacity:1},{opacity:0}],{duration:160,easing:'ease-out',fill:'forwards'})});
+    const bg=getComputedStyle(document.body).backgroundColor;
+    el.animate([{backgroundColor:getComputedStyle(el).backgroundColor},{backgroundColor:bg}],{duration:260,easing:'ease-in-out',fill:'forwards'}).onfinish=()=>
+      el.animate([{opacity:1},{opacity:0}],{duration:200,easing:'ease-out',fill:'forwards'}).onfinish=()=>el.remove();
+  };
   el.querySelector('#play').onclick=()=>{start(g.play||mode,q,g.challenge);close()};
   // Back plays the opening in reverse: the content sinks away last-in first-out, then the colour lifts.
   const back=()=>{
