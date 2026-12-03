@@ -668,8 +668,6 @@ button.score-chip{padding:4px 10px 4px 4px;gap:8px}
      screen closes it can keep that screen's colour. A strip in the page colour, only as tall as the empty
      space under the keys and buttons, gives it the right colour to pick up instead. */
   html:has(.wrap[data-view="game"]) #botband{display:block;position:fixed;left:0;right:0;bottom:0;height:calc(14px + env(safe-area-inset-bottom,0px));background:var(--bg);z-index:1;pointer-events:none}
-  /* While the start screen shrinks away, the strip sits above it so Safari switches colour at once */
-  html:has(.splash.closing) #botband{z-index:31}
 }
 #botband{display:none}
 .kpop{position:fixed;z-index:70;pointer-events:none;display:grid;place-items:center;border-radius:12px;background:var(--key);color:var(--key-ink);
@@ -1996,16 +1994,9 @@ function splash(mode,list,opts={}){
   el.innerHTML=`${gicon(mode)}<h1>${g.name}</h1><p>${esc(g.d)}</p>
     <div class="acts"><button class="pill on-c" id="play">Play</button><button class="pill on-c outline" id="sback">Back</button></div>`;
   document.body.appendChild(el);
-  // Closing shrinks the colour into the button that was pressed, revealing the screen behind it in place.
-  const close=btn=>{
-    el.classList.add('closing');syncTop();
-    if(RM||!el.animate){el.remove();return}
-    const r=btn.getBoundingClientRect(),x=Math.round(r.left+r.width/2),y=Math.round(r.top+r.height/2);
-    const R=Math.ceil(Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y)));
-    [...el.children].forEach(c=>c.animate([{opacity:1},{opacity:0}],{duration:160,easing:'ease-out',fill:'forwards'}));
-    el.animate([{clipPath:`circle(${R}px at ${x}px ${y}px)`},{clipPath:`circle(0px at ${x}px ${y}px)`}],{duration:520,delay:60,easing:'cubic-bezier(.65,0,.35,1)',fill:'forwards'}).onfinish=()=>el.remove();
-  };
-  el.querySelector('#play').onclick=e=>{const b=e.currentTarget;start(g.play||mode,q,g.challenge);close(b)};
+  // Play cuts straight to the game: no closing animation, so Safari's bottom bar isn't left in the start screen's colour.
+  const close=()=>{el.remove();syncTop()};
+  el.querySelector('#play').onclick=()=>{start(g.play||mode,q,g.challenge);close()};
   // Back plays the opening in reverse: the content sinks away last-in first-out, then the colour lifts.
   const back=()=>{
     onKey=null;el.classList.add('closing');syncTop();if(RM||!el.animate){el.remove();return}
