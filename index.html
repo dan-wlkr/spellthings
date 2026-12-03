@@ -242,6 +242,7 @@ textarea.scanned,.wchips.scanned{animation:scanFlash 1.2s ease}
 .lc{width:56px;height:64px;border-radius:14px;background:var(--surface);color:var(--ink);font-family:var(--f-word);font-weight:700;font-size:1.75rem;display:grid;place-items:center;box-shadow:inset 0 0 0 1.5px var(--line),inset 0 -5px 0 var(--line);transition:transform .1s}
 .lc:active{transform:translateY(3px)}
 .lc.used{visibility:hidden}
+.lc.del{color:var(--muted)}.lc.del svg{width:26px;height:26px}.lc.del:disabled{opacity:.35}.lc.del:disabled:active{transform:none}
 .lc.enter{animation:cardIn .4s var(--spring) both;animation-delay:calc(var(--i)*35ms)}
 @keyframes cardIn{from{opacity:0;transform:translateY(14px) rotate(var(--r,6deg)) scale(.9)}}
 .flyer{position:fixed;z-index:40;pointer-events:none;border-radius:14px;background:var(--brand);color:var(--brand-ink);font-family:var(--f-word);font-weight:700;font-size:1.75rem;display:grid;place-items:center}
@@ -560,7 +561,7 @@ button.score-chip{padding:4px 10px 4px 4px;gap:8px}
 .actbar{display:flex;gap:12px;justify-content:center;width:100%;margin-top:4px}
 .actbar .pill{min-width:132px}
 .actbar #check{min-width:160px}
-.actbar #check.ready{animation:readyPop .45s var(--spring)}
+.actbar #check.ready,.acts-row #check.ready{animation:readyPop .45s var(--spring)}
 @keyframes readyPop{40%{transform:scale(1.08)}}
 @media (min-width:900px){.actbar .pill{height:56px;font-size:1.08rem;min-width:150px}.actbar #check{min-width:190px}}
 
@@ -2624,7 +2625,7 @@ function renderSide(){
           :`<li class="${i===G.i?'now':'todo'}"><span class="n">${i+1}</span><span class="w">${i===G.i?'This word':'Coming up'}</span>${i===G.i?'<em>Now</em>':''}</li>`}).join('')}</ol></div>
     <div class="statrow"><div><b>${right}</b><span>Right</span></div><div><b>${G.streak}</b><span>In a row</span></div></div>
     <div class="sidecard tip"><p class="eyebrow">How to play</p><p><b>${GAMES[mode].name}.</b> ${GAMES[mode].d}</p>
-      <p class="note" style="margin:0">${typing?'Type on your keyboard, then press Enter or Check. Backspace deletes a letter.':'Click the letters or type them. Click a placed letter to send it back.'} Stuck? Skip shows the answer without losing a box.</p></div>`;
+      <p class="note" style="margin:0">${typing?'Type on your keyboard, then press Enter or Check. Backspace deletes a letter.':'Click the letters or type them. Delete takes back the last one, then press Check.'} Stuck? Skip shows the answer without losing a box.</p></div>`;
 }
 const PRAISE=['Spot on','Splendid','Superb','Brilliant','Excellent','Lovely'];
 async function reveal(w,attempt,row,board,dock,skipped){
@@ -2717,20 +2718,24 @@ function cardPicker(board,dock,row,w,targets,letters,onFull,onSkip){
     const l=letters.find(x=>!used.has(x)&&x.c.toLowerCase()===w[i].toLowerCase());if(!l)return;
     const btn=dock.querySelector(`.lc[data-n="${letters.indexOf(l)}"]`);
     busy=true;G.hint++;sfx.soft();hintLab(dock);btn.style.visibility='hidden';await fly(btn,tiles[i],l.c);
-    fill[i]=l;setT(tiles[i],l.c,'filled tap hinted');pop(tiles[i]);busy=false;
-    if(next()===undefined){onKey=null;onFull(fill)}else draw();
+    fill[i]=l;setT(tiles[i],l.c,'filled tap hinted');pop(tiles[i]);busy=false;draw();
   }
+  // Delete takes back the last letter placed, like the keyboard games. Nothing is checked until Check.
+  function del(){const placed=targets.filter(i=>fill[i]);if(busy||!placed.length)return;const j=placed[placed.length-1];delete fill[j];setT(tiles[j],'',tiles[j].dataset.blank?'blank':'');sfx.soft();draw()}
+  function check(){if(busy)return;if(next()!==undefined){toast('Not enough letters',1100,'var(--tricky)');shake(row);sfx.miss();return}onKey=null;sfx.soft();onFull(fill)}
   function draw(){
-    dock.innerHTML=`<div class="cards">${letters.map((l,n)=>`<button class="lc ${Object.values(fill).includes(l)?'used':''} ${first?'enter':''}" style="--i:${n};--r:${rot[n]}deg" data-n="${n}">${esc(l.c)}</button>`).join('')}</div><div class="acts-row">${canSpeak?`<button class="pill outline" id="s">${sp(18)} Hear it</button>`:''}<button class="pill outline" id="hint">${hintTxt()}</button></div><button class="textbtn" id="skip">Skip this word</button>`;
+    const full=next()===undefined,any=targets.some(i=>fill[i]);
+    dock.innerHTML=`<div class="cards">${letters.map((l,n)=>`<button class="lc ${Object.values(fill).includes(l)?'used':''} ${first?'enter':''}" style="--i:${n};--r:${rot[n]}deg" data-n="${n}">${esc(l.c)}</button>`).join('')}<button class="lc del ${first?'enter':''}" style="--i:${letters.length};--r:0deg" id="lcdel" aria-label="Delete the last letter" ${any?'':'disabled'}>${delI}</button></div><div class="acts-row">${canSpeak?`<button class="pill outline" id="s">${sp(18)} Hear it</button>`:''}${full?'<button class="pill ready" id="check">Check</button>':`<button class="pill outline" id="hint">${hintTxt()}</button>`}</div><button class="textbtn" id="skip">Skip this word</button>`;
     first=false;balanceCards(dock);
-    dock.querySelector('#hint').onclick=hint;
+    const hb=dock.querySelector('#hint');if(hb)hb.onclick=hint;
+    const cb=dock.querySelector('#check');if(cb){cb.onclick=check;cb.focus({preventScroll:true})}
+    dock.querySelector('#lcdel').onclick=del;
     dock.querySelector('#skip').onclick=()=>{if(busy)return;sfx.soft();onKey=null;onSkip(fill)};
     const s=dock.querySelector('#s');if(s)s.onclick=()=>say(w,row);
-    dock.querySelectorAll('.lc:not(.used)').forEach(b=>b.onclick=async()=>{
+    dock.querySelectorAll('.lc:not(.used):not(.del)').forEach(b=>b.onclick=async()=>{
       const i=next();if(i===undefined||busy)return;busy=true;const l=letters[+b.dataset.n];
       b.style.visibility='hidden';await fly(b,tiles[i],l.c);
-      fill[i]=l;setT(tiles[i],l.c,'filled tap');pop(tiles[i]);sfx.key();busy=false;
-      if(next()===undefined){onKey=null;onFull(fill)}else draw();
+      fill[i]=l;setT(tiles[i],l.c,'filled tap');pop(tiles[i]);sfx.key();busy=false;draw();
     });
   }
   row.addEventListener('click',e=>{
@@ -2739,7 +2744,7 @@ function cardPicker(board,dock,row,w,targets,letters,onFull,onSkip){
     targets.slice(targets.indexOf(i)).forEach(j=>{if(fill[j]){delete fill[j];setT(tiles[j],'',tiles[j].dataset.blank?'blank':'')}});
     sfx.soft();draw();
   });
-  onKey=k=>{if(k==='back'){const placed=targets.filter(i=>fill[i]);if(placed.length)tiles[placed[placed.length-1]].click()}else{const btn=[...dock.querySelectorAll('.lc:not(.used)')].find(b=>b.textContent.toLowerCase()===k);if(btn)btn.click()}};
+  onKey=k=>{if(k==='back')del();else if(k==='enter')check();else{const btn=[...dock.querySelectorAll('.lc:not(.used):not(.del)')].find(b=>b.textContent.toLowerCase()===k);if(btn)btn.click()}};
   draw();popIn(dock.querySelector('.acts-row'));
 }
 function jumble(w,board,dock){
