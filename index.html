@@ -655,6 +655,12 @@ button.score-chip{padding:4px 10px 4px 4px;gap:8px}
   .kb:not(.desk) .k.wide{box-shadow:inset 0 -2px 0 var(--edge),inset 0 0 0 1px var(--line)}
   .kb:not(.desk) .k.half{border:0;background:none;box-shadow:none}
 }
+/* In a game on phone and tablet the keyboard runs edge to edge and its colour carries on to the bottom of the screen, like the phone's own */
+@media (max-width:899px){
+  .wrap[data-view="game"] .dock:has(>.kb:not(.desk)){padding-bottom:0}
+  .wrap[data-view="game"] .dock>.kb:not(.desk){width:100vw;max-width:none;margin:0 calc(50% - 50vw) calc(-1 * env(safe-area-inset-bottom,0px));border:0;border-top:1.5px solid var(--line);border-radius:0;
+    padding:6px 3px calc(14px + env(safe-area-inset-bottom,0px))}
+}
 .kpop{position:fixed;z-index:70;pointer-events:none;display:grid;place-items:center;border-radius:12px;background:var(--key);color:var(--key-ink);
   font-family:var(--f-word);font-weight:700;line-height:1;padding-bottom:4px;box-sizing:border-box;box-shadow:0 0 0 1px var(--line),0 8px 18px rgba(0,0,0,.18)}
 
