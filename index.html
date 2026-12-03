@@ -655,21 +655,15 @@ button.score-chip{padding:4px 10px 4px 4px;gap:8px}
   .kb:not(.desk) .k.wide{box-shadow:inset 0 -2px 0 var(--edge),inset 0 0 0 1px var(--line)}
   .kb:not(.desk) .k.half{border:0;background:none;box-shadow:none}
 }
-/* In a game on phone and tablet the keyboard runs edge to edge and its colour carries on to the bottom of the screen, like the phone's own */
+/* In a game on phone and tablet the keyboard runs edge to edge on the page's own background, with a line along the top */
 @media (max-width:899px){
   .wrap[data-view="game"] .dock:has(>.kb:not(.desk)){padding-bottom:0}
-  .wrap[data-view="game"] .dock>.kb:not(.desk){width:100vw;max-width:none;margin:0 calc(50% - 50vw) calc(-1 * env(safe-area-inset-bottom,0px));border:0;border-top:1.5px solid var(--line);border-radius:0;
+  .wrap[data-view="game"] .dock>.kb:not(.desk){width:100vw;max-width:none;margin:0 calc(50% - 50vw) calc(-1 * env(safe-area-inset-bottom,0px));background:var(--bg);border:0;border-top:1.5px solid var(--line);border-radius:0;
     padding:6px 3px calc(14px + env(safe-area-inset-bottom,0px))}
-  /* Safari on iOS 26 colours the area under its floating bottom bar from whatever is fixed to the bottom edge,
-     so a band in the keyboard's colour sits behind it and reaches the very bottom of the screen. */
-  /* Resting keyboard (before Look, Cover, Write covers the word): fade the keys, not the band they sit on */
+  /* Resting keyboard (before Look, Cover, Write covers the word): fade the keys, not the line above them */
   .wrap[data-view="game"] .dock>.kb.kb-off:not(.desk){opacity:1;filter:none}
   .wrap[data-view="game"] .dock>.kb:not(.desk) .k{transition:opacity .3s,filter .3s}
   .wrap[data-view="game"] .dock>.kb.kb-off:not(.desk) .k{opacity:.35;filter:saturate(.4)}
-  /* It falls back to the page's own backdrop, so that takes the keyboard's colour too; the body keeps the usual background above it. */
-  html:has(.wrap[data-view="game"] .dock>.kb:not(.desk)){background:var(--tray)}
-  .wrap[data-view="game"] .dock>.kb:not(.desk){position:relative;z-index:1}
-  body:has(.wrap[data-view="game"] .dock>.kb:not(.desk))::after{content:"";position:fixed;left:0;right:0;bottom:0;height:120px;background:var(--tray);z-index:0;pointer-events:none}
 }
 .kpop{position:fixed;z-index:70;pointer-events:none;display:grid;place-items:center;border-radius:12px;background:var(--key);color:var(--key-ink);
   font-family:var(--f-word);font-weight:700;line-height:1;padding-bottom:4px;box-sizing:border-box;box-shadow:0 0 0 1px var(--line),0 8px 18px rgba(0,0,0,.18)}
