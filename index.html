@@ -1231,7 +1231,7 @@ html.sheet-open,html.sheet-open body{overflow:hidden;overscroll-behavior:none}
 .otp.bad .lc{box-shadow:inset 0 0 0 2px var(--tricky-text)}
 .otp.good .lc{background:var(--good);color:var(--good-ink);box-shadow:inset 0 0 0 1.5px var(--ink);animation:otpPop .45s var(--spring) both;animation-delay:calc(var(--i)*45ms)}
 @keyframes otpPop{40%{transform:translateY(-8px) rotate(-4deg)}}
-.signin .slinks{display:flex;justify-content:flex-start;flex-wrap:wrap;gap:6px 22px}.signin .slinks .linkbtn{margin:0;font-size:.95rem}.signin .slinks .linkbtn:disabled{color:var(--muted);text-decoration:none}
+.signin .slinks{display:flex;justify-content:flex-start;flex-wrap:wrap;gap:6px 22px}.signin .slinks .linkbtn{margin:0;font-size:.95rem}.signin #sresend{font-variant-numeric:tabular-nums}.signin #sresend .secs{display:inline-block;min-width:2ch;text-align:right}.signin .slinks .linkbtn:disabled{color:var(--muted);text-decoration:none}
 @media (prefers-reduced-motion:reduce){.otp.good .lc{animation:none}.otp .lc.cur:empty::after{animation:none}}
 </style>
 
@@ -3377,7 +3377,7 @@ function signin(back){
         <p class="jmsg" id="smsg" role="status"></p>
         <button class="pill" type="submit" id="sin">Sign in</button>
       </form>
-      <div class="slinks fade"><button class="linkbtn" type="button" id="sresend"></button><button class="linkbtn" type="button" id="sredo">Use a different email</button></div>`);
+      <div class="slinks fade"><button class="linkbtn" type="button" id="sredo">Use a different email</button><button class="linkbtn" type="button" id="sresend"></button></div>`);
     const cd=box.querySelector('#scode'),tiles=[...box.querySelectorAll('.otp .lc')],msg=box.querySelector('#smsg'),otp=box.querySelector('.otp'),rs=box.querySelector('#sresend');
     let busy=false;
     const paint=()=>{const v=cd.value,focus=document.activeElement===cd;tiles.forEach((t,i)=>{t.textContent=v[i]||'';t.classList.toggle('full',!!v[i]);t.classList.toggle('cur',focus&&i===Math.min(v.length,OTP_LEN-1)&&!busy)})};
@@ -3385,7 +3385,7 @@ function signin(back){
       const last=tiles[v.length-1];if(last&&!RM)last.animate([{transform:'scale(1.12)'},{transform:'none'}],{duration:160,easing:'ease-out'});
       paint();if(v.length===OTP_LEN)submit()};
     cd.onfocus=cd.onblur=paint;
-    const tick=()=>{if(wait>0){rs.disabled=true;rs.textContent=`Send a new code in ${wait}s`;wait--}else{rs.disabled=false;rs.textContent='Send a new code';clearInterval(waitT)}};
+    const tick=()=>{if(wait>0){rs.disabled=true;rs.innerHTML=`Send a new code in <span class="secs">${wait}</span>s`;wait--}else{rs.disabled=false;rs.textContent='Send a new code';clearInterval(waitT)}};
     clearInterval(waitT);tick();waitT=setInterval(tick,1000);
     rs.onclick=async()=>{rs.disabled=true;rs.textContent='Sending…';const err=await sendCode();
       if(err){msg.textContent=err;rs.disabled=false;rs.textContent='Send a new code';return}
