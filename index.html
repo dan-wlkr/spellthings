@@ -55,7 +55,7 @@ textarea.scanned,.wchips.scanned{animation:scanFlash 1.2s ease}
 /* ---------- First visit warm-up game ----------
    Full screen in a solid game colour, like a start screen: outlined keys and mono labels, with slow, calm motion. */
 .warm{--wc:var(--c-jumble);--wfg:#fff;--wkey:#fff;--wkink:#121212;position:fixed;inset:0;z-index:30;background:var(--wc);color:var(--wfg);display:flex;flex-direction:column;padding:calc(16px + env(safe-area-inset-top,0px)) 24px calc(24px + env(safe-area-inset-bottom,0px));overflow:hidden;transition:background .9s cubic-bezier(.65,0,.35,1),color .6s ease}
-.warm>*:not(.wintro){width:min(100%,440px);margin-inline:auto;position:relative}
+.warm>*:not(.wintro):not(.wedge){width:min(100%,440px);margin-inline:auto;position:relative}
 .wtop{display:flex;align-items:center;justify-content:space-between;min-height:36px;font-family:var(--f-mono);font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
 .wtop button{font:inherit;letter-spacing:inherit;text-transform:inherit;padding:10px 0 10px 16px;opacity:.75;transition:opacity .2s}
 .wtop button:hover{opacity:1}
@@ -84,7 +84,7 @@ textarea.scanned,.wchips.scanned{animation:scanFlash 1.2s ease}
 @keyframes wNope{25%{transform:translateX(-6px)}50%{transform:translateX(5px)}75%{transform:translateX(-3px)}}
 .wfoot{display:grid;gap:22px}
 html.warming,html.warming body{background:var(--top);transition:background .9s cubic-bezier(.65,0,.35,1)}
-.wedge{position:fixed;left:0;right:0;z-index:31;pointer-events:none;transition:background .9s cubic-bezier(.65,0,.35,1)}
+.wedge{position:fixed;left:0;right:0;z-index:0;pointer-events:none;transition:background .9s cubic-bezier(.65,0,.35,1)}
 #wedge-t{top:0;height:max(56px,env(safe-area-inset-top,0px))}
 #wedge-b{bottom:0;height:calc(14px + env(safe-area-inset-bottom,0px))}
 .wtop,.wbar,.wstage,.wfoot{transition:opacity .6s ease}
@@ -3010,9 +3010,9 @@ function warmup(){
   const text=(t,b)=>{copy.innerHTML=`<h1>${t}</h1><p>${b}</p>`};
   // iPhone Safari ignores theme-color and colours its top and bottom bars from thin layers fixed to those edges,
   // and only looks again when they change. So each colour gets fresh edge strips (and page colour behind them),
-  // swapped in again once the fade between colours has finished.
+  // swapped in again once the fade between colours has finished. They sit behind the warm-up's own content.
   const edges=(c,fresh)=>{document.documentElement.classList.add('warming');document.documentElement.style.setProperty('--top',c);
-    ['wedge-t','wedge-b'].forEach(id=>{const old=document.getElementById(id);if(old&&!fresh){old.style.background=c;return}old?.remove();const d=document.createElement('div');d.id=id;d.className='wedge';d.setAttribute('aria-hidden','true');d.style.background=c;document.body.appendChild(d)})};
+    ['wedge-t','wedge-b'].forEach(id=>{const old=document.getElementById(id);if(old&&!fresh){old.style.background=c;return}old?.remove();const d=document.createElement('div');d.id=id;d.className='wedge';d.setAttribute('aria-hidden','true');d.style.background=c;root.prepend(d)})};
   const tint=c=>{root.style.setProperty('--wc',c);edges(c);setTimeout(()=>{if(document.body.contains(root))edges(c,true)},RM?0:950);setTimeout(syncTop,RM?0:950)};
   const show=()=>{const r=rounds[i];ready=false;
     tint(r.c);
