@@ -55,8 +55,6 @@ textarea.scanned,.wchips.scanned{animation:scanFlash 1.2s ease}
 /* ---------- First visit warm-up game ----------
    Full screen in a solid game colour, like a start screen: outlined keys and mono labels, with slow, calm motion. */
 .warm{--wc:var(--c-jumble);--wfg:#fff;--wkey:#fff;--wkink:#121212;position:fixed;inset:0;z-index:30;background:var(--wc);color:var(--wfg);display:flex;flex-direction:column;padding:calc(16px + env(safe-area-inset-top,0px)) 24px calc(24px + env(safe-area-inset-bottom,0px));overflow:hidden;transition:background .9s cubic-bezier(.65,0,.35,1),color .6s ease}
-.warm.ink{--wfg:#121212}
-.warm.end{--wkey:var(--accent)}
 .warm>*:not(.wintro){width:min(100%,440px);margin-inline:auto;position:relative}
 .wtop{display:flex;align-items:center;justify-content:space-between;min-height:36px;font-family:var(--f-mono);font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
 .wtop button{font:inherit;letter-spacing:inherit;text-transform:inherit;padding:10px 0 10px 16px;opacity:.75;transition:opacity .2s}
@@ -64,7 +62,6 @@ textarea.scanned,.wchips.scanned{animation:scanFlash 1.2s ease}
 .wbar{display:flex;gap:6px;margin-top:6px}
 .wbar i{flex:1;height:4px;border-radius:2px;background:currentColor;opacity:.22;transition:opacity .6s ease}
 .wbar i.on{opacity:1}
-.end .wbar i{opacity:1}
 .wstage{flex:1;display:grid;place-items:center;min-height:0}
 .wplay{display:grid;justify-items:center;gap:30px;transition:opacity .35s ease,transform .35s ease}
 .wplay.out{opacity:0;transform:translateY(-12px) scale(.98)}
@@ -85,17 +82,6 @@ textarea.scanned,.wchips.scanned{animation:scanFlash 1.2s ease}
 .wkey:disabled{opacity:0;transform:scale(.7);pointer-events:none}
 .wkey.nope{animation:wNope .38s ease}
 @keyframes wNope{25%{transform:translateX(-6px)}50%{transform:translateX(5px)}75%{transform:translateX(-3px)}}
-.wboxes{display:flex;align-items:center;gap:8px;font-family:var(--f-mono);font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
-.wboxes i{width:22px;height:22px;border-radius:6px;box-shadow:inset 0 0 0 1.5px currentColor;opacity:.6;transition:opacity .3s}
-.wboxes i.on{opacity:1;background:currentColor;animation:wPop .5s var(--spring)}
-.wboxes span{margin-left:6px;opacity:0;transform:translateX(-6px);transition:opacity .5s .3s,transform .5s .3s}
-.wboxes.win span{opacity:1;transform:none}
-@keyframes wPop{50%{transform:scale(1.3)}}
-.wcalm{position:relative;width:min(64vw,240px);aspect-ratio:1;display:grid;place-items:center}
-.wcalm i{position:absolute;inset:0;border-radius:50%;background:var(--accent);opacity:.16;animation:wCalm 6s ease-in-out infinite}
-.wcalm i:nth-child(2){inset:14%;opacity:.3;animation-delay:-.6s}
-.wcalm i:nth-child(3){inset:30%;opacity:1;animation-delay:-1.2s}
-@keyframes wCalm{0%,100%{transform:scale(.88)}50%{transform:scale(1)}}
 .wfoot{display:grid;gap:22px}
 .wtop,.wbar,.wstage,.wfoot{transition:opacity .6s ease}
 .warm.intro .wtop,.warm.intro .wbar,.warm.intro .wstage,.warm.intro .wfoot{opacity:0;pointer-events:none}
@@ -103,14 +89,6 @@ textarea.scanned,.wchips.scanned{animation:scanFlash 1.2s ease}
 .wintro h1{margin:0;display:grid;justify-items:center;gap:18px}
 .wintro .wwel{font-family:var(--f-mono);font-size:.8rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;opacity:.75;animation:wIntro 1s .1s cubic-bezier(.22,1,.36,1) both}
 .wintro h1{position:relative;color:#121212}
-.wblob{position:absolute;inset:0;overflow:hidden}
-.wblob i{position:absolute;width:min(78vw,460px);aspect-ratio:1;border-radius:50%;animation:wBlob 1.2s cubic-bezier(.22,1,.36,1) both,wFloat 9s ease-in-out 1.2s infinite alternate}
-.wblob i:nth-child(1){background:var(--c-look);left:-26%;top:-14%}
-.wblob i:nth-child(2){background:var(--c-daily);right:-30%;top:4%;animation-delay:.08s,1.3s}
-.wblob i:nth-child(3){background:var(--c-weekly);left:-24%;bottom:-18%;animation-delay:.16s,1.4s}
-.wblob i:nth-child(4){background:var(--c-jumble);right:-26%;bottom:-8%;animation-delay:.24s,1.5s}
-@keyframes wBlob{from{transform:scale(.4);opacity:0}}
-@keyframes wFloat{to{transform:translate(4%,-5%) scale(1.05)}}
 .wintro .wm{font-size:clamp(2.4rem,12.5vw,4.4rem);color:#121212;animation:wIntro 1.1s .25s cubic-bezier(.22,1,.36,1) both}
 .wintro .wm b{color:#121212}
 .wintro .lt-s{background:#fff;color:#121212;animation:ltIn .8s .6s cubic-bezier(.3,1.6,.6,1) both}
@@ -122,7 +100,7 @@ textarea.scanned,.wchips.scanned{animation:scanFlash 1.2s ease}
 .wcopy h1{margin:0;font-weight:800;font-size:clamp(2.3rem,10vw,3.1rem);line-height:.95;letter-spacing:-.04em;text-wrap:balance;animation:fade .55s ease both}
 .wcopy p{margin:0;font-size:1.12rem;line-height:1.38;max-width:30ch;opacity:.88;animation:fade .55s .08s ease both}
 .wgo{height:56px;width:100%;border-radius:14px;font-weight:700;font-size:1.05rem;background:var(--wkey);color:var(--wkink);box-shadow:inset 0 0 0 1.5px #121212;opacity:0;transform:translateY(10px);transition:opacity .45s ease,transform .45s cubic-bezier(.22,1,.36,1)}
-.warm:not(.ink):not(.end) .wgo{background:#121212;color:#fff}
+.warm .wgo{background:#121212;color:#fff}
 .wgo.show{opacity:1;transform:none}
 .wgo:active{scale:.98}
 .wgo:focus-visible{outline:2px solid currentColor;outline-offset:3px}
@@ -2987,7 +2965,7 @@ function results(){
 
 /* ---------- First visit warm-up game ---------- */
 // The first time someone opens spellthings a welcome title fades away into two tiny word games, full screen like a
-// game's start screen: unjumble a word, then fill its gaps until it's learnt. What each round teaches shows once it's won.
+// game's start screen: unjumble a word, then fill in its missing letters. What each round teaches shows once it's won.
 function warmup(){
   onKey=null;app.dataset.view='welcome';let i=0,ready=false,typed=null;
   const key=(c,n)=>`<button type="button" class="wkey" data-c="${c}" style="--i:${n}">${c}</button>`;
@@ -3003,26 +2981,22 @@ function warmup(){
          if(++at===w.length){box.querySelector('.wslots').classList.add('win');win()}};
        box.querySelectorAll('.wkey').forEach(b=>b.onclick=()=>pick(b));
        return k=>{const b=[...box.querySelectorAll('.wkey:not(:disabled)')].find(b=>b.dataset.c===k);b?pick(b):sfx.miss()}}},
-    {c:'var(--c-look)',t:'Fill the gap',b:'Three right answers and the word is learnt.',
-     won:'Learnt. Tricky words come back sooner, so they stick.',
-     play(box,win){const w='because',gaps=[3,1,5],decoys='oiaues';let n=0;
-       box.innerHTML=`<div class="wslots small">${[...w].map((c,k)=>`<i style="--i:${k}" class="on">${c}</i>`).join('')}</div>
-         <div class="wboxes" aria-label="Boxes filled">${gaps.map(()=>'<i></i>').join('')}<span>Learnt</span></div><div class="wkeys"></div>`;
-       const slots=[...box.querySelectorAll('.wslots i')],keys=box.querySelector('.wkeys'),boxes=[...box.querySelectorAll('.wboxes i')];
-       const ask=()=>{const g=gaps[n];slots[g].textContent='';slots[g].classList.remove('on');slots[g].classList.add('gap');
-         keys.innerHTML=shuffle([w[g],...shuffle([...decoys].filter(d=>d!==w[g])).slice(0,2)]).map(key).join('');
-         keys.querySelectorAll('.wkey').forEach(b=>b.onclick=()=>pick(b))};
-       const pick=b=>{if(n>=gaps.length||keys.dataset.wait)return;const g=gaps[n];if(b.dataset.c!==w[g])return nope(b);
-         slots[g].textContent=w[g];slots[g].classList.replace('gap','on');boxes[n].classList.add('on');sfx.step(n*2+2,0);
-         if(++n===gaps.length){keys.classList.add('gone');box.querySelector('.wboxes').classList.add('win');box.querySelector('.wslots').classList.add('win');win()}
-         else{keys.dataset.wait=1;setTimeout(()=>{delete keys.dataset.wait;ask()},RM?0:420)}};
-       ask();
-       return k=>{const b=[...keys.querySelectorAll('.wkey')].find(b=>b.dataset.c===k);b?pick(b):sfx.miss()}}},
-    {c:'var(--c-mix)',t:'Ready when you are',b:'Next, tell us who’s spelling and we’ll pick their words.',end:true}
+    {c:'var(--c-look)',t:'Fill the gaps',b:'Tap the missing letters.',
+     won:'Get a word right three times and it’s learnt. Tricky ones come back sooner.',
+     play(box,win){const w='because',gaps=[1,3,4];let n=0;
+       box.innerHTML=`<div class="wslots small">${[...w].map((c,k)=>gaps.includes(k)?`<i style="--i:${k}" class="gap"></i>`:`<i style="--i:${k}" class="on">${c}</i>`).join('')}</div>
+         <div class="wkeys">${shuffle([...gaps.map(g=>w[g]),'o','i']).map(key).join('')}</div>`;
+       const slots=[...box.querySelectorAll('.wslots i')];
+       // Letters go into the gaps from left to right, like the Gaps game.
+       const pick=b=>{if(n>=gaps.length||b.disabled)return;const g=gaps[n];if(b.dataset.c!==w[g])return nope(b);
+         b.disabled=true;slots[g].textContent=w[g];slots[g].classList.replace('gap','on');sfx.step(n*2,0);
+         if(++n===gaps.length){box.querySelector('.wkeys').classList.add('gone');box.querySelector('.wslots').classList.add('win');win()}};
+       box.querySelectorAll('.wkey').forEach(b=>b.onclick=()=>pick(b));
+       return k=>{const b=[...box.querySelectorAll('.wkey:not(:disabled)')].find(b=>b.dataset.c===k);b?pick(b):sfx.miss()}}}
   ];
-  const total=rounds.length-1;
+  const total=rounds.length;
   app.innerHTML=`<section class="warm" aria-label="Warm-up game">
-    <div class="wintro" id="wintro"><span class="wblob" aria-hidden="true"><i></i><i></i><i></i><i></i></span><h1><span class="wwel">Welcome to</span><span class="wm" aria-label="spellthings"><span class="lt lt-s" aria-hidden="true">s</span><span aria-hidden="true">pell</span><span class="lt lt-t" aria-hidden="true">t</span><b aria-hidden="true">hings</b></span></h1></div>
+    <div class="wintro" id="wintro"><h1><span class="wwel">Welcome to</span><span class="wm" aria-label="spellthings"><span class="lt lt-s" aria-hidden="true">s</span><span aria-hidden="true">pell</span><span class="lt lt-t" aria-hidden="true">t</span><b aria-hidden="true">hings</b></span></h1></div>
     <div class="wtop"><span id="wstep"></span><button type="button" id="wskip">Skip</button></div>
     <div class="wbar" aria-hidden="true">${Array.from({length:total},()=>'<i></i>').join('')}</div>
     <div class="wstage"><div class="wplay" id="wplay"></div></div>
@@ -3030,17 +3004,16 @@ function warmup(){
   </section>`;
   const root=app.querySelector('.warm'),play=root.querySelector('#wplay'),copy=root.querySelector('#wcopy'),go=root.querySelector('#wgo');
   const text=(t,b)=>{copy.innerHTML=`<h1>${t}</h1><p>${b}</p>`};
-  const show=()=>{const r=rounds[i];ready=!!r.end;
-    root.style.setProperty('--wc',r.c);root.classList.toggle('ink',!!r.ink);root.classList.toggle('end',!!r.end);setTimeout(syncTop,RM?0:950);
-    root.querySelector('#wstep').textContent=r.end?'Warm-up done':`Warm-up ${String(i+1).padStart(2,'0')} / ${String(total).padStart(2,'0')}`;
-    root.querySelector('#wskip').hidden=!!r.end;
+  const show=()=>{const r=rounds[i];ready=false;
+    root.style.setProperty('--wc',r.c);setTimeout(syncTop,RM?0:950);
+    root.querySelector('#wstep').textContent=`Warm-up ${String(i+1).padStart(2,'0')} / ${String(total).padStart(2,'0')}`;
     root.querySelectorAll('.wbar i').forEach((d,n)=>d.classList.toggle('on',n<i));
     text(r.t,r.b);play.classList.remove('out');
-    go.textContent=r.end?'Let’s begin':'Continue';go.disabled=!r.end;go.classList.toggle('show',!!r.end);
-    play.innerHTML=r.end?'<div class="wcalm" aria-hidden="true"><i></i><i></i><i></i></div>':'';typed=r.end?null:r.play(play,()=>{ready=true;sfx.win();
+    go.textContent=i===total-1?'Let’s begin':'Continue';go.disabled=true;go.classList.remove('show');
+    play.innerHTML='';typed=r.play(play,()=>{ready=true;sfx.win();
       root.querySelectorAll('.wbar i')[i].classList.add('on');
       setTimeout(()=>{if(!ready)return;text('Nice.',r.won);go.disabled=false;go.classList.add('show');go.focus({preventScroll:true})},RM?0:650)})};
-  const next=()=>{if(!ready)return;ready=false;sfx.soft();if(rounds[i].end)return done();
+  const next=()=>{if(!ready)return;ready=false;sfx.soft();if(i===total-1)return done();
     go.classList.remove('show');go.disabled=true;play.classList.add('out');copy.classList.add('out');
     setTimeout(()=>{copy.classList.remove('out');i++;show()},RM?0:380)};
   const done=()=>{R.toured=true;save();removeEventListener('keydown',keys);welcome()};
