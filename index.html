@@ -1445,8 +1445,6 @@ try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
 // (state "interrupted", not "suspended"), so in-game effects went silent while menu effects, played before
 // any speech, still worked. Resume from any paused state, on every tap and key, and make a fresh one if it was closed.
 function wakeAC(){try{if(AC&&AC.state!=='running'&&AC.state!=='closed')AC.resume().catch(()=>{})}catch(e){}}
-['pointerdown','touchend','keydown'].forEach(ev=>addEventListener(ev,()=>{if(S&&!S.muted)ac()},{capture:true,passive:true}));
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)wakeAC()});
 function ac(){if(S.muted)return null;try{if(!AC||AC.state==='closed')AC=new (window.AudioContext||window.webkitAudioContext)();wakeAC();return AC}catch(e){return null}}
 function tone(f,t=0,d=.12,v=.08,type='sine'){const a=ac();if(!a)return;const o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.setValueAtTime(f,a.currentTime+t);
   g.gain.setValueAtTime(0,a.currentTime+t);g.gain.linearRampToValueAtTime(v,a.currentTime+t+.008);g.gain.exponentialRampToValueAtTime(.0001,a.currentTime+t+d);
@@ -1514,9 +1512,45 @@ const Speech=(()=>{
   }
   function prefetch(text){if(!nativeOK())buffer(text).catch(()=>{})}
   const info=()=>({route,lastErr,nativeBroken});
-  return {speak,stop,warm,prefetch,unlock:ctx,info};
+  // After the page comes back from another app: drop the (likely dead) audio context so the next one is
+  // fresh, clear any stuck device-voice queue, and give the device voice another chance.
+  function reset(){stop();try{actx&&actx.close().catch(()=>{})}catch(e){}actx=null;nativeBroken=false}
+  return {speak,stop,warm,prefetch,unlock:ctx,reset,info};
 })();
-['pointerdown','touchend','keydown'].forEach(ev=>document.addEventListener(ev,()=>Speech.unlock(),{capture:true,passive:true}));
+/* ---------- keeping sound alive on iPhones and iPads ----------
+   Two things silenced everything on iOS:
+   1. Leaving for another app. iOS interrupts the page's audio, and when you come back the old audio
+      contexts often stay dead (resume() fails, or says "running" but plays nothing) and the device voice
+      can be left stuck. So once the page has been hidden, the next tap throws the old contexts away and
+      builds fresh ones, and clears the voice queue.
+   2. The silent switch. Web Audio follows the ringer switch unless the page is in a "playback" session.
+      navigator.audioSession asks for that, but it isn't honoured everywhere, so we also loop a moment of
+      silence through an <audio> element while the page is open: a playing media element moves the whole
+      page into the playback session, which is what lets the effects and words through on silent. */
+const IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+let audioStale=false,keepAlive=null;
+function silentWav(){const n=4410,b=new ArrayBuffer(44+n*2),v=new DataView(b),w=(o,t)=>{for(let i=0;i<t.length;i++)v.setUint8(o+i,t.charCodeAt(i))};
+  w(0,'RIFF');v.setUint32(4,36+n*2,true);w(8,'WAVE');w(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);
+  v.setUint32(24,44100,true);v.setUint32(28,88200,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,n*2,true);
+  return URL.createObjectURL(new Blob([b],{type:'audio/wav'}))}
+function startKeepAlive(){if(!IOS||document.hidden)return;try{
+  if(!keepAlive){keepAlive=document.createElement('audio');keepAlive.src=silentWav();keepAlive.loop=true;keepAlive.preload='auto';
+    keepAlive.setAttribute('playsinline','');keepAlive.setAttribute('x-webkit-airplay','deny');keepAlive.disableRemotePlayback=true}
+  if(keepAlive.paused)keepAlive.play().catch(()=>{})}catch(e){}}
+function audioAway(){audioStale=true;try{keepAlive&&keepAlive.pause()}catch(e){}}
+function audioGesture(){
+  try{if(navigator.audioSession&&navigator.audioSession.type!=='playback')navigator.audioSession.type='playback'}catch(e){}
+  startKeepAlive();
+  if(audioStale){audioStale=false;
+    try{AC&&AC.close().catch(()=>{})}catch(e){}AC=null;
+    Speech.reset()}
+  if(S&&!S.muted)ac();
+  Speech.unlock();
+}
+['pointerdown','touchend','keydown'].forEach(ev=>addEventListener(ev,audioGesture,{capture:true,passive:true}));
+document.addEventListener('visibilitychange',()=>{if(document.hidden)audioAway();else wakeAC()});
+addEventListener('pagehide',audioAway);
+addEventListener('pageshow',e=>{if(e.persisted)audioStale=true});
 try{'speechSynthesis' in window&&speechSynthesis.getVoices()}catch(e){}
 const canSpeak=true;
 function say(w,row,btn){
