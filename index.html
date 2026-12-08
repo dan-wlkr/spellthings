@@ -52,7 +52,7 @@ textarea.scanned,.wchips.scanned{animation:scanFlash 1.2s ease}
 @keyframes scanFlash{0%{box-shadow:0 0 0 3px color-mix(in srgb,var(--good) 55%,transparent)}100%{box-shadow:0 0 0 3px transparent}}
 
 
-/* ---------- First visit tour ---------- */
+/* ---------- First visit warm-up game ---------- */
 .onb .wcard{gap:24px;max-width:460px}
 .onb-top{display:flex;align-items:center;justify-content:space-between}
 .onb-top .linkbtn{margin:0;font-size:.95rem;color:var(--muted);text-decoration:none}
@@ -60,54 +60,54 @@ textarea.scanned,.wchips.scanned{animation:scanFlash 1.2s ease}
 .onb-stage{--oc:var(--brand);position:relative;height:250px;border-radius:28px;background:var(--oc);box-shadow:0 8px 0 color-mix(in srgb,var(--oc) 70%,#000);margin-bottom:8px;overflow:hidden;display:grid;place-items:center;transition:background .45s ease,box-shadow .45s ease;touch-action:pan-y;user-select:none}
 .onb-stage::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 20% 15%,rgba(255,255,255,.22),transparent 45%),radial-gradient(circle at 85% 90%,rgba(0,0,0,.12),transparent 50%);pointer-events:none}
 .onb-art{position:relative;display:grid;place-items:center;gap:14px;animation:onbIn .5s cubic-bezier(.22,1,.36,1) both}
-.onb-art.back{animation-name:onbBack}
+.onb-art{position:relative;display:grid;place-items:center;gap:14px;animation:onbIn .5s cubic-bezier(.22,1,.36,1) both}
 @keyframes onbIn{from{opacity:0;transform:translateX(40px)}}
-@keyframes onbBack{from{opacity:0;transform:translateX(-40px)}}
 .onb-copy{display:grid;gap:10px;text-align:center;min-height:9.6em;align-content:start}
 .onb .pill{width:100%;max-width:340px}
+.onb .pill:disabled{opacity:.45;cursor:default;transform:none}
+.onb .pill.wu-go{animation:readyPop .5s var(--spring)}
 .onb-copy h1{margin:0;font-size:clamp(1.7rem,5.5vw,2.2rem);letter-spacing:-.035em;line-height:1.08}
 .onb-copy p{margin:0;color:var(--muted);font-size:1.05rem;line-height:1.45}
 .onb-copy>*{animation:fade .45s ease both}.onb-copy p{animation-delay:.06s}
 .onb-foot{display:grid;gap:18px;justify-items:center}
 .onb-dots{display:flex;gap:8px}
-.onb-dots button{width:10px;height:10px;border-radius:5px;background:var(--line-2);transition:width .3s var(--spring),background .3s}
-.onb-dots button.on{width:28px;background:var(--brand)}
-/* slide 1: the four games */
-.og{display:grid;grid-template-columns:repeat(4,64px);gap:12px}
-.og span{width:64px;height:68px;border-radius:18px;display:grid;place-items:center;box-shadow:inset 0 -6px 0 rgba(0,0,0,.2),0 6px 14px rgba(10,20,80,.18);animation:tileIn .55s var(--spring) both;animation-delay:calc(var(--i)*90ms + .1s);transform:rotate(var(--r))}
-.og span .gicon{width:46px;height:46px}
-.og-word{font-family:var(--f-word);font-weight:700;font-size:2rem;color:#fff;display:flex;gap:6px}
-.og-word i{font-style:normal;display:grid;place-items:center;width:38px;height:44px;line-height:1;padding-bottom:5px;box-sizing:border-box;border-radius:11px;background:#fff;color:#1b1e3c;box-shadow:inset 0 -4px 0 rgba(0,0,0,.12);animation:ltIn .45s var(--spring) both;animation-delay:calc(var(--i)*60ms + .45s)}
-/* slide 2: three boxes */
-.ob{display:grid;gap:16px;justify-items:center}
+.onb-dots i{width:10px;height:10px;border-radius:5px;background:var(--line-2);transition:width .3s var(--spring),background .3s}
+.onb-dots i.on{width:28px;background:var(--brand)}
+.onb-dots i.done{background:var(--good)}
+/* the warm-up game */
+.wu{display:grid;justify-items:center;gap:18px}
+.wu-slots{display:flex;gap:6px}
+.wu-slots i{font-style:normal;font-family:var(--f-word);font-weight:700;font-size:2rem;display:grid;place-items:center;width:42px;height:48px;line-height:1;padding-bottom:5px;box-sizing:border-box;border-radius:12px;background:rgba(255,255,255,.22);box-shadow:inset 0 0 0 2px rgba(255,255,255,.55);color:#1b1e3c}
+.wu-slots i.on{background:#fff;box-shadow:inset 0 -4px 0 rgba(0,0,0,.12);animation:ltIn .35s var(--spring) both}
+.wu-tiles{display:flex;gap:10px;min-height:56px}
+.wu-t{font-family:var(--f-word);font-weight:700;font-size:1.8rem;width:50px;height:56px;padding:0 0 6px;border:0;border-radius:14px;background:#fff;color:#1b1e3c;cursor:pointer;box-shadow:inset 0 -5px 0 rgba(0,0,0,.14),0 6px 14px rgba(10,20,80,.18);animation:tileIn .45s var(--spring) both;animation-delay:calc(var(--i)*70ms);transition:transform .15s var(--spring),opacity .2s}
+.wu-t:hover{transform:translateY(-3px) rotate(-3deg)}
+.wu-t:active{transform:scale(.94)}
+.wu-t:disabled{opacity:0;transform:scale(.6);pointer-events:none}
+.wu-t.nope{animation:wuNope .4s ease}
+@keyframes wuNope{20%,60%{transform:translateX(-7px) rotate(-4deg)}40%,80%{transform:translateX(7px) rotate(4deg)}}
 .ob-card{display:flex;align-items:center;gap:18px;padding:16px 20px;border-radius:20px;background:#fff;box-shadow:inset 0 -5px 0 rgba(0,0,0,.08),0 10px 24px rgba(0,40,30,.2)}
-.ob-card b{font-family:var(--f-word);font-size:1.9rem;color:#1b1e3c}
+.ob-card b{font-family:var(--f-word);font-size:1.9rem;color:#1b1e3c;min-width:5.2ch}
+.ob-card u{text-decoration:none;color:var(--brand)}
 .ob-box{display:flex;gap:6px}
-.ob-box i{width:26px;height:26px;border-radius:8px;box-shadow:inset 0 0 0 2px #dfe3ee;animation:boxFill .4s var(--spring) both;animation-delay:calc(var(--i)*.55s + .5s)}
+.ob-box i{width:26px;height:26px;border-radius:8px;box-shadow:inset 0 0 0 2px #dfe3ee}
+.ob-box i.on{animation:boxFill .4s var(--spring) both}
 @keyframes boxFill{from{background:transparent;transform:scale(1)}50%{transform:scale(1.25)}to{background:#1ea870;box-shadow:none;transform:none}}
-.ob-tag{font-weight:800;color:#1b1e3c;font-size:1.05rem;display:flex;align-items:center;gap:8px;animation:fade .4s ease both;animation-delay:2.2s}
+.ob-tag{font-weight:800;color:#1b1e3c;font-size:1.05rem;display:flex;align-items:center;gap:8px;min-height:56px;animation:fade .4s ease both}
+.ob-tag[hidden]{display:none}
 .ob-tag svg{width:22px;height:22px}
-/* slide 3: stars and levels */
-.os{display:grid;justify-items:center;gap:14px}
-.os-star{width:96px;height:96px;display:grid;place-items:center;border-radius:28px;background:#1b1e3c;box-shadow:inset 0 -6px 0 rgba(0,0,0,.35),0 10px 24px rgba(80,50,0,.25);animation:badgeIn .6s var(--spring) both,badgeBob 3s ease-in-out 1s infinite}
-.os-star svg{width:58px;height:58px}
-.os-plus{position:absolute;top:2px;right:-26px;font-weight:900;font-size:1.4rem;color:#1b1e3c;animation:plusUp 1.6s ease-out .6s infinite}
-@keyframes plusUp{0%{opacity:0;transform:translateY(10px) scale(.8)}20%{opacity:1;transform:none}80%{opacity:1}100%{opacity:0;transform:translateY(-14px)}}
-.os-chips{display:flex;gap:8px;animation:fade .45s ease both;animation-delay:.4s}
+.wu-star{width:96px;height:96px;display:grid;place-items:center;border:0;padding:0;border-radius:28px;background:#1b1e3c;color:var(--c-daily);cursor:pointer;box-shadow:inset 0 -6px 0 rgba(0,0,0,.35),0 10px 24px rgba(80,50,0,.25);animation:badgeIn .6s var(--spring) both,wuHop 1.8s ease-in-out 1s infinite}
+.wu-star svg{width:58px;height:58px}
+.wu-star.got{animation:badgeIn .6s var(--spring) both;cursor:default}
+@keyframes wuHop{0%,60%,100%{transform:none}70%{transform:translate(-22px,-14px) rotate(-10deg)}85%{transform:translate(18px,-8px) rotate(8deg)}}
+.os-chips{display:flex;gap:8px;animation:fade .45s ease both}
+.os-chips[hidden]{display:none}
 .os-chips span{padding:8px 14px;border-radius:12px;background:rgba(27,30,60,.92);color:#fff;font-weight:800;font-size:.95rem;display:flex;align-items:center;gap:6px}
-/* slide 4: class lists */
-.oc{display:grid;justify-items:center;gap:14px}
-.oc-code{font-weight:800;letter-spacing:.14em;font-size:1.3rem;padding:10px 18px;border-radius:14px;background:#fff;color:#1b1e3c;box-shadow:inset 0 -5px 0 rgba(0,0,0,.1);font-variant-numeric:slashed-zero;animation:tileIn .5s var(--spring) both;--r:-3deg;transform:rotate(-3deg)}
-.oc-list{width:230px;padding:14px 16px;border-radius:18px;background:rgba(255,255,255,.96);box-shadow:0 10px 24px rgba(30,10,80,.25);display:grid;gap:8px;animation:onbDrop .55s var(--spring) both;animation-delay:.35s}
-.oc-list>div{display:flex;justify-content:space-between;align-items:center;font-weight:800;color:#1b1e3c}
-.oc-list em{font-style:normal;font-size:.75rem;font-weight:800;color:#1b1e3c;background:#1ea870;padding:3px 8px;border-radius:999px;animation:ltIn .4s var(--spring) both;animation-delay:.9s}
-.oc-list p{margin:0;display:flex;flex-wrap:wrap;gap:6px}
-.oc-list p span{font-family:var(--f-word);font-weight:700;padding:3px 9px;border-radius:9px;background:#eef0f7;color:#1b1e3c}
-@keyframes onbDrop{from{opacity:0;transform:translateY(-24px) scale(.94)}}
+.os-chips svg{width:16px;height:16px}
 .welcome .tourlink{justify-self:center;margin:0;font-size:.95rem;color:var(--muted);text-decoration:none}
 .welcome .tourlink:hover{color:var(--brand)}
-@media (min-width:900px){.onb-stage{height:290px}.og{grid-template-columns:repeat(4,76px)}.og span{width:76px;height:80px}.og span .gicon{width:54px;height:54px}}
-@media (max-width:380px){.og{grid-template-columns:repeat(4,58px);gap:9px}.og span{width:58px;height:62px}}
+@media (min-width:900px){.onb-stage{height:290px}}
+@media (max-width:380px){.wu-t{width:44px;height:50px;font-size:1.6rem}.wu-tiles{gap:7px}.wu-slots i{width:36px;height:44px}}
 
 /* ---------- hub ---------- */
 .masthead{display:flex;justify-content:space-between;align-items:center;padding-block:14px;border-bottom:1px solid var(--line)}
@@ -1008,7 +1008,6 @@ li.wk.xed{list-style:none;border-radius:0;box-shadow:none;padding:16px}
 .forkids .chip{gap:8px;padding:7px 14px 7px 7px}
 .forkids .chip .av,.forkids .chip.on .av{width:26px;height:26px;font-size:.85rem;color:var(--avink,#fff);opacity:1}
 .forkids .chip{color:var(--ink)}.forkids .chip.on{color:var(--bg)}
-.oc-code.oc-new{letter-spacing:.02em}
 .opt{text-transform:none;letter-spacing:0;font-weight:600;color:var(--muted);margin-left:4px}
 .welcome .jmsg:empty{display:none}
 @media (min-width:900px){.welcome .wcard{gap:36px}.welcome .kidform{gap:30px}}
@@ -1136,10 +1135,10 @@ html.splashing,html.splashing body{background:var(--top)}#topband{position:fixed
 /* Safari on iOS 26 ignores theme-color and tints the status bar from a sticky or fixed bar at the top,
    so the game bar sticks to the top edge like the main bar does. */
 .gbar::before,.gbar::after{display:none}
-.cc,.feature,.glist .sq,.og span,.pill,.icon-btn,.nowcard,.chip-lv,.lbadge,.asktile,.nl-plus,.score-chip,.pchip,.kidchip,.av,.listnudge,.newlist,.yrnudge{box-shadow:none!important;filter:none}
+.cc,.feature,.glist .sq,.pill,.icon-btn,.nowcard,.chip-lv,.lbadge,.asktile,.nl-plus,.score-chip,.pchip,.kidchip,.av,.listnudge,.newlist,.yrnudge{box-shadow:none!important;filter:none}
 .cc,.feature{border-radius:14px;margin-bottom:0;outline:1.5px solid var(--ink);outline-offset:-1.5px}
 .cc{color:#121212}.cc.weekly .dots5 i,.cc.daily .dots5 i{background:rgba(18,18,18,.18)}.cc .dots5 i.on{background:#121212}
-.glist .sq,.og span{border-radius:12px;outline:1.5px solid var(--ink);outline-offset:-1.5px}
+.glist .sq{border-radius:12px;outline:1.5px solid var(--ink);outline-offset:-1.5px}
 .pill{border-radius:10px}.k{border-radius:8px}
 .pill.outline{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)!important}
 .feature .pill.on-c{background:var(--accent);color:#121212}
@@ -2964,50 +2963,77 @@ function results(){
   app.querySelector('#hm').onclick=home;app.querySelector('#x').onclick=home;
 }
 
-/* ---------- First visit tour ---------- */
-// Four quick slides the first time someone opens spellthings, then on to setting up the first child.
-function onboard(){
-  onKey=null;app.dataset.view='welcome';let i=0,dir=1;
-  const W='#1b1e3c';
-  const slides=[
-    {c:'var(--c-mix)',t:'Spelling, made into games',b:'Four quick games that each practise the same words a different way.',
-     art:()=>`<div class="og">${['look','jumble','gaps','hear'].map((k,n)=>`<span style="--i:${n};--r:${[-6,4,-3,6][n]}deg;background:${GAMES[k].c};color:${gInk(k)}">${gicon(k)}</span>`).join('')}</div>
-       <div class="og-word">${[...'spell'].map((l,n)=>`<i style="--i:${n}">${l}</i>`).join('')}</div>`},
-    {c:'var(--c-gaps)',t:'Words that stick',b:'Each right answer fills a box. Three full boxes and the word is learnt. Tricky words come back sooner.',
-     art:()=>`<div class="ob"><div class="ob-card"><b>because</b><span class="ob-box">${[0,1,2].map(n=>`<i style="--i:${n}"></i>`).join('')}</span></div>
-       <span class="ob-tag">${tickI}Learnt</span></div>`},
-    {c:'var(--c-daily)',t:'Stars, levels and streaks',b:'Earn stars for every new word, a Daily Challenge to keep the streak going and a Weekly Challenge to finish.',
-     art:()=>`<div class="os"><div style="position:relative"><div class="os-star">${starI}</div><span class="os-plus">+1</span></div>
-       <div class="os-chips"><span>Level 3</span><span>${starI}48</span><span>5 day streak</span></div></div>`},
-    SCHOOLS?{c:'var(--c-hear)',t:'School spellings, sorted',b:'Teachers set the week’s list once. Families join with a class code and it turns up by itself.',
-     art:()=>`<div class="oc"><span class="oc-code">OTTER42</span><div class="oc-list"><div>This week<em>New</em></div><p>${['because','heart','caught','famous'].map(w=>`<span>${w}</span>`).join('')}</p></div></div>`}
-    :{c:'var(--c-hear)',t:'Their spellings, in a minute',b:'Type in the list that came home from school. It turns into games straight away, for each of your children.',
-     art:()=>`<div class="oc"><span class="oc-code oc-new">+ New list</span><div class="oc-list"><div>This week<em>New</em></div><p>${['because','heart','caught','famous'].map(w=>`<span>${w}</span>`).join('')}</p></div></div>`}
+/* ---------- First visit warm-up game ---------- */
+// The first time someone opens spellthings they play three tiny rounds instead of reading a tour:
+// unjumble a word, fill the gaps to make a word stick, then catch a star. Then on to setting up the first child.
+function warmup(){
+  onKey=null;app.dataset.view='welcome';let i=0,ready=false;
+  const tile=(c,n)=>`<button type="button" class="wu-t" data-c="${c}" style="--i:${n}">${c}</button>`;
+  const nope=el=>{sfx.miss();el.classList.remove('nope');void el.offsetWidth;el.classList.add('nope')};
+  const pop=el=>{if(RM)return;const r=el.getBoundingClientRect();FX.burst(r.left+r.width/2,r.top+r.height/2,40)};
+  const rounds=[
+    {c:'var(--c-jumble)',t:'Unjumble the word',b:'Tap the letters in the right order. Every game practises your words a different way.',
+     play(stage,win){const w='spell';let at=0;
+       let mix=shuffle([...w]);while(mix.join('')===w)mix=shuffle([...w]);
+       stage.innerHTML=`<div class="wu"><div class="wu-slots">${[...w].map(()=>'<i></i>').join('')}</div>
+         <div class="wu-tiles">${mix.map(tile).join('')}</div></div>`;
+       const slots=[...stage.querySelectorAll('.wu-slots i')];
+       const pick=b=>{if(!b||b.disabled||at>=w.length)return;
+         if(b.dataset.c!==w[at])return nope(b);
+         b.disabled=true;slots[at].textContent=w[at];slots[at].classList.add('on');sfx.step(at,0);at++;
+         if(at===w.length){pop(stage.querySelector('.wu-slots'));win()}};
+       stage.querySelectorAll('.wu-t').forEach(b=>b.onclick=()=>pick(b));
+       return k=>{const b=[...stage.querySelectorAll('.wu-t:not(:disabled)')].find(b=>b.dataset.c===k);b?pick(b):sfx.miss()}}},
+    {c:'var(--c-gaps)',t:'Words that stick',b:'Fill the gap. Each right answer fills a box, and three full boxes means the word is learnt.',
+     play(stage,win){const w='because',gaps=[3,1,5],decoys=['o','i','a','u','e','s'];let n=0;
+       stage.innerHTML=`<div class="wu"><div class="ob-card"><b class="wu-word"></b><span class="ob-box">${gaps.map(()=>'<i></i>').join('')}</span></div>
+         <div class="wu-tiles" id="wuch"></div><span class="ob-tag" hidden>${tickI}Learnt</span></div>`;
+       const word=stage.querySelector('.wu-word'),ch=stage.querySelector('#wuch'),boxes=[...stage.querySelectorAll('.ob-box i')];
+       const ask=()=>{const g=gaps[n],right=w[g];
+         word.innerHTML=[...w].map((c,k)=>k===g?'<u>_</u>':c).join('');
+         const opts=shuffle([right,...shuffle(decoys.filter(d=>d!==right)).slice(0,2)]);
+         ch.innerHTML=opts.map(tile).join('');
+         ch.querySelectorAll('.wu-t').forEach(b=>b.onclick=()=>pick(b))};
+       const pick=b=>{if(!b||n>=gaps.length)return;
+         if(b.dataset.c!==w[gaps[n]])return nope(b);
+         word.innerHTML=w;boxes[n].classList.add('on');sfx.step(n*2,0);n++;
+         if(n===gaps.length){ch.remove();stage.querySelector('.ob-tag').hidden=false;pop(stage.querySelector('.ob-card'));win()}
+         else setTimeout(ask,RM?0:450)};
+       ask();
+       return k=>{const b=[...ch.querySelectorAll('.wu-t')].find(b=>b.dataset.c===k);b?pick(b):sfx.miss()}}},
+    {c:'var(--c-daily)',t:'Catch your star',b:'Every new word earns a star. Stars take you up the levels, and a Daily Challenge keeps the streak going.',
+     play(stage,win){let got=false;
+       stage.innerHTML=`<div class="wu"><button type="button" class="wu-star" aria-label="Catch the star">${starI}</button>
+         <div class="os-chips" hidden><span>Level 1</span><span>${starI}<b id="wun">0</b></span><span>1 day streak</span></div></div>`;
+       const st=stage.querySelector('.wu-star');
+       const grab=()=>{if(got)return;got=true;st.classList.add('got');stage.querySelector('#wun').textContent='1';
+         stage.querySelector('.os-chips').hidden=false;pop(st);win()};
+       st.onclick=grab;return grab}}
   ];
   app.innerHTML=`<section class="welcome onb"><div class="wcard">
     <div class="onb-top fade"><div class="wordmark"><span class="wm" aria-label="spellthings"><span class="lt lt-s" aria-hidden="true">s</span><span aria-hidden="true">pell</span><span class="lt lt-t" aria-hidden="true">t</span><b aria-hidden="true">hings</b></span></div><button class="linkbtn" id="oskip">Skip</button></div>
-    <div class="onb-stage fade" id="ostage" aria-hidden="true"></div>
+    <div class="onb-stage fade" id="ostage"></div>
     <div class="onb-copy" id="ocopy" aria-live="polite"></div>
-    <div class="onb-foot fade"><div class="onb-dots" role="tablist" aria-label="Tour">${slides.map((_,n)=>`<button role="tab" aria-label="Slide ${n+1} of ${slides.length}" data-n="${n}"></button>`).join('')}</div>
-      <button class="pill" id="onext">Next</button></div>
+    <div class="onb-foot fade"><div class="onb-dots" aria-hidden="true">${rounds.map(()=>'<i></i>').join('')}</div>
+      <button class="pill" id="onext" disabled>Next</button></div>
   </div></section>`;
-  const stage=app.querySelector('#ostage'),copy=app.querySelector('#ocopy'),next=app.querySelector('#onext');
-  const show=()=>{const sl=slides[i];stage.style.setProperty('--oc',sl.c);
-    stage.innerHTML=`<div class="onb-art ${dir<0?'back':''}">${sl.art()}</div>`;
-    copy.innerHTML=`<h1>${sl.t}</h1><p>${sl.b}</p>`;
-    app.querySelectorAll('.onb-dots button').forEach((b,n)=>{b.classList.toggle('on',n===i);b.setAttribute('aria-selected',n===i)});
-    next.textContent=i===slides.length-1?'Get started':'Next';};
-  const go=n=>{if(n<0||n===i)return;if(n>=slides.length)return done();dir=n>i?1:-1;i=n;sfx.soft();show()};
-  const done=()=>{R.toured=true;save();removeEventListener('keydown',keys);sfx.win();welcome()};
+  const stage=app.querySelector('#ostage'),copy=app.querySelector('#ocopy'),next=app.querySelector('#onext');let typed=null;
+  const show=()=>{const r=rounds[i];ready=false;stage.style.setProperty('--oc',r.c);
+    copy.innerHTML=`<h1>${r.t}</h1><p>${r.b}</p>`;
+    app.querySelectorAll('.onb-dots i').forEach((d,n)=>{d.classList.toggle('on',n===i);d.classList.toggle('done',n<i)});
+    next.disabled=true;next.textContent=i===rounds.length-1?'Get started':'Next';
+    const box=document.createElement('div');box.className='onb-art';stage.replaceChildren(box);
+    typed=r.play(box,()=>{ready=true;sfx.win();setTimeout(()=>{if(!ready)return;next.disabled=false;next.classList.add('wu-go');next.focus({preventScroll:true})},RM?0:500)})};
+  const go=()=>{if(!ready)return;next.classList.remove('wu-go');if(++i>=rounds.length)return done();sfx.soft();show()};
+  const done=()=>{R.toured=true;save();removeEventListener('keydown',keys);welcome()};
   const keys=e=>{if(app.dataset.view!=='welcome'||!app.querySelector('.onb')){removeEventListener('keydown',keys);return}
-    if(e.key==='ArrowRight')go(i+1);else if(e.key==='ArrowLeft')go(i-1)};
+    if(e.metaKey||e.ctrlKey||e.altKey)return;
+    if(e.key==='Enter'&&ready&&document.activeElement!==next){e.preventDefault();go();return}
+    // Letters can be typed on a keyboard, and any letter key catches the star.
+    if(!ready&&typed&&/^[a-z]$/i.test(e.key))typed(e.key.toLowerCase())};
   addEventListener('keydown',keys);
-  next.onclick=()=>go(i+1);
+  next.onclick=go;
   app.querySelector('#oskip').onclick=done;
-  app.querySelectorAll('.onb-dots button').forEach(b=>b.onclick=()=>go(+b.dataset.n));
-  // Swipe between slides on a phone.
-  let x0=null;stage.onpointerdown=e=>{x0=e.clientX};
-  stage.onpointerup=e=>{if(x0==null)return;const dx=e.clientX-x0;x0=null;if(Math.abs(dx)>40)go(dx<0?i+1:i-1)};
   show();
 }
 
@@ -3029,8 +3055,8 @@ function welcome(){
       <button class="role" id="rfam"><span class="rtile" aria-hidden="true">${starI}</span><span><b>For my child</b><small>Spelling games, stars and their school lists</small></span>${chevI}</button>
       <button class="role" id="rteach"><span class="rtile t" aria-hidden="true">${listsI}</span><span><b>I’m a teacher</b><small>Set weekly spellings for your class</small></span>${chevI}</button>
     </div>
-    <button class="linkbtn tourlink fade" id="rtour">How spellthings works</button></div></section>`;
-  app.querySelector('#rtour').onclick=()=>{sfx.soft();onboard()};
+    <button class="linkbtn tourlink fade" id="rtour">Play the warm-up game</button></div></section>`;
+  app.querySelector('#rtour').onclick=()=>{sfx.soft();warmup()};
   app.querySelector('#rfam').onclick=()=>{sfx.soft();delete R.mode;save();fromWelcome(kidReady?home:welcomeKid)};
   app.querySelector('#rteach').onclick=()=>{sfx.soft();R.mode='teacher';delete R.setup;save();fromWelcome(teacherHome)};
   
@@ -3441,8 +3467,8 @@ const queueTop=()=>{if(!topQ)topQ=requestAnimationFrame(syncTop)};
 new MutationObserver(queueTop).observe(document.body,{childList:true,subtree:true});
 new MutationObserver(()=>{queueTop();setTimeout(syncTop,500)}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>setTimeout(syncTop,50));
-// Returning families go straight to the games; first visits get the tour.
-if(R.toured)welcome();else onboard();
+// Returning families go straight to the games; first visits play the warm-up game.
+if(R.toured)welcome();else warmup();
 })();
 
 </script>
