@@ -52,62 +52,81 @@ textarea.scanned,.wchips.scanned{animation:scanFlash 1.2s ease}
 @keyframes scanFlash{0%{box-shadow:0 0 0 3px color-mix(in srgb,var(--good) 55%,transparent)}100%{box-shadow:0 0 0 3px transparent}}
 
 
-/* ---------- First visit warm-up game ---------- */
-.onb .wcard{gap:24px;max-width:460px}
-.onb-top{display:flex;align-items:center;justify-content:space-between}
-.onb-top .linkbtn{margin:0;font-size:.95rem;color:var(--muted);text-decoration:none}
-.onb-top .linkbtn:hover{color:var(--brand)}
-.onb-stage{--oc:var(--brand);position:relative;height:250px;border-radius:28px;background:var(--oc);box-shadow:0 8px 0 color-mix(in srgb,var(--oc) 70%,#000);margin-bottom:8px;overflow:hidden;display:grid;place-items:center;transition:background .45s ease,box-shadow .45s ease;touch-action:pan-y;user-select:none}
-.onb-stage::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 20% 15%,rgba(255,255,255,.22),transparent 45%),radial-gradient(circle at 85% 90%,rgba(0,0,0,.12),transparent 50%);pointer-events:none}
-.onb-art{position:relative;display:grid;place-items:center;gap:14px;animation:onbIn .5s cubic-bezier(.22,1,.36,1) both}
-.onb-art{position:relative;display:grid;place-items:center;gap:14px;animation:onbIn .5s cubic-bezier(.22,1,.36,1) both}
-@keyframes onbIn{from{opacity:0;transform:translateX(40px)}}
-.onb-copy{display:grid;gap:10px;text-align:center;min-height:9.6em;align-content:start}
-.onb .pill{width:100%;max-width:340px}
-.onb .pill:disabled{opacity:.45;cursor:default;transform:none}
-.onb .pill.wu-go{animation:readyPop .5s var(--spring)}
-.onb-copy h1{margin:0;font-size:clamp(1.7rem,5.5vw,2.2rem);letter-spacing:-.035em;line-height:1.08}
-.onb-copy p{margin:0;color:var(--muted);font-size:1.05rem;line-height:1.45}
-.onb-copy>*{animation:fade .45s ease both}.onb-copy p{animation-delay:.06s}
-.onb-foot{display:grid;gap:18px;justify-items:center}
-.onb-dots{display:flex;gap:8px}
-.onb-dots i{width:10px;height:10px;border-radius:5px;background:var(--line-2);transition:width .3s var(--spring),background .3s}
-.onb-dots i.on{width:28px;background:var(--brand)}
-.onb-dots i.done{background:var(--good)}
-/* the warm-up game */
-.wu{display:grid;justify-items:center;gap:18px}
-.wu-slots{display:flex;gap:6px}
-.wu-slots i{font-style:normal;font-family:var(--f-word);font-weight:700;font-size:2rem;display:grid;place-items:center;width:42px;height:48px;line-height:1;padding-bottom:5px;box-sizing:border-box;border-radius:12px;background:rgba(255,255,255,.22);box-shadow:inset 0 0 0 2px rgba(255,255,255,.55);color:#1b1e3c}
-.wu-slots i.on{background:#fff;box-shadow:inset 0 -4px 0 rgba(0,0,0,.12);animation:ltIn .35s var(--spring) both}
-.wu-tiles{display:flex;gap:10px;min-height:56px}
-.wu-t{font-family:var(--f-word);font-weight:700;font-size:1.8rem;width:50px;height:56px;padding:0 0 6px;border:0;border-radius:14px;background:#fff;color:#1b1e3c;cursor:pointer;box-shadow:inset 0 -5px 0 rgba(0,0,0,.14),0 6px 14px rgba(10,20,80,.18);animation:tileIn .45s var(--spring) both;animation-delay:calc(var(--i)*70ms);transition:transform .15s var(--spring),opacity .2s}
-.wu-t:hover{transform:translateY(-3px) rotate(-3deg)}
-.wu-t:active{transform:scale(.94)}
-.wu-t:disabled{opacity:0;transform:scale(.6);pointer-events:none}
-.wu-t.nope{animation:wuNope .4s ease}
-@keyframes wuNope{20%,60%{transform:translateX(-7px) rotate(-4deg)}40%,80%{transform:translateX(7px) rotate(4deg)}}
-.ob-card{display:flex;align-items:center;gap:18px;padding:16px 20px;border-radius:20px;background:#fff;box-shadow:inset 0 -5px 0 rgba(0,0,0,.08),0 10px 24px rgba(0,40,30,.2)}
-.ob-card b{font-family:var(--f-word);font-size:1.9rem;color:#1b1e3c;min-width:5.2ch}
-.ob-card u{text-decoration:none;color:var(--brand)}
-.ob-box{display:flex;gap:6px}
-.ob-box i{width:26px;height:26px;border-radius:8px;box-shadow:inset 0 0 0 2px #dfe3ee}
-.ob-box i.on{animation:boxFill .4s var(--spring) both}
-@keyframes boxFill{from{background:transparent;transform:scale(1)}50%{transform:scale(1.25)}to{background:#1ea870;box-shadow:none;transform:none}}
-.ob-tag{font-weight:800;color:#1b1e3c;font-size:1.05rem;display:flex;align-items:center;gap:8px;min-height:56px;animation:fade .4s ease both}
-.ob-tag[hidden]{display:none}
-.ob-tag svg{width:22px;height:22px}
-.wu-star{width:96px;height:96px;display:grid;place-items:center;border:0;padding:0;border-radius:28px;background:#1b1e3c;color:var(--c-daily);cursor:pointer;box-shadow:inset 0 -6px 0 rgba(0,0,0,.35),0 10px 24px rgba(80,50,0,.25);animation:badgeIn .6s var(--spring) both,wuHop 1.8s ease-in-out 1s infinite}
-.wu-star svg{width:58px;height:58px}
-.wu-star.got{animation:badgeIn .6s var(--spring) both;cursor:default}
-@keyframes wuHop{0%,60%,100%{transform:none}70%{transform:translate(-22px,-14px) rotate(-10deg)}85%{transform:translate(18px,-8px) rotate(8deg)}}
-.os-chips{display:flex;gap:8px;animation:fade .45s ease both}
-.os-chips[hidden]{display:none}
-.os-chips span{padding:8px 14px;border-radius:12px;background:rgba(27,30,60,.92);color:#fff;font-weight:800;font-size:.95rem;display:flex;align-items:center;gap:6px}
-.os-chips svg{width:16px;height:16px}
+/* ---------- First visit warm-up game ----------
+   Full screen in a game's colour, like a start screen: outlined keys, mono labels and the big outlined letter,
+   with slow, calm motion. */
+.warm{--wc:var(--c-jumble);--wfg:#fff;--wkey:#fff;--wkink:#121212;position:fixed;inset:0;z-index:30;background:var(--wc);color:var(--wfg);display:flex;flex-direction:column;padding:calc(16px + env(safe-area-inset-top,0px)) 24px calc(24px + env(safe-area-inset-bottom,0px));overflow:hidden;transition:background .9s cubic-bezier(.65,0,.35,1),color .6s ease}
+.warm.ink{--wfg:#121212}
+.warm.end{--wkey:var(--accent)}
+.warm>*:not(.wbig){width:min(100%,440px);margin-inline:auto;position:relative}
+.wbig{position:absolute;left:50%;top:44%;font-family:var(--f-word);font-weight:700;font-size:min(110vw,640px);line-height:1;color:transparent;-webkit-text-stroke:3px var(--wfg);opacity:.14;transform:translate(-50%,-50%) rotate(-10deg);pointer-events:none;animation:wDrift 10s ease-in-out infinite alternate;transition:opacity 1.2s ease}
+.wbig.lit{opacity:.26}
+@keyframes wDrift{to{transform:translate(-50%,-52%) rotate(-5deg) scale(1.04)}}
+.wtop{display:flex;align-items:center;justify-content:space-between;min-height:36px;font-family:var(--f-mono);font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;animation:fade .6s ease both}
+.wtop button{font:inherit;letter-spacing:inherit;text-transform:inherit;padding:10px 0 10px 16px;opacity:.75;transition:opacity .2s}
+.wtop button:hover{opacity:1}
+.wbar{display:flex;gap:6px;margin-top:6px;animation:fade .6s .1s ease both}
+.wbar i{flex:1;height:4px;border-radius:2px;background:currentColor;opacity:.22;transition:opacity .6s ease}
+.wbar i.on{opacity:1}
+.end .wbar i{opacity:1}
+.end .wbig{display:none}
+.wstage{flex:1;display:grid;place-items:center;min-height:0}
+.wplay{display:grid;justify-items:center;gap:30px;transition:opacity .35s ease,transform .35s ease}
+.wplay.out{opacity:0;transform:translateY(-12px) scale(.98)}
+.wslots{display:flex;gap:8px}
+.wslots i{font-style:normal;font-family:var(--f-word);font-weight:700;font-size:2.1rem;line-height:1;display:grid;place-items:center;width:52px;height:62px;padding-bottom:6px;box-sizing:border-box;border-radius:12px;box-shadow:inset 0 0 0 1.5px currentColor;opacity:.45;animation:wIn .7s cubic-bezier(.22,1,.36,1) both;animation-delay:calc(var(--i)*55ms + .1s);transition:background .3s,color .3s,opacity .3s}
+.wslots i.on{opacity:1;background:var(--wkey);color:var(--wkink);box-shadow:inset 0 0 0 1.5px #121212}
+.wslots i.gap{opacity:1;box-shadow:inset 0 0 0 1.5px currentColor;background:color-mix(in srgb,currentColor 14%,transparent);animation:wBreathe 2.4s ease-in-out infinite}
+.wslots.small i{width:40px;height:52px;font-size:1.75rem;border-radius:10px}
+.wslots.win i{background:#121212;color:var(--wkey);animation:wWave .7s var(--spring) both;animation-delay:calc(var(--i)*60ms)}
+@keyframes wIn{from{opacity:0;transform:translateY(14px)}}
+@keyframes wWave{40%{transform:translateY(-12px)}}
+@keyframes wBreathe{50%{transform:scale(1.06)}}
+.wkeys{display:flex;gap:10px;min-height:64px;transition:opacity .4s}
+.wkeys.gone{opacity:0;pointer-events:none}
+.wkey{font-family:var(--f-word);font-weight:700;font-size:2rem;line-height:1;width:56px;height:64px;padding-bottom:6px;border-radius:12px;background:var(--wkey);color:var(--wkink);box-shadow:inset 0 0 0 1.5px #121212;animation:wIn .6s cubic-bezier(.22,1,.36,1) both;animation-delay:calc(var(--i)*70ms + .25s);transition:transform .25s var(--spring),opacity .25s}
+.wkey:hover{transform:translateY(-3px)}
+.wkey:active{transform:scale(.94)}
+.wkey:disabled{opacity:0;transform:scale(.7);pointer-events:none}
+.wkey.nope{animation:wNope .38s ease}
+@keyframes wNope{25%{transform:translateX(-6px)}50%{transform:translateX(5px)}75%{transform:translateX(-3px)}}
+.wboxes{display:flex;align-items:center;gap:8px;font-family:var(--f-mono);font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.wboxes i{width:22px;height:22px;border-radius:6px;box-shadow:inset 0 0 0 1.5px currentColor;opacity:.6;transition:opacity .3s}
+.wboxes i.on{opacity:1;background:currentColor;animation:wPop .5s var(--spring)}
+.wboxes span{margin-left:6px;opacity:0;transform:translateX(-6px);transition:opacity .5s .3s,transform .5s .3s}
+.wboxes.win span{opacity:1;transform:none}
+@keyframes wPop{50%{transform:scale(1.3)}}
+.wstar{width:116px;height:116px;display:grid;place-items:center;border-radius:30px;background:#121212;color:var(--c-daily);animation:wIn .7s cubic-bezier(.22,1,.36,1) both,wWander 7s ease-in-out .8s infinite}
+.wstar svg{width:62px;height:62px}
+.wstar:active{scale:.94}
+.wstar.got{animation:wGot .7s var(--spring) both}
+@keyframes wWander{0%,100%{transform:none}25%{transform:translate(-46px,-18px) rotate(-8deg)}50%{transform:translate(30px,-34px) rotate(6deg)}75%{transform:translate(44px,10px) rotate(-4deg)}}
+@keyframes wGot{0%{transform:scale(.9)}50%{transform:scale(1.18) rotate(-6deg)}100%{transform:none}}
+.wstats{display:flex;gap:8px;opacity:0;transform:translateY(8px);transition:opacity .6s .2s,transform .6s .2s}
+.wstats.on{opacity:1;transform:none}
+.wstats span{display:flex;align-items:center;gap:6px;padding:8px 12px;border-radius:8px;box-shadow:inset 0 0 0 1.5px currentColor;font-family:var(--f-mono);font-size:.75rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.wstats svg{width:14px;height:14px;fill:currentColor}
+.wcalm{position:relative;width:min(64vw,240px);aspect-ratio:1;display:grid;place-items:center}
+.wcalm i{position:absolute;inset:0;border-radius:50%;background:var(--accent);opacity:.16;animation:wCalm 6s ease-in-out infinite}
+.wcalm i:nth-child(2){inset:14%;opacity:.3;animation-delay:-.6s}
+.wcalm i:nth-child(3){inset:30%;opacity:1;animation-delay:-1.2s}
+.wcalm b{position:relative;color:#121212;display:grid;animation:wIn .8s .3s cubic-bezier(.22,1,.36,1) both}
+.wcalm b svg{width:46px;height:46px;fill:#121212}
+@keyframes wCalm{0%,100%{transform:scale(.88)}50%{transform:scale(1)}}
+.wfoot{display:grid;gap:22px}
+.wcopy{display:grid;gap:10px;min-height:8.2rem;align-content:end;transition:opacity .3s}
+.wcopy.out{opacity:0}
+.wcopy h1{margin:0;font-weight:800;font-size:clamp(2.3rem,10vw,3.1rem);line-height:.95;letter-spacing:-.04em;text-wrap:balance;animation:fade .55s ease both}
+.wcopy p{margin:0;font-size:1.12rem;line-height:1.38;max-width:30ch;opacity:.88;animation:fade .55s .08s ease both}
+.wgo{height:56px;width:100%;border-radius:14px;font-weight:700;font-size:1.05rem;background:var(--wkey);color:var(--wkink);box-shadow:inset 0 0 0 1.5px #121212;opacity:0;transform:translateY(10px);transition:opacity .45s ease,transform .45s cubic-bezier(.22,1,.36,1)}
+.warm:not(.ink):not(.end) .wgo{background:#121212;color:#fff}
+.wgo.show{opacity:1;transform:none}
+.wgo:active{scale:.98}
+.wgo:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+@media (max-width:380px){.wkey{width:50px;height:58px}.wslots i{width:46px;height:56px}.wslots.small i{width:35px;height:48px;font-size:1.5rem}.wslots{gap:6px}}
+@media (min-height:760px){.wplay{gap:38px}}
 .welcome .tourlink{justify-self:center;margin:0;font-size:.95rem;color:var(--muted);text-decoration:none}
 .welcome .tourlink:hover{color:var(--brand)}
-@media (min-width:900px){.onb-stage{height:290px}}
-@media (max-width:380px){.wu-t{width:44px;height:50px;font-size:1.6rem}.wu-tiles{gap:7px}.wu-slots i{width:36px;height:44px}}
 
 /* ---------- hub ---------- */
 .masthead{display:flex;justify-content:space-between;align-items:center;padding-block:14px;border-bottom:1px solid var(--line)}
@@ -2964,76 +2983,81 @@ function results(){
 }
 
 /* ---------- First visit warm-up game ---------- */
-// The first time someone opens spellthings they play three tiny rounds instead of reading a tour:
-// unjumble a word, fill the gaps to make a word stick, then catch a star. Then on to setting up the first child.
+// The first time someone opens spellthings they play three tiny rounds, full screen like a game's start screen:
+// unjumble a word, fill its gaps until it's learnt, then catch a star. What each round teaches only shows once it's won.
 function warmup(){
-  onKey=null;app.dataset.view='welcome';let i=0,ready=false;
-  const tile=(c,n)=>`<button type="button" class="wu-t" data-c="${c}" style="--i:${n}">${c}</button>`;
+  onKey=null;app.dataset.view='welcome';let i=0,ready=false,typed=null;
+  const key=(c,n)=>`<button type="button" class="wkey" data-c="${c}" style="--i:${n}">${c}</button>`;
   const nope=el=>{sfx.miss();el.classList.remove('nope');void el.offsetWidth;el.classList.add('nope')};
-  const pop=el=>{if(RM)return;const r=el.getBoundingClientRect();FX.burst(r.left+r.width/2,r.top+r.height/2,40)};
   const rounds=[
-    {c:'var(--c-jumble)',t:'Unjumble the word',b:'Tap the letters in the right order. Every game practises your words a different way.',
-     play(stage,win){const w='spell';let at=0;
-       let mix=shuffle([...w]);while(mix.join('')===w)mix=shuffle([...w]);
-       stage.innerHTML=`<div class="wu"><div class="wu-slots">${[...w].map(()=>'<i></i>').join('')}</div>
-         <div class="wu-tiles">${mix.map(tile).join('')}</div></div>`;
-       const slots=[...stage.querySelectorAll('.wu-slots i')];
-       const pick=b=>{if(!b||b.disabled||at>=w.length)return;
-         if(b.dataset.c!==w[at])return nope(b);
-         b.disabled=true;slots[at].textContent=w[at];slots[at].classList.add('on');sfx.step(at,0);at++;
-         if(at===w.length){pop(stage.querySelector('.wu-slots'));win()}};
-       stage.querySelectorAll('.wu-t').forEach(b=>b.onclick=()=>pick(b));
-       return k=>{const b=[...stage.querySelectorAll('.wu-t:not(:disabled)')].find(b=>b.dataset.c===k);b?pick(b):sfx.miss()}}},
-    {c:'var(--c-gaps)',t:'Words that stick',b:'Fill the gap. Each right answer fills a box, and three full boxes means the word is learnt.',
-     play(stage,win){const w='because',gaps=[3,1,5],decoys=['o','i','a','u','e','s'];let n=0;
-       stage.innerHTML=`<div class="wu"><div class="ob-card"><b class="wu-word"></b><span class="ob-box">${gaps.map(()=>'<i></i>').join('')}</span></div>
-         <div class="wu-tiles" id="wuch"></div><span class="ob-tag" hidden>${tickI}Learnt</span></div>`;
-       const word=stage.querySelector('.wu-word'),ch=stage.querySelector('#wuch'),boxes=[...stage.querySelectorAll('.ob-box i')];
-       const ask=()=>{const g=gaps[n],right=w[g];
-         word.innerHTML=[...w].map((c,k)=>k===g?'<u>_</u>':c).join('');
-         const opts=shuffle([right,...shuffle(decoys.filter(d=>d!==right)).slice(0,2)]);
-         ch.innerHTML=opts.map(tile).join('');
-         ch.querySelectorAll('.wu-t').forEach(b=>b.onclick=()=>pick(b))};
-       const pick=b=>{if(!b||n>=gaps.length)return;
-         if(b.dataset.c!==w[gaps[n]])return nope(b);
-         word.innerHTML=w;boxes[n].classList.add('on');sfx.step(n*2,0);n++;
-         if(n===gaps.length){ch.remove();stage.querySelector('.ob-tag').hidden=false;pop(stage.querySelector('.ob-card'));win()}
-         else setTimeout(ask,RM?0:450)};
+    {c:'var(--c-jumble)',big:'s',t:'Unjumble the word',b:'Tap the letters in order.',
+     won:'Every game practises your words a different way.',
+     play(box,win){const w='spell';let at=0,mix=shuffle([...w]);while(mix.join('')===w)mix=shuffle([...w]);
+       box.innerHTML=`<div class="wslots">${[...w].map((_,n)=>`<i style="--i:${n}"></i>`).join('')}</div><div class="wkeys">${mix.map(key).join('')}</div>`;
+       const slots=[...box.querySelectorAll('.wslots i')];
+       const pick=b=>{if(at>=w.length||b.disabled)return;if(b.dataset.c!==w[at])return nope(b);
+         b.disabled=true;slots[at].textContent=w[at];slots[at].classList.add('on');sfx.step(at,0);
+         if(++at===w.length){box.querySelector('.wslots').classList.add('win');win()}};
+       box.querySelectorAll('.wkey').forEach(b=>b.onclick=()=>pick(b));
+       return k=>{const b=[...box.querySelectorAll('.wkey:not(:disabled)')].find(b=>b.dataset.c===k);b?pick(b):sfx.miss()}}},
+    {c:'var(--c-look)',big:'b',t:'Fill the gap',b:'Three right answers and the word is learnt.',
+     won:'Learnt. Tricky words come back sooner, so they stick.',
+     play(box,win){const w='because',gaps=[3,1,5],decoys='oiaues';let n=0;
+       box.innerHTML=`<div class="wslots small">${[...w].map((c,k)=>`<i style="--i:${k}" class="on">${c}</i>`).join('')}</div>
+         <div class="wboxes" aria-label="Boxes filled">${gaps.map(()=>'<i></i>').join('')}<span>Learnt</span></div><div class="wkeys"></div>`;
+       const slots=[...box.querySelectorAll('.wslots i')],keys=box.querySelector('.wkeys'),boxes=[...box.querySelectorAll('.wboxes i')];
+       const ask=()=>{const g=gaps[n];slots[g].textContent='';slots[g].classList.remove('on');slots[g].classList.add('gap');
+         keys.innerHTML=shuffle([w[g],...shuffle([...decoys].filter(d=>d!==w[g])).slice(0,2)]).map(key).join('');
+         keys.querySelectorAll('.wkey').forEach(b=>b.onclick=()=>pick(b))};
+       const pick=b=>{if(n>=gaps.length||keys.dataset.wait)return;const g=gaps[n];if(b.dataset.c!==w[g])return nope(b);
+         slots[g].textContent=w[g];slots[g].classList.replace('gap','on');boxes[n].classList.add('on');sfx.step(n*2+2,0);
+         if(++n===gaps.length){keys.classList.add('gone');box.querySelector('.wboxes').classList.add('win');box.querySelector('.wslots').classList.add('win');win()}
+         else{keys.dataset.wait=1;setTimeout(()=>{delete keys.dataset.wait;ask()},RM?0:420)}};
        ask();
-       return k=>{const b=[...ch.querySelectorAll('.wu-t')].find(b=>b.dataset.c===k);b?pick(b):sfx.miss()}}},
-    {c:'var(--c-daily)',t:'Catch your star',b:'Every new word earns a star. Stars take you up the levels, and a Daily Challenge keeps the streak going.',
-     play(stage,win){let got=false;
-       stage.innerHTML=`<div class="wu"><button type="button" class="wu-star" aria-label="Catch the star">${starI}</button>
-         <div class="os-chips" hidden><span>Level 1</span><span>${starI}<b id="wun">0</b></span><span>1 day streak</span></div></div>`;
-       const st=stage.querySelector('.wu-star');
-       const grab=()=>{if(got)return;got=true;st.classList.add('got');stage.querySelector('#wun').textContent='1';
-         stage.querySelector('.os-chips').hidden=false;pop(st);win()};
-       st.onclick=grab;return grab}}
+       return k=>{const b=[...keys.querySelectorAll('.wkey')].find(b=>b.dataset.c===k);b?pick(b):sfx.miss()}}},
+    {c:'var(--c-daily)',ink:true,big:'1',t:'Catch the star',b:'Tap it before it drifts away.',
+     won:'Every new word earns a star. Stars take you up the levels.',
+     play(box,win){let got=false;
+       box.innerHTML=`<button type="button" class="wstar" aria-label="Catch the star">${starI}</button>
+         <div class="wstats"><span>Level 1</span><span>${starI}<b>0</b></span><span>1 day streak</span></div>`;
+       const st=box.querySelector('.wstar');
+       const grab=()=>{if(got)return;got=true;st.classList.add('got');box.querySelector('.wstats b').textContent='1';box.querySelector('.wstats').classList.add('on');win()};
+       st.onclick=grab;return grab}},
+    {c:'var(--c-mix)',big:'',t:'Ready when you are',b:'Next, tell us who’s spelling and we’ll pick their words.',end:true}
   ];
-  app.innerHTML=`<section class="welcome onb"><div class="wcard">
-    <div class="onb-top fade"><div class="wordmark"><span class="wm" aria-label="spellthings"><span class="lt lt-s" aria-hidden="true">s</span><span aria-hidden="true">pell</span><span class="lt lt-t" aria-hidden="true">t</span><b aria-hidden="true">hings</b></span></div><button class="linkbtn" id="oskip">Skip</button></div>
-    <div class="onb-stage fade" id="ostage"></div>
-    <div class="onb-copy" id="ocopy" aria-live="polite"></div>
-    <div class="onb-foot fade"><div class="onb-dots" aria-hidden="true">${rounds.map(()=>'<i></i>').join('')}</div>
-      <button class="pill" id="onext" disabled>Next</button></div>
-  </div></section>`;
-  const stage=app.querySelector('#ostage'),copy=app.querySelector('#ocopy'),next=app.querySelector('#onext');let typed=null;
-  const show=()=>{const r=rounds[i];ready=false;stage.style.setProperty('--oc',r.c);
-    copy.innerHTML=`<h1>${r.t}</h1><p>${r.b}</p>`;
-    app.querySelectorAll('.onb-dots i').forEach((d,n)=>{d.classList.toggle('on',n===i);d.classList.toggle('done',n<i)});
-    next.disabled=true;next.textContent=i===rounds.length-1?'Get started':'Next';
-    const box=document.createElement('div');box.className='onb-art';stage.replaceChildren(box);
-    typed=r.play(box,()=>{ready=true;sfx.win();setTimeout(()=>{if(!ready)return;next.disabled=false;next.classList.add('wu-go');next.focus({preventScroll:true})},RM?0:500)})};
-  const go=()=>{if(!ready)return;next.classList.remove('wu-go');if(++i>=rounds.length)return done();sfx.soft();show()};
+  const total=rounds.length-1;
+  app.innerHTML=`<section class="warm" aria-label="Warm-up game">
+    <span class="wbig" aria-hidden="true"></span>
+    <div class="wtop"><span id="wstep"></span><button type="button" id="wskip">Skip</button></div>
+    <div class="wbar" aria-hidden="true">${Array.from({length:total},()=>'<i></i>').join('')}</div>
+    <div class="wstage"><div class="wplay" id="wplay"></div></div>
+    <div class="wfoot"><div class="wcopy" id="wcopy" aria-live="polite"></div><button type="button" class="wgo" id="wgo" disabled>Continue</button></div>
+  </section>`;
+  const root=app.querySelector('.warm'),play=root.querySelector('#wplay'),copy=root.querySelector('#wcopy'),go=root.querySelector('#wgo'),big=root.querySelector('.wbig');
+  const text=(t,b)=>{copy.innerHTML=`<h1>${t}</h1><p>${b}</p>`};
+  const show=()=>{const r=rounds[i];ready=!!r.end;
+    root.style.setProperty('--wc',r.c);root.classList.toggle('ink',!!r.ink);root.classList.toggle('end',!!r.end);setTimeout(syncTop,RM?0:950);
+    big.textContent=r.big;big.classList.remove('lit');
+    root.querySelector('#wstep').textContent=r.end?'Warm-up done':`Warm-up ${String(i+1).padStart(2,'0')} / ${String(total).padStart(2,'0')}`;
+    root.querySelector('#wskip').hidden=!!r.end;
+    root.querySelectorAll('.wbar i').forEach((d,n)=>d.classList.toggle('on',n<i));
+    text(r.t,r.b);play.classList.remove('out');
+    go.textContent=r.end?'Let’s begin':'Continue';go.disabled=!r.end;go.classList.toggle('show',!!r.end);
+    play.innerHTML=r.end?'<div class="wcalm" aria-hidden="true"><i></i><i></i><i></i><b>'+starI+'</b></div>':'';typed=r.end?null:r.play(play,()=>{ready=true;sfx.win();big.classList.add('lit');
+      root.querySelectorAll('.wbar i')[i].classList.add('on');
+      setTimeout(()=>{if(!ready)return;text('Nice.',r.won);go.disabled=false;go.classList.add('show');go.focus({preventScroll:true})},RM?0:650)})};
+  const next=()=>{if(!ready)return;ready=false;sfx.soft();if(rounds[i].end)return done();
+    go.classList.remove('show');go.disabled=true;play.classList.add('out');copy.classList.add('out');
+    setTimeout(()=>{copy.classList.remove('out');i++;show()},RM?0:380)};
   const done=()=>{R.toured=true;save();removeEventListener('keydown',keys);welcome()};
-  const keys=e=>{if(app.dataset.view!=='welcome'||!app.querySelector('.onb')){removeEventListener('keydown',keys);return}
+  const keys=e=>{if(!document.body.contains(root)){removeEventListener('keydown',keys);return}
     if(e.metaKey||e.ctrlKey||e.altKey)return;
-    if(e.key==='Enter'&&ready&&document.activeElement!==next){e.preventDefault();go();return}
+    if(e.key==='Enter'&&ready&&document.activeElement!==go){e.preventDefault();next();return}
     // Letters can be typed on a keyboard, and any letter key catches the star.
     if(!ready&&typed&&/^[a-z]$/i.test(e.key))typed(e.key.toLowerCase())};
   addEventListener('keydown',keys);
-  next.onclick=go;
-  app.querySelector('#oskip').onclick=done;
+  go.onclick=next;
+  root.querySelector('#wskip').onclick=()=>{sfx.soft();done()};
   show();
 }
 
@@ -3452,7 +3476,7 @@ if(SB_KEY&&(localStorage.getItem(SB_TOKEN)||/access_token|error_description/.tes
 // iPhone Safari tints the status bar from theme-color, so it follows whatever sits at the top:
 // a game's start screen, a game's header bar, or the page itself.
 const topMeta=document.querySelector('meta[name="theme-color"]');let topQ=0;
-function syncTop(){topQ=0;lockPage();const sp=document.querySelector('.splash:not(.closing)');const el=sp||document.querySelector('.gbar')||document.querySelector('.masthead');
+function syncTop(){topQ=0;lockPage();const sp=document.querySelector('.splash:not(.closing)');const el=sp||document.querySelector('.gbar')||document.querySelector('.masthead')||document.querySelector('.warm');
   // Under a start screen, the grey top bar would still be the bar Safari samples, so it steps aside
   // and the page behind takes the start screen's colour until it starts to close.
   document.documentElement.classList.toggle('splashing',!!sp);app.inert=!!sp;if(sp)document.documentElement.style.setProperty('--top',getComputedStyle(sp).backgroundColor);
