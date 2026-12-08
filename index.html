@@ -69,7 +69,6 @@ textarea.scanned,.wchips.scanned{animation:scanFlash 1.2s ease}
 .wslots i{font-style:normal;font-family:var(--f-word);font-weight:700;font-size:2.1rem;line-height:1;display:grid;place-items:center;width:52px;height:62px;padding-bottom:6px;box-sizing:border-box;border-radius:12px;box-shadow:inset 0 0 0 1.5px currentColor;opacity:.45;animation:wIn .7s cubic-bezier(.22,1,.36,1) both;animation-delay:calc(var(--i)*55ms + .1s);transition:background .3s,color .3s,opacity .3s}
 .wslots i.on{opacity:1;background:var(--wkey);color:var(--wkink);box-shadow:inset 0 0 0 1.5px #121212}
 .wslots i.gap{opacity:1;box-shadow:inset 0 0 0 1.5px currentColor;background:color-mix(in srgb,currentColor 14%,transparent);animation:wBreathe 2.4s ease-in-out infinite}
-.wslots.small i{width:40px;height:52px;font-size:1.75rem;border-radius:10px}
 .wslots.win i{background:#121212;color:var(--wkey);animation:wWave .7s var(--spring) both;animation-delay:calc(var(--i)*60ms)}
 @keyframes wIn{from{opacity:0;transform:translateY(14px)}}
 @keyframes wWave{40%{transform:translateY(-12px)}}
@@ -108,7 +107,7 @@ html.warming,html.warming body{background:var(--top);transition:background .9s c
 .wgo.show{opacity:1;transform:none}
 .wgo:active{scale:.98}
 .wgo:focus-visible{outline:2px solid currentColor;outline-offset:3px}
-@media (max-width:380px){.wkey{width:50px;height:58px}.wslots i{width:46px;height:56px}.wslots.small i{width:35px;height:48px;font-size:1.5rem}.wslots{gap:6px}}
+@media (max-width:380px){.wkey{width:50px;height:58px}.wslots i{width:46px;height:56px}.wslots{gap:6px}}
 @media (min-height:760px){.wplay{gap:38px}}
 .welcome .tourlink{justify-self:center;margin:0;font-size:.95rem;color:var(--muted);text-decoration:none}
 .welcome .tourlink:hover{color:var(--brand)}
@@ -2987,9 +2986,9 @@ function warmup(){
        return k=>{const b=[...box.querySelectorAll('.wkey:not(:disabled)')].find(b=>b.dataset.c===k);b?pick(b):sfx.miss()}}},
     {c:'var(--c-look)',t:'Fill the gaps',b:'Tap the missing letters.',
      won:'Get a word right three times and it’s learnt. Tricky ones come back sooner.',
-     play(box,win){const w='because',gaps=[1,3,4];let n=0;
-       box.innerHTML=`<div class="wslots small">${[...w].map((c,k)=>gaps.includes(k)?`<i style="--i:${k}" class="gap"></i>`:`<i style="--i:${k}" class="on">${c}</i>`).join('')}</div>
-         <div class="wkeys">${shuffle([...gaps.map(g=>w[g]),'o','i']).map(key).join('')}</div>`;
+     play(box,win){const w='learn',gaps=[1,2];let n=0;
+       box.innerHTML=`<div class="wslots">${[...w].map((c,k)=>gaps.includes(k)?`<i style="--i:${k}" class="gap"></i>`:`<i style="--i:${k}" class="on">${c}</i>`).join('')}</div>
+         <div class="wkeys">${shuffle([...gaps.map(g=>w[g]),'o','i','u']).map(key).join('')}</div>`;
        const slots=[...box.querySelectorAll('.wslots i')];
        // Letters go into the gaps from left to right, like the Gaps game.
        const pick=b=>{if(n>=gaps.length||b.disabled)return;const g=gaps[n];if(b.dataset.c!==w[g])return nope(b);
