@@ -1465,7 +1465,7 @@ const sfx={
    (speech-worker.js, published next to this page) makes the audio, so words
    still play inside the Claude app where the device voice is blocked. */
 const Speech=(()=>{
-  let worker=null,booting=null,failed=false,lastErr='',nativeBroken=false,route='',seq=0,actx=null,cur=null;const pend=new Map(),cache=new Map();
+  let worker=null,booting=null,failed=false,lastErr='',nativeBroken=false,route='',seq=0,actx=null,cur=null;const pend=new Map(),cache=new Map();let speakSeq=0;
   function ctx(){try{if(!actx){actx=new (window.AudioContext||window.webkitAudioContext)();const b=actx.createBuffer(1,1,22050),s=actx.createBufferSource();s.buffer=b;s.connect(actx.destination);s.start(0)}
     if(actx.state!=='running'&&actx.state!=='closed')actx.resume().catch(()=>{});return actx}catch(e){return null}}
   function nativeOK(){if(nativeBroken)return false;try{return 'speechSynthesis' in window&&speechSynthesis.getVoices().length>0}catch(e){return false}}
@@ -1502,15 +1502,41 @@ const Speech=(()=>{
       u.onstart=()=>{started=true;route='device voice'};u.onend=()=>{wakeAC();res(true)};u.onerror=()=>{wakeAC();res(started)};
       speechSynthesis.speak(u);setTimeout(()=>{if(!started){try{speechSynthesis.cancel()}catch(e){}res(false)}},1500)}
     catch(e){res(false)}})}
-  async function speak(text){
-    stop();
-    if(nativeOK()){if(await speakNative(text))return;nativeBroken=true}
-    const b=await buffer(text);const c=ctx();if(!c)throw new Error('audio is blocked');
+  // ElevenLabs recordings of each word, kept in the family backend (supabase/functions/speak). Played
+  // through the page's own audio, so they work with the silent switch on, where the device voice doesn't.
+  // A saved word comes straight from public storage; a new one is made by the speak function, which
+  // needs a signed-in grown-up. If the voice service isn't set up or can't be reached, the device voice
+  // and then the built-in engine take over as before.
+  const VOICE_DIR='v1',voiceCache=new Map();let cloudOff=false;
+  const voiceFile=w=>[...w].map(c=>/[a-z]/.test(c)?c:'_'+c.codePointAt(0).toString(16)).join('');
+  async function grab(url,opts,ms){const ab=new AbortController(),t=setTimeout(()=>ab.abort(),ms);
+    try{return await fetch(url,{...opts,signal:ab.signal})}finally{clearTimeout(t)}}
+  async function token(){try{if(typeof loadSB!=='function')return null;const c=await loadSB();const {data}=await c.auth.getSession();return data&&data.session&&data.session.access_token||null}catch(e){return null}}
+  function cloud(text){const w=text.trim().toLowerCase().replace(/\s+/g,' ');
+    if(!voiceCache.has(w)){const p=(async()=>{
+      if(cloudOff||typeof SB_URL==='undefined'||!SB_URL||navigator.onLine===false)throw new Error('voice off');
+      let r=await grab(`${SB_URL}/storage/v1/object/public/voice/${VOICE_DIR}/${voiceFile(w)}.mp3`,{},5000).catch(()=>null);
+      if(!r||!r.ok){const tk=await token();if(!tk)throw new Error('not signed in');
+        r=await grab(`${SB_URL}/functions/v1/speak?w=${encodeURIComponent(w)}`,{headers:{Authorization:'Bearer '+tk,apikey:SB_KEY}},10000).catch(()=>null);
+        // Not deployed, no key, or unreachable: stop asking for the rest of this visit.
+        if(!r||r.status===404||r.status>=500){cloudOff=true;throw new Error('voice service unavailable')}
+        if(!r.ok)throw new Error('voice '+r.status)}
+      const ab=await r.arrayBuffer(),c=ctx();if(!c)throw new Error('no audio');
+      return await new Promise((res,rej)=>c.decodeAudioData(ab,res,rej))})();
+      p.catch(()=>voiceCache.delete(w));voiceCache.set(w,p)}
+    return voiceCache.get(w)}
+  async function play(b){const c=ctx();if(!c)throw new Error('audio is blocked');
     if(c.state!=='running'){try{await c.resume()}catch(e){}}
     const s=c.createBufferSource();s.buffer=b;s.connect(c.destination);s.start();cur=s;
-    return new Promise(r=>{s.onended=r});
+    return new Promise(r=>{s.onended=r})}
+  async function speak(text){
+    stop();
+    const my=++speakSeq;
+    try{const b=await cloud(text);if(my!==speakSeq)return;route='ElevenLabs';return await play(b)}catch(e){if(my!==speakSeq)return}
+    if(nativeOK()){if(await speakNative(text))return;nativeBroken=true}
+    return play(await buffer(text));
   }
-  function prefetch(text){if(!nativeOK())buffer(text).catch(()=>{})}
+  function prefetch(text){cloud(text).catch(()=>{if(!nativeOK())buffer(text).catch(()=>{})})}
   const info=()=>({route,lastErr,nativeBroken});
   // After the page comes back from another app: drop the (likely dead) audio context so the next one is
   // fresh, clear any stuck device-voice queue, and give the device voice another chance.
