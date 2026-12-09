@@ -14,7 +14,7 @@
 //                        VOICE_DIR here and in index.html so words aren't mixed between voices.
 import { createClient } from "npm:@supabase/supabase-js@2";
 
-const VOICE_DIR = "v1";
+const VOICE_DIR = "v2"; // v2: words end in a full stop, for a falling, settled tone
 const VOICE_ID = Deno.env.get("ELEVENLABS_VOICE_ID") || "Xb7hH8MSUJpSbSDYk0k2"; // "Alice", British English
 const KEY = Deno.env.get("ELEVENLABS_API_KEY");
 const admin = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
@@ -53,10 +53,11 @@ Deno.serve(async (req) => {
     method: "POST",
     headers: { "xi-api-key": KEY, "Content-Type": "application/json", Accept: "audio/mpeg" },
     body: JSON.stringify({
-      text: word,
+      // A lone word often comes out rising, like a question. A full stop makes it a finished statement.
+      text: word + ".",
       model_id: "eleven_multilingual_v2",
-      // Steady and a little slow: children are listening for every sound in the word.
-      voice_settings: { stability: 0.7, similarity_boost: 0.75, speed: 0.85 },
+      // Steady, plain (no added style) and a little slow: children are listening for every sound in the word.
+      voice_settings: { stability: 0.8, similarity_boost: 0.75, style: 0, use_speaker_boost: true, speed: 0.85 },
     }),
   });
   if (!r.ok) return fail(502, `ElevenLabs said ${r.status}: ${(await r.text()).slice(0, 200)}`);
