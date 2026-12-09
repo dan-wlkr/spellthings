@@ -60,7 +60,11 @@ Deno.serve(async (req) => {
       voice_settings: { stability: 0.8, similarity_boost: 0.75, style: 0, use_speaker_boost: true, speed: 0.85 },
     }),
   });
-  if (!r.ok) return fail(502, `ElevenLabs said ${r.status}: ${(await r.text()).slice(0, 200)}`);
+  if (!r.ok) {
+    const why = `ElevenLabs said ${r.status}: ${(await r.text()).slice(0, 300)}`;
+    console.error(why); // shows under Logs in the dashboard
+    return fail(502, why);
+  }
   const audio = await r.arrayBuffer();
   await admin.storage.from("voice").upload(path, audio, { contentType: "audio/mpeg", upsert: true });
   return mp3(audio);
