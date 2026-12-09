@@ -14,7 +14,7 @@
 //                        VOICE_DIR here and in index.html so words aren't mixed between voices.
 import { createClient } from "npm:@supabase/supabase-js@2";
 
-const VOICE_DIR = "v2"; // v2: words end in a full stop, for a falling, settled tone
+const VOICE_DIR = "v3"; // v2: words end in a full stop. v3: Holly (set by ELEVENLABS_VOICE_ID)
 const VOICE_ID = Deno.env.get("ELEVENLABS_VOICE_ID") || "Xb7hH8MSUJpSbSDYk0k2"; // "Alice", British English
 const KEY = Deno.env.get("ELEVENLABS_API_KEY");
 const admin = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);

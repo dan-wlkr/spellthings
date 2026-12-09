@@ -1505,7 +1505,7 @@ const Speech=(()=>{
   // A saved word comes straight from public storage; a new one is made by the speak function, which
   // needs a signed-in grown-up. If the voice service isn't set up or can't be reached, the device voice
   // and then the built-in engine take over as before.
-  const VOICE_DIR='v2',voiceCache=new Map();let cloudOff=false;
+  const VOICE_DIR='v3',voiceCache=new Map();let cloudOff=false;
   const voiceFile=w=>[...w].map(c=>/[a-z]/.test(c)?c:'_'+c.codePointAt(0).toString(16)).join('');
   async function grab(url,opts,ms){const ab=new AbortController(),t=setTimeout(()=>ab.abort(),ms);
     try{return await fetch(url,{...opts,signal:ab.signal})}finally{clearTimeout(t)}}
