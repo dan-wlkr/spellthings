@@ -888,6 +888,7 @@ button.score-chip{padding:4px 10px 4px 4px;gap:8px}
 .wk-pat{font:inherit;font-weight:700;height:52px;box-sizing:border-box;padding:0 14px;border-radius:14px;border:0;box-shadow:inset 0 0 0 1.5px var(--line);background:var(--bg);color:var(--ink);width:100%}
 .wk-pat:focus{outline:none;box-shadow:inset 0 0 0 2px var(--brand)}
 .wk-chips{cursor:text}
+.wclear{display:block;margin:6px 0 0 auto;padding:4px 2px;font-weight:700;font-size:.86rem;color:var(--muted);text-decoration:underline;text-underline-offset:3px;cursor:pointer}.wclear:hover{color:var(--tricky-text)}.wclear[data-undo]{color:var(--brand)}
 .wchips{list-style:none;margin:0;padding:10px;display:flex;flex-wrap:wrap;gap:8px;border-radius:14px;background:var(--bg);box-shadow:inset 0 0 0 1.5px var(--line);min-height:52px;box-sizing:border-box}
 .wchips li{display:inline-flex;align-items:center;gap:2px;font-family:var(--f-word);font-weight:700;font-size:1.02rem;padding:5px 4px 5px 12px;border-radius:10px;background:var(--surface);box-shadow:inset 0 0 0 1.5px var(--line),inset 0 -3px 0 var(--line)}
 .wchips li button{display:grid;place-items:center;width:24px;height:24px;border-radius:7px;color:var(--muted)}.wchips li button:hover{color:var(--tricky-text);background:var(--tray)}
@@ -2512,13 +2513,16 @@ const dayChips=(id,cur)=>`<div class="daychips" id="${id}" role="radiogroup" ari
 function wireDayChips(box,onPick){if(!box)return;box.querySelectorAll('button').forEach(b=>b.onclick=()=>{box.querySelectorAll('button').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-checked',on)});sfx.soft();if(onPick)onPick(+b.dataset.d)})}
 // Words as chips: type and press Enter, comma or space, or paste a whole list. The x removes one.
 function chipEditor(box,words,onChange){
-  let list=[...words];
+  let list=[...words],undo=null;
   const clean=v=>String(v).split(/[\n,;\t ]+/).map(x=>x.trim()).filter(w=>w.replace(/[^a-z]/gi,'').length>=2);
-  const add=raw=>{let added=0;clean(raw).forEach(w=>{if(!list.some(x=>x.toLowerCase()===w.toLowerCase())){list.push(w);added++}});if(added){draw();onChange(list)}};
+  const add=raw=>{let added=0;undo=null;clean(raw).forEach(w=>{if(!list.some(x=>x.toLowerCase()===w.toLowerCase())){list.push(w);added++}});if(added){draw();onChange(list)}};
   const draw=()=>{
     const old=box.querySelector('.wadd input');if(old)old.onblur=null;
-    box.innerHTML=`<ul class="wchips">${list.map((w,i)=>`<li>${esc(w)}<button type="button" data-i="${i}" aria-label="Remove ${esc(w)}">${xI}</button></li>`).join('')}<li class="wadd"><input placeholder="${list.length?'Add a word':'Type or paste words'}" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Add words"></li></ul>`;
+    box.innerHTML=`<ul class="wchips">${list.map((w,i)=>`<li>${esc(w)}<button type="button" data-i="${i}" aria-label="Remove ${esc(w)}">${xI}</button></li>`).join('')}<li class="wadd"><input placeholder="${list.length?'Add a word':'Type or paste words'}" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Add words"></li></ul>${list.length>1?`<button type="button" class="wclear" data-clear>Clear all ${list.length} words</button>`:!list.length&&undo?`<button type="button" class="wclear" data-undo>Undo clear</button>`:''}`;
     const inp=box.querySelector('input');
+    // Clear all empties the box so a whole new list can be pasted in; nothing is saved until Save, and Undo brings the words back.
+    const cl=box.querySelector('[data-clear]');if(cl)cl.onclick=()=>{undo=list;list=[];draw();onChange(list);sfx.soft();box.querySelector('input').focus()};
+    const un=box.querySelector('[data-undo]');if(un)un.onclick=()=>{list=undo;undo=null;draw();onChange(list);box.querySelector('input').focus()};
     box.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{list.splice(+b.dataset.i,1);draw();onChange(list);box.querySelector('input').focus()});
     inp.onkeydown=e=>{if(e.key==='Enter'||e.key===','||e.key===' '){e.preventDefault();if(inp.value.trim()){add(inp.value);box.querySelector('input').focus()}}else if(e.key==='Backspace'&&!inp.value&&list.length){list.pop();draw();onChange(list);box.querySelector('input').focus()}};
     // Phone keyboards don't always report the key pressed, so a space or comma that lands in the box splits it too.
@@ -2528,7 +2532,7 @@ function chipEditor(box,words,onChange){
   };
   box.onclick=e=>{if(e.target===box||e.target.classList.contains('wchips'))box.querySelector('input').focus()};
   draw();
-  return {get:()=>{const i=box.querySelector('.wadd input');if(i&&i.value.trim())add(i.value);return [...list]},set:w=>{list=[...w];draw();onChange(list)}};
+  return {get:()=>{const i=box.querySelector('.wadd input');if(i&&i.value.trim())add(i.value);return [...list]},set:w=>{list=[...w];undo=null;draw();onChange(list)}};
 }
 
 // One class, organised around time: what's live this week, what's next, other lists, and what's gone before.
