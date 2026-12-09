@@ -1505,19 +1505,19 @@ const Speech=(()=>{
   // A saved word comes straight from public storage; a new one is made by the speak function, which
   // needs a signed-in grown-up. If the voice service isn't set up or can't be reached, the device voice
   // and then the built-in engine take over as before.
-  const VOICE_DIR='v3',voiceCache=new Map();let cloudOff=false;
+  const VOICE_DIR='v3',voiceCache=new Map();let cloudOffAt=0;
   const voiceFile=w=>[...w].map(c=>/[a-z]/.test(c)?c:'_'+c.codePointAt(0).toString(16)).join('');
   async function grab(url,opts,ms){const ab=new AbortController(),t=setTimeout(()=>ab.abort(),ms);
     try{return await fetch(url,{...opts,signal:ab.signal})}finally{clearTimeout(t)}}
   async function token(){try{if(typeof loadSB!=='function')return null;const c=await loadSB();const {data}=await c.auth.getSession();return data&&data.session&&data.session.access_token||null}catch(e){return null}}
   function cloud(text){const w=text.trim().toLowerCase().replace(/\s+/g,' ');
     if(!voiceCache.has(w)){const p=(async()=>{
-      if(cloudOff||typeof SB_URL==='undefined'||!SB_URL||navigator.onLine===false)throw new Error('voice off');
+      if(Date.now()-cloudOffAt<30000||typeof SB_URL==='undefined'||!SB_URL||navigator.onLine===false)throw new Error('voice off');
       let r=await grab(`${SB_URL}/storage/v1/object/public/voice/${VOICE_DIR}/${voiceFile(w)}.mp3`,{},5000).catch(()=>null);
       if(!r||!r.ok){const tk=await token();if(!tk)throw new Error('not signed in');
         r=await grab(`${SB_URL}/functions/v1/speak?w=${encodeURIComponent(w)}`,{headers:{Authorization:'Bearer '+tk,apikey:SB_KEY}},10000).catch(()=>null);
-        // Not deployed, no key, or unreachable: stop asking for the rest of this visit.
-        if(!r||r.status===404||r.status>=500){cloudOff=true;throw new Error('voice service unavailable')}
+        // Not deployed, no key, or unreachable: use the other voices for 30 seconds, then try again.
+        if(!r||r.status===404||r.status>=500){cloudOffAt=Date.now();throw new Error('voice service unavailable')}
         if(!r.ok)throw new Error('voice '+r.status)}
       const ab=await r.arrayBuffer(),c=ctx();if(!c)throw new Error('no audio');
       return await new Promise((res,rej)=>c.decodeAudioData(ab,res,rej))})();
