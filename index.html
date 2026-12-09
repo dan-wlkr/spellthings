@@ -373,7 +373,7 @@ html.warming,html.warming body{background:var(--top);transition:background .9s c
 .meter2 i{height:100%;background:var(--good);transform-origin:left;animation:grow .9s cubic-bezier(.2,.8,.2,1) .2s both}
 .meter2 i.p{background:var(--brand);animation-delay:.35s}
 @keyframes grow{from{transform:scaleX(0)}}
-.statrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.statrow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
 .statrow div{background:var(--surface);border-radius:18px;padding:12px 14px 14px;box-shadow:inset 0 0 0 1.5px var(--line),inset 0 -5px 0 var(--line);min-width:0}
 .si{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;margin-bottom:8px;box-shadow:inset 0 -3px 0 rgba(0,0,0,.15)}
 .si.star{background:#ffe7a3}.si.day{background:var(--c-daily);color:#1b1e3c}.si.ok{background:var(--good);color:var(--good-ink)}
@@ -724,8 +724,6 @@ button.score-chip{padding:4px 10px 4px 4px;gap:8px}
 .kchev{color:var(--muted);flex:none}
 .dl-r{display:flex;gap:16px;align-items:center;white-space:nowrap}
 .dl-date{display:inline-flex;align-items:center;gap:16px}
-.dl-date::after{content:"";width:1.5px;height:1.05em;border-radius:1px;background:var(--line-2)}
-.dl-date:not(:has(+ .dl-st))::after{display:none}
 .dateline .score-chip{color:var(--ink)}
 @media (max-width:560px){.dl-date{display:none}.dateline .kidchip{padding:4px 8px 4px 4px}.dateline .kidchip .kn{display:block}}
 
@@ -1152,7 +1150,7 @@ html.splashing,html.splashing body{background:var(--top)}#topband{position:fixed
 .nl-plus{background:var(--accent);color:#121212}
 .askwrap.brand .asktile{background:var(--accent);color:#121212}
 .sec-title{border-color:var(--ink)}
-.eyebrow,.sec-title h3,.field>label,.nowcard small,.dl-date,.dl-st,.gbar .count,.cc .cst,.splash .meta,.chip-lv,.chip-st,.kbnote,.lvlnums{font-family:var(--f-mono);letter-spacing:.02em}
+.eyebrow,.sec-title h3,.field>label,.nowcard small,.dl-date,.gbar .count,.cc .cst,.splash .meta,.chip-lv,.chip-st,.kbnote,.lvlnums{font-family:var(--f-mono);letter-spacing:.02em}
 .eyebrow,.sec-title h3,.field>label,.nowcard small{text-transform:uppercase;font-size:.76rem;letter-spacing:.12em}
 
 /* On phones the two challenge cards line up: titles at the top, progress and status pinned to the bottom,
@@ -1376,7 +1374,6 @@ function dailyPick(){
 }
 function dailyWords(){return dailyPick().w}
 function theme(){const m=monday();const wk=Math.round(Date.UTC(m.getFullYear(),m.getMonth(),m.getDate())/6048e5);const list=THEMES[yearList(S.year)];return list[((wk%list.length)+list.length)%list.length]}
-function streak(){let n=0;const d=new Date();if(!S.daily[dkey(d)])d.setDate(d.getDate()-1);while(S.daily[dkey(d)]){n++;d.setDate(d.getDate()-1)}return n}
 const weeklyGot=()=>new Set(S.weekly[wkey()]||[]);
 function weeklyQueue(){const t=theme(),got=weeklyGot();const left=t.words.filter(w=>!got.has(w.toLowerCase()));return shuffle(left.length?left:t.words)}
 
@@ -1707,13 +1704,13 @@ function home(){
   onKey=null;Speech.stop();closeSheet(true);app.dataset.view='hub';backTo=null;
   const set=active(),n=set.words.length,learnt=set.words.filter(w=>m(w)>=3).length;
   const date=new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
-  const st=streak(),today=S.daily[dkey()],t=theme(),got=weeklyGot(),wDone=t.words.filter(w=>got.has(w.toLowerCase())).length;
+  const today=S.daily[dkey()],t=theme(),got=weeklyGot(),wDone=t.words.filter(w=>got.has(w.toLowerCase())).length;
   const upnext=[...set.words.filter(w=>m(w)===1||m(w)===2).sort((a,b)=>m(a)-m(b)),...set.words.filter(w=>m(w)===0)].slice(0,16);
   const practising=set.words.filter(w=>m(w)===1||m(w)===2).length,totalLearnt=Object.values(S.mastery).filter(v=>v>=3).length;
   app.innerHTML=`
   <header class="masthead fade"><div class="wordmark"><span class="wm" aria-label="spellthings"><span class="lt lt-s" aria-hidden="true">s</span><span aria-hidden="true">pell</span><span class="lt lt-t" aria-hidden="true">t</span><b aria-hidden="true">hings</b></span></div>
     <div class="mh-r"><button class="listsbtn" id="lists">${listsI}<span>Lists</span></button><button class="icon-btn" id="settings" aria-label="Settings">${gearI}</button></div></header>
-  <div class="dateline fade"><button class="kidchip pchip" id="kid" style="--pc:${kidColour(S)};--pink:${kidInk(S)}" aria-label="${esc(S.name)} is playing. Change player"><span class="kn">${esc(S.name)}</span><svg class="kchev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><span class="dl-r"><span class="dl-date">${date}</span>${st?`<span class="dl-st"><b>${st} day</b> streak</span>`:''}<button class="score-chip" id="stars" aria-label="Level ${levelOf(S.stars)+1}, ${S.stars} stars. See stars and levels"><span class="chip-lv" aria-hidden="true"><span class="lv-full">Level </span><span class="lv-short">Lv </span>${levelOf(S.stars)+1}</span><span class="chip-st" aria-hidden="true">${starI}${S.stars}</span></button></span></div>
+  <div class="dateline fade"><button class="kidchip pchip" id="kid" style="--pc:${kidColour(S)};--pink:${kidInk(S)}" aria-label="${esc(S.name)} is playing. Change player"><span class="kn">${esc(S.name)}</span><svg class="kchev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><span class="dl-r"><span class="dl-date">${date}</span><button class="score-chip" id="stars" aria-label="Level ${levelOf(S.stars)+1}, ${S.stars} stars. See stars and levels"><span class="chip-lv" aria-hidden="true"><span class="lv-full">Level </span><span class="lv-short">Lv </span>${levelOf(S.stars)+1}</span><span class="chip-st" aria-hidden="true">${starI}${S.stars}</span></button></span></div>
   ${S.year?(S.sets.length?'':`<button class="listnudge fade" id="lnudge"><span class="nl-plus" aria-hidden="true">+</span><span><b>Add ${esc(S.name)}’s spellings from school</b><small>Type in this week’s list and it’s ready to play.</small></span>${chevI}</button>`):`<button class="yrnudge fade" id="yrn"><span><b>Add ${esc(S.name)}’s school year</b><small>So the words start at the right level.</small></span>${chevI}</button>`}
   <div class="hub"><div class="hub-main"><div class="top">
   <section class="feature fade" aria-label="Daily Mix, today’s game">
@@ -1750,7 +1747,7 @@ function home(){
     <div class="acts-row setacts" style="justify-content:flex-start"><button class="pill" id="seewords">See words</button><button class="pill outline" id="switch">Switch list</button><button class="pill outline" id="newl">+ New list</button></div>
   </div>
   <div class="statrow fade" style="animation-delay:.2s">
-    <div><b>${S.stars}</b><span>Stars</span></div><div><b>${st}</b><span>Day streak</span></div><div><b>${totalLearnt}</b><span>Words learnt</span></div>
+    <div><b>${S.stars}</b><span>Stars</span></div><div><b>${totalLearnt}</b><span>Words learnt</span></div>
   </div>
 </aside></div>`;
   app.querySelectorAll('.glist .gicon').forEach(g=>{g.style.width='38px';g.style.height='38px'});
@@ -1862,7 +1859,7 @@ function openKids(view,editId){
     const del=el.querySelector('#kdel');
     if(del)del.onclick=async()=>{
       const only=R.kids.length===1;
-      if(!await ask({title:`Delete ${k.name}’s account?`,body:`Their lists, progress, stars and streaks ${sbUser?'will be deleted for everyone in the family':'on this device will be deleted'}${k.cls&&k.cls.share?', and their practice will no longer be shared with the class':''}. This can’t be undone.${only?' You’ll go back to the start to set up a new player.':''}`,ok:'Delete account',cancel:'Keep',glyph:k.name.charAt(0).toUpperCase()}))return;
+      if(!await ask({title:`Delete ${k.name}’s account?`,body:`Their lists, progress and stars ${sbUser?'will be deleted for everyone in the family':'on this device will be deleted'}${k.cls&&k.cls.share?', and their practice will no longer be shared with the class':''}. This can’t be undone.${only?' You’ll go back to the start to set up a new player.':''}`,ok:'Delete account',cancel:'Keep',glyph:k.name.charAt(0).toUpperCase()}))return;
       R.kids=R.kids.filter(x=>x.id!==k.id);
       if(only){const nk=prepKid({id:'k'+Date.now(),name:'Player 1',colour:0});R.kids=[nk];R.setup=true;switchKid(nk.id);save();shareProgress();closeSheet(true);welcome();toast(`${k.name}’s account deleted`,1600,'var(--tricky)');return}
       if(S.id===k.id)switchKid(R.kids[0].id);save();shareProgress();closeSheet(true);home();toast(`${k.name}’s account deleted`,1600,'var(--tricky)');
@@ -1889,7 +1886,7 @@ function openKids(view,editId){
   body=`${head('Who’s playing?')}
     <ul class="slist kids">${R.kids.map(k=>{const lv=levelOf(k.stars)+1,on=k.id===S.id;return `<li><button class="srow krow ${on?'on':''}" data-id="${k.id}" aria-pressed="${on}">${avatar(k,'mid')}<span class="sname"><b>${esc(k.name)}</b><small>${k.year?`Year ${k.year}, `:'<span class="needyr">Add school year</span>, '}level ${lv}, ${k.stars} stars</small></span>${on?`<span class="stick">${tickI}</span>`:''}</button><button class="sedit" data-edit="${k.id}" aria-label="Edit ${esc(k.name)}">${penI}</button></li>`}).join('')}</ul>
     <button class="addrow" id="addkid"><span>+</span>Add a child</button>
-    <p class="note" style="margin:0">Each child has their own lists, progress, stars and streaks on this device.</p>`;
+    <p class="note" style="margin:0">Each child has their own lists, progress and stars on this device.</p>`;
   el.innerHTML=`<div class="scrim" data-close></div><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sh-t">${body}</div>`;
   mountSheet(el);
   el.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>closeSheet());
@@ -2978,7 +2975,7 @@ function results(){
     const k=dkey();
     // Remember how stretch words went, so tomorrow's mix can ease back if they're too hard.
     if(S.dailyPick&&S.dailyPick.k===k&&!S.daily[k]){S.stretchLog=(S.stretchLog||[]).concat(G.res.filter(r=>S.dailyPick.s.includes(r.w)).map(r=>r.ok&&!r.helped)).slice(-20)}
-    if(!S.daily[k]){S.daily[k]={r:right,t:total};bonus=5;const st=streak();extra=`Daily Challenge done. +5 bonus stars${st>1?`, and a ${st} day streak`:''}.`}
+    if(!S.daily[k]){S.daily[k]={r:right,t:total};bonus=5;extra=`Daily Challenge done. +5 bonus stars.`}
     else extra='You’ve already done today’s challenge. New words tomorrow.';
   }
   if(G.challenge==='weekly'){

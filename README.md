@@ -1,6 +1,6 @@
 # spellthings
 
-A spelling practice app for kids and their parents. A grown-up types in the spellings that came home from school, and the child practises them through quick games, with stars, levels and streaks to keep it fun.
+A spelling practice app for kids and their parents. A grown-up types in the spellings that came home from school, and the child practises them through quick games, with stars and levels to keep it fun.
 
 Live at [spellthings.danwalker.site](https://spellthings.danwalker.site)
 
